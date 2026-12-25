@@ -32,4 +32,4 @@ Renderer matchers (`priority`, `FormFieldMatchContext`) are part of the public c
 4. `pnpm run test`
 5. `pnpm run test:e2e`
 6. Changeset + `pnpm version-packages`
-7. Push to `main`; `.github/workflows/release.yml` creates GitHub release `vX.Y.Z`, which starts the publish workflow
+7. Push to `main`; `.github/workflows/release.yml` creates GitHub release `vX.Y.Z` and starts the publish workflow when npm does not yet contain that version

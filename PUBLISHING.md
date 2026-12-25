@@ -43,7 +43,7 @@ Checklist for maintainers before the first release and for subsequent releases.
 4. Commit with updated versions and CHANGELOG
 5. Push the version commit to `main`
 6. `.github/workflows/release.yml` creates the GitHub release `vX.Y.Z` when that tag does not exist yet
-7. The workflow `.github/workflows/publish.yml` publishes to npm automatically
+7. The same workflow starts `.github/workflows/publish.yml` when npm does not yet contain that version. A release created with `GITHUB_TOKEN` does not start a second workflow by itself.
 
 ## Manual publish (fallback)
 

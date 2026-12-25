@@ -18,4 +18,4 @@ Publish locally (with `NPM_TOKEN`):
 pnpm release
 ```
 
-On push to `main`, `.github/workflows/release.yml` creates the GitHub release for a new package version. Publishing then runs automatically when that release is published.
+On push to `main`, `.github/workflows/release.yml` creates the GitHub release for a new package version and starts npm publishing when that version is not on npm yet.
