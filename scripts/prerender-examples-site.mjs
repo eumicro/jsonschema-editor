@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { listSitemapPaths } from "./generate-examples-sitemap.mjs";
+import { listPrerenderPaths } from "./generate-examples-sitemap.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const siteDir = join(root, "site");
@@ -71,7 +71,7 @@ function startServer() {
 }
 
 function waitSelectorForPath(path) {
-  if (path.includes("/get-started/")) return ".get-started__title";
+  if (path === "/" || path.includes("/get-started/")) return ".get-started__title";
   if (path.includes("/imprint")) return ".legal-page__title";
   return "h1.app__scenario-title, .app__scenario-title, .app__workspace h1";
 }
@@ -87,7 +87,7 @@ async function main() {
   }
 
   const { chromium } = await import(pathToFileURL(playwrightEntry).href);
-  const paths = listSitemapPaths(examplesDataRoot);
+  const paths = listPrerenderPaths(examplesDataRoot);
   const { server, port } = await startServer();
   const base = `http://127.0.0.1:${port}`;
   const browser = await chromium.launch({ headless: true });
@@ -102,7 +102,10 @@ async function main() {
       // Allow meta watchers to flush.
       await page.waitForTimeout(100);
       const html = await page.content();
-      const outFile = join(siteDir, path.replace(/^\/+/, ""), "index.html");
+      const relative = path.replace(/^\/+|\/+$/g, "");
+      const outFile = relative
+        ? join(siteDir, relative, "index.html")
+        : join(siteDir, "index.html");
       mkdirSync(dirname(outFile), { recursive: true });
       writeFileSync(outFile, html, "utf8");
       ok += 1;

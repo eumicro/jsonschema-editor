@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import type { AppLocale, AppStack } from "../../app-routing";
+import { hrefForStackExample, type AppLocale, type AppStack } from "../../app-routing";
 import { getStartedFor } from "../i18n/get-started";
 import GetStartedOrbitArt from "../components/atoms/GetStartedOrbitArt.vue";
 
@@ -17,7 +17,11 @@ const emit = defineEmits<{
 const content = computed(() => getStartedFor(props.locale, props.stack ?? "vue"));
 
 function featuredHref(exampleId: string): string {
-  return `/${props.locale}/examples/vue/${exampleId}`;
+  return hrefForStackExample("vue", {
+    locale: props.locale,
+    stack: "vue",
+    exampleId,
+  });
 }
 </script>
 
