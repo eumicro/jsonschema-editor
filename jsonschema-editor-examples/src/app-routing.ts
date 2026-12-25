@@ -49,6 +49,19 @@ export function isAppStack(value: string): value is AppStack {
   return STACKS.has(value);
 }
 
+/** Directory URLs on the published site end with a slash; `/` stays the site root. */
+export function withTrailingSlash(path: string): string {
+  if (!path || path === "/") return "/";
+  const trimmed = path.replace(/\/+$/, "");
+  return `${trimmed.startsWith("/") ? trimmed : `/${trimmed}`}/`;
+}
+
+/** Public URL: trailing slash, and English Vue get-started maps to `/`. */
+export function canonicalAppPath(path: string): string {
+  const slash = withTrailingSlash(path.startsWith("/") ? path : `/${path}`);
+  return slash === "/en/get-started/vue/" ? "/" : slash;
+}
+
 export function parseAppLocation(
   pathname: string,
   options: {
@@ -59,6 +72,14 @@ export function parseAppLocation(
   },
 ): AppLocation {
   const segments = pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+  if (segments.length === 0) {
+    return {
+      locale: DEFAULT_LOCALE,
+      page: "get-started",
+      stack: options.ownedStack,
+      exampleId: options.defaultExampleId,
+    };
+  }
   const locale = isAppLocale(segments[0] ?? "") ? (segments[0] as AppLocale) : DEFAULT_LOCALE;
 
   if (segments[1] === "get-started") {
@@ -107,15 +128,19 @@ export function pathFor(location: {
 }): string {
   const locale = location.locale;
   const stack = location.stack ?? location.ownedStack;
-  if (location.page === "get-started") return `/${locale}/get-started/${stack}`;
-  if (location.page === "imprint") return `/${locale}/imprint`;
+  if (location.page === "get-started") {
+    // English Vue get-started is the public landing page.
+    if (locale === "en" && stack === "vue") return "/";
+    return withTrailingSlash(`/${locale}/get-started/${stack}`);
+  }
+  if (location.page === "imprint") return withTrailingSlash(`/${locale}/imprint`);
   const exampleId = location.exampleId ?? location.defaultExampleId;
-  return `/${locale}/examples/${stack}/${exampleId}`;
+  return withTrailingSlash(`/${locale}/examples/${stack}/${exampleId}`);
 }
 
 export function navigateTo(path: string, replace = false): void {
-  const next = path.startsWith("/") ? path : `/${path}`;
-  if (window.location.pathname === next) return;
+  const next = canonicalAppPath(path);
+  if (canonicalAppPath(window.location.pathname) === next) return;
   if (replace) {
     window.history.replaceState(null, "", next);
   } else {
@@ -129,7 +154,14 @@ export function hrefForStackExample(
   _ownedStack: AppStack,
   target: { locale: AppLocale; stack: AppStack; exampleId: string },
 ): string {
-  return `/${target.locale}/examples/${target.stack}/${target.exampleId}`;
+  return pathFor({
+    locale: target.locale,
+    page: "examples",
+    stack: target.stack,
+    exampleId: target.exampleId,
+    defaultExampleId: target.exampleId,
+    ownedStack: target.stack,
+  });
 }
 
 /** Stack-switch target: keep get-started on get-started; otherwise open examples. */
@@ -139,8 +171,12 @@ export function hrefForStackSwitch(target: {
   stack: AppStack;
   exampleId: string;
 }): string {
-  if (target.page === "get-started") {
-    return `/${target.locale}/get-started/${target.stack}`;
-  }
-  return `/${target.locale}/examples/${target.stack}/${target.exampleId}`;
+  return pathFor({
+    locale: target.locale,
+    page: target.page === "get-started" ? "get-started" : "examples",
+    stack: target.stack,
+    exampleId: target.exampleId,
+    defaultExampleId: target.exampleId,
+    ownedStack: target.stack,
+  });
 }

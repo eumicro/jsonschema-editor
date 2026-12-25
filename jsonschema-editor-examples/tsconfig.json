@@ -14,5 +14,6 @@
       "@jsonschema-editor/vue/style.css": ["../jsonschema-editor-vue/src/style.css"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue"]
+  "include": ["src/**/*.ts", "src/**/*.vue"],
+  "exclude": ["src/**/*.test.ts"]
 }

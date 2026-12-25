@@ -11,18 +11,16 @@ function preferredStack(): "vue" | "react" {
 }
 
 const path = location.pathname.replace(/\/+$/, "") || "/";
-if (path === "/" || path === "") {
-  location.replace("/en/get-started/vue");
-} else {
-  const parts = path.split("/").filter(Boolean);
-  const stack =
-    (parts[1] === "examples" || parts[1] === "get-started") &&
-    (parts[2] === "vue" || parts[2] === "react")
+const parts = path.split("/").filter(Boolean);
+const stack =
+  path === "/"
+    ? "vue"
+    : (parts[1] === "examples" || parts[1] === "get-started") &&
+        (parts[2] === "vue" || parts[2] === "react")
       ? parts[2]
       : preferredStack();
-  if (stack === "react") {
-    await import("../../jsonschema-editor-examples-react/src/main.tsx");
-  } else {
-    await import("../../jsonschema-editor-examples/src/main.ts");
-  }
+if (stack === "react") {
+  await import("../../jsonschema-editor-examples-react/src/main.tsx");
+} else {
+  await import("../../jsonschema-editor-examples/src/main.ts");
 }

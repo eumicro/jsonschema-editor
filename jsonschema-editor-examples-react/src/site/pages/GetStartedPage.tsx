@@ -1,5 +1,5 @@
 import { getStartedFor } from "../../../../jsonschema-editor-examples/src/site/i18n/get-started.js";
-import type { AppLocale, AppStack } from "../../app-routing.js";
+import { hrefForStackExample, type AppLocale, type AppStack } from "../../app-routing.js";
 import { GetStartedOrbitArt } from "../components/atoms/GetStartedOrbitArt.js";
 
 interface GetStartedPageProps {
@@ -102,7 +102,11 @@ export function GetStartedPage({
             <li key={item.exampleId}>
               <a
                 className="get-started__featured-link"
-                href={`/${locale}/examples/vue/${item.exampleId}`}
+                href={hrefForStackExample("vue", {
+                  locale,
+                  stack: "vue",
+                  exampleId: item.exampleId,
+                })}
                 onClick={(event) => {
                   event.preventDefault();
                   onOpenExample(item.exampleId);

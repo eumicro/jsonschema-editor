@@ -91,19 +91,17 @@ const bootstrap = `<!doctype html>
           }
         }
         var path = location.pathname.replace(/\\/+$/, "") || "/";
-        if (path === "/" || path === "") {
-          location.replace("/en/get-started/vue");
-          return;
-        }
         var parts = path.split("/").filter(Boolean);
         if (parts[0] && LOCALES[parts[0]]) {
           document.documentElement.lang = parts[0];
         }
         var stack =
-          (parts[1] === "examples" || parts[1] === "get-started") &&
-          (parts[2] === "vue" || parts[2] === "react")
-            ? parts[2]
-            : preferredStack();
+          path === "/"
+            ? "vue"
+            : (parts[1] === "examples" || parts[1] === "get-started") &&
+                (parts[2] === "vue" || parts[2] === "react")
+              ? parts[2]
+              : preferredStack();
         injectStyles(stack === "react" ? REACT_CSS : VUE_CSS);
         var s = document.createElement("script");
         s.type = "module";

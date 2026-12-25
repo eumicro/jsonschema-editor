@@ -21,14 +21,15 @@ pnpm run dev:site
 
 Opens http://127.0.0.1:5173 as **one site** for both stacks. Switch via the topbar **Vue | React** control (same origin, History URLs):
 
-- `/en/examples/vue/occupational-health-g37` — Vue stack
-- `/en/examples/react/field-extensions-qa` — React stack
-- `/en/get-started/vue` — install steps and package overview (React: `/en/get-started/react`)
-- `/en/imprint` — legal notice
+- `/` — English landing page (Vue get-started)
+- `/en/examples/vue/occupational-health-g37/` — Vue stack
+- `/en/examples/react/field-extensions-qa/` — React stack
+- `/en/get-started/vue/` — same landing content, canonical `/` (React: `/en/get-started/react/`)
+- `/en/imprint/` — legal notice
 
 Isolated Vue-only Vite (without React entry) remains available via `pnpm --filter jsonschema-editor-examples run dev`.
 
-**GitHub Pages:** Pushes to `main` build Vue + React into one site (`pnpm run build:site`) at [jsonschema-editor.cloudapplication.net](https://jsonschema-editor.cloudapplication.net/). Assemble emits [`sitemap.xml`](https://jsonschema-editor.cloudapplication.net/sitemap.xml) + `robots.txt` (Vue URLs only; React pages canonicalize to Vue), then prerenders those URLs for crawlers. Local production site:
+**GitHub Pages:** Pushes to `main` build Vue + React into one site (`pnpm run build:site`) at [jsonschema-editor.cloudapplication.net](https://jsonschema-editor.cloudapplication.net/). The site root `/` is the English landing page. Assemble emits [`sitemap.xml`](https://jsonschema-editor.cloudapplication.net/sitemap.xml) + `robots.txt` with canonical Vue URLs (trailing slash; React pages canonicalize to Vue), then prerenders Vue and React URLs so crawlers receive HTTP 200 and page HTML. Local production site:
 
 ```bash
 pnpm run build:site
