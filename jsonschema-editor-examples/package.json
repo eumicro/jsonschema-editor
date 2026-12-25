@@ -33,7 +33,7 @@
     "@types/pngjs": "^6.0.5",
     "@vitejs/plugin-vue": "^5.2.4",
     "gifenc": "^1.0.3",
-    "playwright": "^1.52.0",
+    "playwright": "^1.66.1",
     "pngjs": "^7.0.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3",
