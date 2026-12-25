@@ -41,8 +41,9 @@ Checklist for maintainers before the first release and for subsequent releases.
 2. Add a changeset: `pnpm changeset`
 3. Update versions and changelog: `pnpm version-packages`
 4. Commit with updated versions and CHANGELOG
-5. Create a GitHub release with tag `vX.Y.Z` (e.g. `v0.1.0`)
-6. The workflow `.github/workflows/publish.yml` publishes to npm automatically
+5. Push the version commit to `main`
+6. `.github/workflows/release.yml` creates the GitHub release `vX.Y.Z` when that tag does not exist yet
+7. The workflow `.github/workflows/publish.yml` publishes to npm automatically
 
 ## Manual publish (fallback)
 
