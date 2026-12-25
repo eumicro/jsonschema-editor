@@ -337,8 +337,8 @@ importers:
         specifier: workspace:*
         version: link:../jsonschema-editor-ui-schema
       '@types/leaflet':
-        specifier: ^1.9.17
-        version: 1.9.21
+        specifier: ^1.9.23
+        version: 1.9.23
       '@types/react':
         specifier: ^19.1.8
         version: 19.2.17
@@ -451,8 +451,8 @@ importers:
         specifier: workspace:*
         version: link:../jsonschema-editor-vue
       '@types/leaflet':
-        specifier: ^1.9.17
-        version: 1.9.21
+        specifier: ^1.9.23
+        version: 1.9.23
       '@vitejs/plugin-vue':
         specifier: ^5.2.4
         version: 5.2.4(vite@6.4.3(tsx@4.22.4))(vue@3.5.48(typescript@5.9.3))
@@ -1404,8 +1404,8 @@ packages:
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
-  '@types/leaflet@1.9.21':
-    resolution: {integrity: sha512-TbAd9DaPGSnzp6QvtYngntMZgcRk+igFELwR2N99XZn7RXUdKgsXMR+28bUO0rPsWp8MIu/f47luLIQuSLYv/w==}
+  '@types/leaflet@1.9.23':
+    resolution: {integrity: sha512-rpvCoR7fQ2I4tFGIDjuyRAXl25e9YiJ9eE7AdJY5aJF8tkgg4ph3fRb9zafM6ZB1YO5LYziZQwh/vW3IOat/+Q==}
 
   '@types/node@12.20.55':
     resolution: {integrity: sha512-J8xLz7q2OFulZ2cyGTLE1TbbZcjpno7FaN6zdJNrgAdrJ+DZzh/uFR6YrTb4C+nXakvud8Q4+rbhoIWlYQbUFQ==}
@@ -3510,7 +3510,7 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/leaflet@1.9.21':
+  '@types/leaflet@1.9.23':
     dependencies:
       '@types/geojson': 7946.0.16
 

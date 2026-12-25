@@ -71,7 +71,7 @@
     "@jsonschema-editor/json-schema-extensions": "workspace:*",
     "@jsonschema-editor/ui-schema": "workspace:*",
     "@jsonschema-editor/vue": "workspace:*",
-    "@types/leaflet": "^1.9.17",
+    "@types/leaflet": "^1.9.23",
     "@vitejs/plugin-vue": "^5.2.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
