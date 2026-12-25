@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   BooleanSchema,
   IntegerSchema,
@@ -25,6 +25,7 @@ export function ComputedFormField({
   i18nKey,
   readonly: _readonly,
 }: FormFieldProps) {
+  const checkboxId = useId();
   const { fieldSchema, value, setValue, formData } = useScopedField(schema, scope, document);
   const { resolvedSchema, displayLabel, description } = useFormFieldLabel(
     schema,
@@ -87,8 +88,8 @@ export function ComputedFormField({
           readOnly
         />
       ) : (
-        <label className="jse-field__checkbox">
-          <JseCheckbox modelValue={value === true} disabled />
+        <label className="jse-field__checkbox" htmlFor={checkboxId}>
+          <JseCheckbox id={checkboxId} modelValue={value === true} disabled />
           <span>{displayValue === "true" ? "Ja" : "Nein"}</span>
         </label>
       )}

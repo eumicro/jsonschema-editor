@@ -59,7 +59,24 @@ export function SchemaTreeNode({
   if (!node) return null;
 
   return (
-    <div className="jse-tree-node">
+    <div
+      className="jse-tree-node"
+      role="treeitem"
+      tabIndex={isSelected ? 0 : -1}
+      aria-selected={isSelected}
+      aria-expanded={hasChildren ? isExpanded : undefined}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect(path);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          onSelect(path);
+        }
+      }}
+    >
       <div
         className={[
           "jse-tree-node__row",
@@ -68,7 +85,6 @@ export function SchemaTreeNode({
           .filter(Boolean)
           .join(" ")}
         style={{ paddingLeft: `${depth * 16 + 4}px` }}
-        onClick={() => onSelect(path)}
       >
         <JseTreeToggle
           hasChildren={hasChildren}
@@ -94,7 +110,7 @@ export function SchemaTreeNode({
       </div>
 
       {isExpanded && hasChildren ? (
-        <div className="jse-tree-node__children">
+        <fieldset className="jse-tree-node__children">
           {children.map((childPath) => (
             <SchemaTreeNode
               key={schemaPathKey(childPath)}
@@ -110,7 +126,7 @@ export function SchemaTreeNode({
               onDelete={onDelete}
             />
           ))}
-        </div>
+        </fieldset>
       ) : null}
     </div>
   );

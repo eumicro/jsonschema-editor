@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { useFieldValidation } from "../../../composables/useFormValidation";
+import { computed, provide, useId } from "vue";
+import { isRequiredAtScope } from "@jsonschema-editor/json-schema";
+import { useFieldValidation, useFormValidation } from "../../../composables/useFormValidation";
+import { jseFieldControlIdKey } from "../../../composables/useFieldControlId";
+import { jseFieldRequiredKey } from "../../../composables/useFieldRequired";
 
 const props = defineProps<{
   label: string;
@@ -9,6 +13,14 @@ const props = defineProps<{
 }>();
 
 const { error, onBlur } = useFieldValidation(() => props.scope ?? "");
+const validation = useFormValidation();
+const fieldId = useId();
+const required = computed(() => {
+  if (!props.scope || !validation?.schema.value) return false;
+  return isRequiredAtScope(validation.schema.value, props.scope);
+});
+provide(jseFieldControlIdKey, fieldId);
+provide(jseFieldRequiredKey, required);
 
 function onFieldFocusOut(event: FocusEvent) {
   if (!props.scope) return;
@@ -26,7 +38,7 @@ function onFieldFocusOut(event: FocusEvent) {
     :class="{ 'jse-field--invalid': !!error }"
     @focusout="onFieldFocusOut"
   >
-    <label class="jse-field__label">
+    <label class="jse-field__label" :for="boolean ? undefined : fieldId">
       <template v-if="boolean">
         <slot />
         {{ label }}
@@ -34,6 +46,7 @@ function onFieldFocusOut(event: FocusEvent) {
       <template v-else>
         {{ label }}
       </template>
+      <span v-if="required" class="jse-field__required" aria-hidden="true">*</span>
       <span v-if="description" class="jse-field__hint">{{ description }}</span>
     </label>
     <slot v-if="!boolean" />

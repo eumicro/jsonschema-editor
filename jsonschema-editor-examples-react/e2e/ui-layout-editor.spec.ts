@@ -12,6 +12,9 @@ test.describe("UI-Schema Layout-Editor", () => {
     await expect(page.getByRole("tab", { name: "Layout-Editor", selected: true })).toBeVisible();
     await expect(page.locator(".jse-layout-editor")).toBeVisible();
     await expect(page.locator(".jse-layout-block").first()).toBeVisible();
+    const title = page.locator(".jse-layout-block__title").first();
+    await expect(title).toHaveCSS("border-top-width", "0px");
+    await expect(title).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(page.getByTestId("ui-add-toolbar")).toBeVisible();
     await expect(page.getByRole("button", { name: "+ VerticalLayout" })).toBeVisible();
   });
@@ -31,6 +34,22 @@ test.describe("UI-Schema Layout-Editor", () => {
     const chip = panel.getByTestId("ui-add-toolbar").getByRole("button", { name: "+ VerticalLayout" });
     const dropTarget = panel.locator(".jse-layout-editor__stack").first();
     await chip.dragTo(dropTarget);
+    await expect(panel.locator(".jse-layout-block--vertical")).toHaveCount(before + 1);
+  });
+
+  test("fügt VerticalLayout per Palette-Klick hinzu", async ({ page }) => {
+    const panel = page.locator("#jse-editor-ui");
+    const before = await panel.locator(".jse-layout-block--vertical").count();
+    await panel.getByTestId("ui-add-toolbar").getByRole("button", { name: "+ VerticalLayout" }).click();
+    await expect(panel.locator(".jse-layout-block--vertical")).toHaveCount(before + 1);
+  });
+
+  test("fügt VerticalLayout per Palette-Tastatur hinzu", async ({ page }) => {
+    const panel = page.locator("#jse-editor-ui");
+    const before = await panel.locator(".jse-layout-block--vertical").count();
+    const chip = panel.getByTestId("ui-add-toolbar").getByRole("button", { name: "+ VerticalLayout" });
+    await chip.focus();
+    await chip.press("Enter");
     await expect(panel.locator(".jse-layout-block--vertical")).toHaveCount(before + 1);
   });
 
@@ -58,8 +77,8 @@ test.describe("UI-Schema Layout-Editor", () => {
     await groupBlock.scrollIntoViewIfNeeded();
     const groupStack = groupBlock.locator(":scope > .jse-layout-editor__stack");
 
-    const groupHeader = groupBlock.locator(":scope > .jse-layout-block__header");
-    await groupHeader.click();
+    const groupTitle = groupBlock.locator(":scope > .jse-layout-block__header .jse-layout-block__title");
+    await groupTitle.click();
     const chip = panel.getByTestId("ui-add-toolbar").getByRole("button", { name: "+ VerticalLayout" });
     await expect(chip).toBeEnabled();
 
@@ -80,6 +99,41 @@ test.describe("UI-Schema Layout-Editor", () => {
     await expect(
       arrayControl.locator(".jse-layout-block--control").filter({ hasText: "bezeichnung" }),
     ).toBeVisible();
+  });
+
+  test("UI-Dialog öffnet zentriert und merkt die letzte Position", async ({ page }) => {
+    await page.getByRole("button", { name: "Person bearbeiten" }).click();
+    const panel = page.getByRole("dialog", { name: "UI – Person" });
+    await expect(panel).toBeVisible();
+
+    const viewport = page.viewportSize();
+    const opened = await panel.boundingBox();
+    expect(viewport).toBeTruthy();
+    expect(opened).toBeTruthy();
+    expect(Math.abs(opened!.x + opened!.width / 2 - viewport!.width / 2)).toBeLessThan(24);
+    expect(Math.abs(opened!.y + opened!.height / 2 - viewport!.height / 2)).toBeLessThan(24);
+
+    const header = panel.locator(".jse-floating-panel__header");
+    const headerBox = await header.boundingBox();
+    expect(headerBox).toBeTruthy();
+    await page.mouse.move(headerBox!.x + 24, headerBox!.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(headerBox!.x + 24 - 160, headerBox!.y + 12 + 70, { steps: 8 });
+    await page.mouse.up();
+
+    const dragged = await panel.boundingBox();
+    expect(dragged).toBeTruthy();
+    expect(Math.abs(dragged!.x - opened!.x)).toBeGreaterThan(40);
+
+    await page.getByRole("button", { name: "Schließen" }).click();
+    await expect(panel).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Person bearbeiten" }).click();
+    await expect(panel).toBeVisible();
+    const restored = await panel.boundingBox();
+    expect(restored).toBeTruthy();
+    expect(Math.abs(restored!.x - dragged!.x)).toBeLessThan(4);
+    expect(Math.abs(restored!.y - dragged!.y)).toBeLessThan(4);
   });
 
   test("G37: am Stepper-Root sind unverträgliche Palette-Chips ausgegraut", async ({ page }) => {

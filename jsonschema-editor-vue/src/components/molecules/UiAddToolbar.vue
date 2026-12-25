@@ -7,16 +7,23 @@ import {
   canAcceptUiChild,
   controlPathOfDetail,
   createUiElement,
+  ensureControlDetailLayout,
   getUiElementAt,
   getUiElementLabel,
   getUiInsertParentPath,
+  insertUiElement,
+  listUiChildren,
   type UiPath,
 } from "../../utils/ui-editor";
 import {
   encodePaletteDragData,
   setActivePaletteKind,
 } from "../../utils/ui-layout-drag";
-import { UI_PALETTE_KINDS, type UiPaletteKind } from "../../utils/ui-palette";
+import {
+  createPaletteUiElement,
+  UI_PALETTE_KINDS,
+  type UiPaletteKind,
+} from "../../utils/ui-palette";
 import { useJseI18n } from "../../composables/useJseI18n";
 
 const props = defineProps<{
@@ -27,6 +34,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   "palette-drag": [kind: string | null];
+  "palette-insert": [root: UiElement, path: UiPath];
 }>();
 
 const { t } = useJseI18n();
@@ -81,6 +89,32 @@ function onDragEnd() {
   setActivePaletteKind(null);
   emit("palette-drag", null);
 }
+
+function insertKind(kind: UiPaletteKind) {
+  if (!isKindAllowed(kind)) return;
+  let workingRoot = props.root;
+  let workingParentPath = insertParentPath.value;
+  if (workingParentPath[workingParentPath.length - 1] === "detail") {
+    workingRoot = ensureControlDetailLayout(
+      workingRoot,
+      controlPathOfDetail(workingParentPath),
+    );
+  }
+  const parent = getUiElementAt(workingRoot, workingParentPath);
+  const element = createPaletteUiElement(kind, {
+    root: workingRoot,
+    document: props.document,
+    translate: t,
+    parentPath: workingParentPath,
+  });
+  if (!canAcceptUiChild(parent, element)) return;
+  const insertIndex = listUiChildren(parent, workingParentPath).length;
+  emit(
+    "palette-insert",
+    insertUiElement(workingRoot, workingParentPath, element, insertIndex),
+    [...workingParentPath, insertIndex],
+  );
+}
 </script>
 
 <template>
@@ -106,6 +140,7 @@ function onDragEnd() {
         "
         @dragstart="onDragStart(kind, $event)"
         @dragend="onDragEnd"
+        @click="insertKind(kind)"
       >
         {{ t("elementActions.addKind", { kind }) }}
       </button>

@@ -1,5 +1,6 @@
 import { resolveUiI18nString, type Group, type UiElement } from "@jsonschema-editor/ui-schema";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
+import { buildUiElementKey } from "../../../utils/ui-element-key.js";
 import type { UiElementRendererProps } from "../../../types/form-field-props.js";
 import { UiFormElementResolver } from "./UiFormElementResolver.js";
 
@@ -27,7 +28,7 @@ export function GroupUiElement({
       {displayLabel ? <legend>{displayLabel}</legend> : null}
       {element.elements.map((child: UiElement, index: number) => (
         <UiFormElementResolver
-          key={index}
+          key={buildUiElementKey("group", child, index)}
           element={child}
           schema={schema}
           document={document}

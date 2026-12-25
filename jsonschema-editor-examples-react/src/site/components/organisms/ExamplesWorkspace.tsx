@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
+import { nextTabIndex } from "@jsonschema-editor/ui-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
+import { applyJsonPaneEdit } from "../../../../../jsonschema-editor-examples/src/site/json-pane.js";
 import { JsonSchemaForm, JsonSchemaFormEditor, JseCheckbox, type JseLocale } from "@jsonschema-editor/react";
 import { exampleEmbedCode } from "../../../../../jsonschema-editor-examples/src/site/example-embed-code.js";
 import {
@@ -100,6 +102,26 @@ export function ExamplesWorkspace({
   );
 
   const [editorReadonly, setEditorReadonly] = useState(false);
+  const workspaceModes = ["form", "editor", "json", "code"] as const;
+
+  function onWorkspaceTabKeydown(event: React.KeyboardEvent<HTMLDivElement>) {
+    const currentIndex = workspaceModes.indexOf(mode);
+    const nextIndex = nextTabIndex(event.key, currentIndex, workspaceModes.length);
+    if (nextIndex == null) return;
+    event.preventDefault();
+    onModeChange(workspaceModes[nextIndex]);
+    const tabs = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+    tabs[nextIndex]?.focus();
+  }
+
+  function onJsonEdit(text: string) {
+    if (text === activeJsonContent) return;
+    const applied = applyJsonPaneEdit(jsonPane, text);
+    if (!applied.ok) return;
+    if (applied.schema) onSchemaChange(applied.schema);
+    if (applied.uiSchema) onUiSchemaChange(applied.uiSchema);
+    if (applied.formData) onFormDataChange(applied.formData);
+  }
 
   return (
     <div className="app__workspace">
@@ -117,7 +139,7 @@ export function ExamplesWorkspace({
           id="app-example-select"
           className="app__example-select-hidden"
           tabIndex={-1}
-          aria-hidden="true"
+          aria-label={ui.scenariosHeading}
           value={activeExampleId}
           onChange={(event) => onActiveExampleIdChange(event.target.value as ExampleId)}
         >
@@ -127,6 +149,11 @@ export function ExamplesWorkspace({
             </option>
           ))}
         </select>
+
+        {/* Machine-readable mirror for E2E; remains available outside form mode. */}
+        <pre className="app__form-data-output" hidden>
+          {dataJson}
+        </pre>
 
         {activeExample ? (
           <header className="app__scenario-header">
@@ -138,12 +165,18 @@ export function ExamplesWorkspace({
         ) : null}
 
         <section className="app__panel">
-          <div className="app__view-tabs" role="tablist" aria-label={ui.tabsAria}>
+          <div
+            className="app__view-tabs"
+            role="tablist"
+            aria-label={ui.tabsAria}
+            onKeyDown={onWorkspaceTabKeydown}
+          >
             <button
               type="button"
               role="tab"
               className={`app__view-tab${mode === "form" ? " app__view-tab--active" : ""}`}
               aria-selected={mode === "form"}
+              tabIndex={mode === "form" ? 0 : -1}
               aria-controls="app-panel-form"
               onClick={() => onModeChange("form")}
             >
@@ -154,6 +187,7 @@ export function ExamplesWorkspace({
               role="tab"
               className={`app__view-tab${mode === "editor" ? " app__view-tab--active" : ""}`}
               aria-selected={mode === "editor"}
+              tabIndex={mode === "editor" ? 0 : -1}
               aria-controls="app-panel-editor"
               onClick={() => onModeChange("editor")}
             >
@@ -164,6 +198,7 @@ export function ExamplesWorkspace({
               role="tab"
               className={`app__view-tab${mode === "json" ? " app__view-tab--active" : ""}`}
               aria-selected={mode === "json"}
+              tabIndex={mode === "json" ? 0 : -1}
               aria-controls="app-panel-json"
               onClick={() => onModeChange("json")}
             >
@@ -174,6 +209,7 @@ export function ExamplesWorkspace({
               role="tab"
               className={`app__view-tab${mode === "code" ? " app__view-tab--active" : ""}`}
               aria-selected={mode === "code"}
+              tabIndex={mode === "code" ? 0 : -1}
               aria-controls="app-panel-code"
               onClick={() => onModeChange("code")}
             >
@@ -202,10 +238,6 @@ export function ExamplesWorkspace({
               </div>
               <aside className="app__split-side">
                 <div className="app__code-header">{ui.dataPanelTitle}</div>
-                {/* Machine-readable mirror for E2E; CodeMirror textContent is not reliable JSON. */}
-                <pre className="app__form-data-output" hidden>
-                  {dataJson}
-                </pre>
                 <SiteCodeEditor
                   value={dataJson}
                   language="json"
@@ -273,7 +305,9 @@ export function ExamplesWorkspace({
               <SiteCodeEditor
                 value={activeJsonContent}
                 language="json"
+                editable
                 ariaLabel={ui.jsonPanelAria}
+                onChange={onJsonEdit}
               />
             </div>
           ) : null}

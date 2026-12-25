@@ -3,7 +3,7 @@ import type { ObjectSchema } from "@jsonschema-editor/json-schema";
 import { buildPropertyScope } from "@jsonschema-editor/ui-schema";
 import { useFormFieldLabel } from "../../../hooks/useFormFieldLabel.js";
 import { useScopedField } from "../../../hooks/useScopedField.js";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior.js";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import type { FormFieldProps } from "../../../types/form-field-props.js";
 import { SchemaFormFieldResolver } from "./SchemaFormFieldResolver.js";
 

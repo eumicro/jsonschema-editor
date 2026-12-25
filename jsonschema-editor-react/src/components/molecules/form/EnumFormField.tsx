@@ -21,11 +21,12 @@ export function EnumFormField(props: FormFieldProps) {
   return (
     <JseSchemaFormField label={displayLabel} description={description} scope={scope}>
       <JseSelect
-        modelValue={value as string | number}
+        modelValue={typeof value === "string" || typeof value === "number" ? value : ""}
         className="jse-field__input"
         disabled={readonly}
         onModelValueChange={(next) => setValue(next)}
       >
+        {value == null || value === "" ? <option value=""></option> : null}
         {enumValues.map((option) => (
           <option key={String(option)} value={option as string | number}>
             {String(option)}

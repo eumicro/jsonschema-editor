@@ -9,6 +9,8 @@ import {
   PROGRESS_BAR_ATTRIBUTE,
   RATING_ATTRIBUTE,
   SWITCH_ATTRIBUTE,
+  RELATION_REFERENCE_ATTRIBUTE,
+  RELATION_SNAPSHOT_ATTRIBUTE,
 } from "@jsonschema-editor/json-schema-extensions";
 import { formatFieldsExtension } from "./format-fields-extension.js";
 import { geometryExtension } from "./geometry-extension.js";
@@ -18,18 +20,21 @@ import { fileExtension } from "./file-extension.js";
 import { progressBarExtension } from "./progress-bar-extension.js";
 import { ratingExtension } from "./rating-extension.js";
 import { switchExtension } from "./switch-extension.js";
+import { relationExtension } from "./relation-extension.js";
 import { GeometryAttributeControl } from "./components/GeometryAttributeControl.js";
 import { ComputedAttributeControl } from "./components/ComputedAttributeControl.js";
 import { FileAttributeControl } from "./components/FileAttributeControl.js";
 import { ProgressBarAttributeControl } from "./components/ProgressBarAttributeControl.js";
 import { RatingAttributeControl } from "./components/RatingAttributeControl.js";
 import { SwitchAttributeControl } from "./components/SwitchAttributeControl.js";
+import { RelationAttributeControl } from "./components/RelationAttributeControl.js";
 import "./file-field.css";
 import "./geometry-field.css";
 import "./date-today-field.css";
 import "./progress-bar-field.css";
 import "./rating-field.css";
 import "./switch-field.css";
+import "./relation-field.css";
 
 export function registerDefaultReactExtensions(): void {
   globalSchemaAttributeControlRegistry.registerName(
@@ -68,6 +73,18 @@ export function registerDefaultReactExtensions(): void {
     50,
     "react-ext-switch-attr",
   );
+  globalSchemaAttributeControlRegistry.registerName(
+    RELATION_REFERENCE_ATTRIBUTE,
+    RelationAttributeControl,
+    50,
+    "react-ext-relation-reference-attr",
+  );
+  globalSchemaAttributeControlRegistry.registerName(
+    RELATION_SNAPSHOT_ATTRIBUTE,
+    RelationAttributeControl,
+    50,
+    "react-ext-relation-snapshot-attr",
+  );
   registerReactExtension(formatFieldsExtension);
   registerReactExtension(valuesSourceExtension);
   registerReactExtension(geometryExtension);
@@ -76,6 +93,7 @@ export function registerDefaultReactExtensions(): void {
   registerReactExtension(progressBarExtension);
   registerReactExtension(ratingExtension);
   registerReactExtension(switchExtension);
+  registerReactExtension(relationExtension);
 }
 
 export { formatFieldsExtension, ExtendedFormatFormField, DateTodayFormField } from "./format-fields-extension.js";
@@ -96,3 +114,10 @@ export {
 } from "./file-field-provider.js";
 export { createInMemoryFileFieldProvider } from "./in-memory-file-field-provider.js";
 export type { InMemoryFileFieldProvider } from "./in-memory-file-field-provider.js";
+export { relationExtension, RelationFieldFormField } from "./relation-extension.js";
+export { RelationAttributeControl } from "./components/RelationAttributeControl.js";
+export {
+  RelationFieldProvider,
+  useRelationFieldProvider,
+  RELATION_FIELD_PROVIDER_KEY,
+} from "./relation-field-provider.js";

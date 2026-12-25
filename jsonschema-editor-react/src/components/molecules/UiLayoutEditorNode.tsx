@@ -238,10 +238,6 @@ export function UiLayoutEditorNode({
         .filter(Boolean)
         .join(" ")}
       data-ui-path={pathKey}
-      onClick={(event) => {
-        event.stopPropagation();
-        onSelect(path);
-      }}
       onDragEnter={onLayoutDragEnter}
       onDragOver={onLayoutDragOver}
       onDrop={onLayoutDrop}
@@ -263,7 +259,17 @@ export function UiLayoutEditorNode({
           </span>
         ) : null}
         <span className="jse-tree-node__kind">{element.elementKind}</span>
-        <span className="jse-layout-block__title">{label}</span>
+        <button
+          type="button"
+          className="jse-layout-block__title"
+          aria-pressed={isSelected}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect(path);
+          }}
+        >
+          {label}
+        </button>
         {scopeHint ? <span className="jse-tree-node__meta">{scopeHint}</span> : null}
         {showDetail && !isLayout ? (
           <span className="jse-tree-node__meta">{t("layout.detailHint")}</span>
@@ -282,7 +288,7 @@ export function UiLayoutEditorNode({
       </header>
 
       {showStack ? (
-        <div
+        <fieldset
           className={[
             "jse-layout-editor__stack",
             isHorizontal ? "jse-layout-editor__stack--horizontal" : "",
@@ -329,7 +335,7 @@ export function UiLayoutEditorNode({
               onDrop={(event) => onDropZoneDrop(children.length, event)}
             />
           ) : null}
-        </div>
+        </fieldset>
       ) : null}
     </article>
   );

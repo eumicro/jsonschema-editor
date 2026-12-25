@@ -1,5 +1,6 @@
 import { resolveUiI18nString, type Category, type UiElement } from "@jsonschema-editor/ui-schema";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
+import { buildUiElementKey } from "../../../utils/ui-element-key.js";
 import type { UiElementRendererProps } from "../../../types/form-field-props.js";
 import { UiFormElementResolver } from "./UiFormElementResolver.js";
 
@@ -27,7 +28,7 @@ export function CategoryUiElement({
       {displayLabel ? <h3 className="jse-category__title">{displayLabel}</h3> : null}
       {element.elements.map((child: UiElement, index: number) => (
         <UiFormElementResolver
-          key={index}
+          key={buildUiElementKey("category", child, index)}
           element={child}
           schema={schema}
           document={document}

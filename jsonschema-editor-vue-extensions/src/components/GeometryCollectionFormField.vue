@@ -6,6 +6,7 @@ import {
   isGeometryCollection,
   normalizeGeometryConfig,
   readGeometryConfig,
+  labelMapControls,
   type GeoJsonGeometry,
   type GeoJsonGeometryCollection,
   type NormalizedGeometryConfig,
@@ -295,6 +296,7 @@ function applyDrawControls(map: L.Map, config: NormalizedGeometryConfig): void {
     rotateMode: false,
     cutPolygon: false,
   });
+  labelMapControls(map.getContainer());
 
   if (props.readonly) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -456,8 +458,10 @@ function initMap(config: NormalizedGeometryConfig): void {
 
     mapInstance.value = map;
     featureGroup.value = group;
+    labelMapControls(map.getContainer());
 
     void nextTick().then(() => {
+      labelMapControls(map.getContainer());
       map.invalidateSize();
       const bounds = boundsForCollection(collection);
       if (bounds) {

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
 import { JseButton } from "../atoms/JseButton.js";
@@ -58,6 +58,8 @@ function JsonSchemaFormEditorBody({
   | "readonly"
 >) {
   const { t } = useJseI18n();
+  const schemaJsonId = useId();
+  const uiJsonId = useId();
 
   const {
     editorTab,
@@ -145,19 +147,17 @@ function JsonSchemaFormEditorBody({
             </div>
           ) : null}
 
-          <details className="jse-editor__advanced" open={showAdvancedJson}>
-            <summary
-              onClick={(event) => {
-                event.preventDefault();
-                setShowAdvancedJson((value) => !value);
-              }}
-            >
-              {t("editor.advanced.summary")}
-            </summary>
+          <details
+            className="jse-editor__advanced"
+            open={showAdvancedJson}
+            onToggle={(event) => setShowAdvancedJson(event.currentTarget.open)}
+          >
+            <summary>{t("editor.advanced.summary")}</summary>
             {editorTab === "schema" ? (
-              <label className="jse-editor__json">
+              <label className="jse-editor__json" htmlFor={schemaJsonId}>
                 {t("editor.advanced.schemaJson")}
                 <JseTextarea
+                  id={schemaJsonId}
                   modelValue={schemaJson}
                   rows={8}
                   disabled={readonly}
@@ -166,9 +166,10 @@ function JsonSchemaFormEditorBody({
               </label>
             ) : null}
             {editorTab === "ui" ? (
-              <label className="jse-editor__json">
+              <label className="jse-editor__json" htmlFor={uiJsonId}>
                 {t("editor.advanced.uiJson")}
                 <JseTextarea
+                  id={uiJsonId}
                   modelValue={uiSchemaJson}
                   rows={8}
                   disabled={readonly}

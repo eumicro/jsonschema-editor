@@ -57,4 +57,39 @@ test.describe("Form-Editor", () => {
 
     expect(errors).toEqual([]);
   });
+
+  test("Attribute-Dialog öffnet zentriert und merkt die letzte Position", async ({ page }) => {
+    await page.getByRole("button", { name: "Attribute von Mensch bearbeiten" }).click();
+    const panel = page.getByRole("dialog", { name: /Attribute – Mensch/ });
+    await expect(panel).toBeVisible();
+
+    const viewport = page.viewportSize();
+    const opened = await panel.boundingBox();
+    expect(viewport).toBeTruthy();
+    expect(opened).toBeTruthy();
+    expect(Math.abs(opened!.x + opened!.width / 2 - viewport!.width / 2)).toBeLessThan(24);
+    expect(Math.abs(opened!.y + opened!.height / 2 - viewport!.height / 2)).toBeLessThan(24);
+
+    const header = panel.locator(".jse-floating-panel__header");
+    const headerBox = await header.boundingBox();
+    expect(headerBox).toBeTruthy();
+    await page.mouse.move(headerBox!.x + 24, headerBox!.y + 12);
+    await page.mouse.down();
+    await page.mouse.move(headerBox!.x + 24 - 160, headerBox!.y + 12 + 70, { steps: 8 });
+    await page.mouse.up();
+
+    const dragged = await panel.boundingBox();
+    expect(dragged).toBeTruthy();
+    expect(Math.abs(dragged!.x - opened!.x)).toBeGreaterThan(40);
+
+    await page.getByRole("button", { name: "Schließen" }).click();
+    await expect(panel).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Attribute von Mensch bearbeiten" }).click();
+    await expect(panel).toBeVisible();
+    const restored = await panel.boundingBox();
+    expect(restored).toBeTruthy();
+    expect(Math.abs(restored!.x - dragged!.x)).toBeLessThan(4);
+    expect(Math.abs(restored!.y - dragged!.y)).toBeLessThan(4);
+  });
 });

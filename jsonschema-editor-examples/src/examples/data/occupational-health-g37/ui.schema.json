@@ -274,7 +274,14 @@
                   "type": "Control",
                   "scope": "#/properties/anamnese/properties/allgemein/properties/sehhilfeArt",
                   "i18n": "g37-screen-precaution.anamnese.allgemein.sehhilfeArt",
-                  "label": "Type of visual aid"
+                  "label": "Type of visual aid",
+                  "rule": {
+                    "effect": "SHOW",
+                    "condition": {
+                      "scope": "#/properties/anamnese/properties/allgemein/properties/sehhilfeVorhanden",
+                      "schema": { "const": true }
+                    }
+                  }
                 }
               ],
               "i18n": "g37-screen-precaution.ui.2.0.0"

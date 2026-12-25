@@ -18,7 +18,6 @@ export interface SchemaTypeExtensionDescriptor {
 const registeredExtensions = new Map<string, SchemaTypeExtensionDescriptor>();
 
 export function registerSchemaTypeExtension(descriptor: SchemaTypeExtensionDescriptor): void {
-  if (registeredExtensions.has(descriptor.id)) return;
   registeredExtensions.set(descriptor.id, descriptor);
 }
 

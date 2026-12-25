@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { Control, Group, Step, Stepper, VerticalLayout } from "@jsonschema-editor/ui-schema";
+import { Control, Group, Step, Stepper, VerticalLayout } from "./model/index.js";
 import {
   canMoveUiElementTo,
   getUiElementAt,
   isLayoutElement,
   moveUiElementTo,
-} from "../../jsonschema-editor-vue/src/utils/ui-editor.ts";
+} from "./editor/ui-editor.js";
 
 describe("moveUiElementTo", () => {
   it("moves a control from a group into a nested vertical layout", () => {

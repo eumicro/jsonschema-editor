@@ -1,11 +1,21 @@
 {
   "en": {
     "assign-resource.ui.0.label": "Person",
-    "assign-resource.ui.0.description": "Enter a person or equipment using type selection"
+    "assign-resource.ui.0.description": "Enter a person or equipment using type selection",
+    "assign-resource.name.label": "Name",
+    "assign-resource.name.description": "Full name",
+    "assign-resource.nummer.label": "Number",
+    "assign-resource.nummer.description": "Serial or inventory number",
+    "Operating resources": "Operating resources"
   },
   "de": {
     "assign-resource.ui.0.label": "Person",
-    "assign-resource.ui.0.description": "Person oder Betriebsmittel per Typauswahl erfassen"
+    "assign-resource.ui.0.description": "Person oder Betriebsmittel per Typauswahl erfassen",
+    "assign-resource.name.label": "Name",
+    "assign-resource.name.description": "Vollständiger Name",
+    "assign-resource.nummer.label": "Nummer",
+    "assign-resource.nummer.description": "Serien- oder Inventarnummer",
+    "Operating resources": "Betriebsmittel"
   },
   "fr": {
     "assign-resource.ui.0.label": "Personne",

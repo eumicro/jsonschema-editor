@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   isFileExtensionConfig,
   normalizeFileConfig,
@@ -21,6 +21,9 @@ export function FileAttributeControl({
   onModelValueChange,
 }: AttributeControlProps) {
   const { t } = useJseI18n();
+  const acceptId = useId();
+  const maxSizeId = useId();
+  const maxFilesId = useId();
   const [draft, setDraft] = useState<FileExtensionConfig>(() =>
     readConfig(modelValue)
   );
@@ -56,11 +59,12 @@ export function FileAttributeControl({
         <span>{t("schemaAttributes.x-file.multiple")}</span>
       </label>
 
-      <label className="jse-file-attr__field">
+      <label className="jse-file-attr__field" htmlFor={acceptId}>
         <span className="jse-file-attr__label">
           {t("schemaAttributes.x-file.acceptTypes")}
         </span>
         <JseInput
+          id={acceptId}
           modelValue={acceptText}
           readOnly={readonly}
           placeholder="image/*, application/pdf"
@@ -78,11 +82,12 @@ export function FileAttributeControl({
         />
       </label>
 
-      <label className="jse-file-attr__field">
+      <label className="jse-file-attr__field" htmlFor={maxSizeId}>
         <span className="jse-file-attr__label">
           {t("schemaAttributes.x-file.maxSize")}
         </span>
         <JseInput
+          id={maxSizeId}
           modelValue={draft.maxSize?.toString() ?? ""}
           readOnly={readonly}
           inputMode="numeric"
@@ -96,11 +101,12 @@ export function FileAttributeControl({
       </label>
 
       {draft.multiple ? (
-        <label className="jse-file-attr__field">
+        <label className="jse-file-attr__field" htmlFor={maxFilesId}>
           <span className="jse-file-attr__label">
             {t("schemaAttributes.x-file.maxFiles")}
           </span>
           <JseInput
+            id={maxFilesId}
             modelValue={(draft.maxFiles ?? 10).toString()}
             readOnly={readonly}
             inputMode="numeric"

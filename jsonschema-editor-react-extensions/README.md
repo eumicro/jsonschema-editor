@@ -21,6 +21,7 @@ Bundled dependencies: `leaflet`, `@geoman-io/leaflet-geoman-free` (map geometry)
 ```tsx
 import { registerDefaultReactExtensions } from "@jsonschema-editor/react-extensions";
 import "@jsonschema-editor/react/style.css";
+import "@jsonschema-editor/react-extensions/style.css";
 
 registerDefaultReactExtensions();
 ```

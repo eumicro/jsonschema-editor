@@ -36,6 +36,7 @@ export {
   buildPropertyScope,
   buildArrayItemScope,
   buildArrayItemPropertyScope,
+  scopePropertyName,
 } from "./scope.js";
 export {
   getValueAtPath,
@@ -44,6 +45,12 @@ export {
   createEmptyDataForSchema,
   normalizeArrayValue,
 } from "./data-instance.js";
+export {
+  createOneOfBranchValue,
+  inferOneOfBranchIndex,
+  rememberOneOfBranch,
+} from "./one-of-branch.js";
+export { isRequiredAtScope } from "./required-scope.js";
 export { schemaFromJSON } from "./parse.js";
 export {
   SchemaDocument,
@@ -55,4 +62,10 @@ export {
   DEFS_SEGMENT,
   type DefsKey,
 } from "./document.js";
+export * from "./editor/schema-type-kinds.js";
+export * from "./editor/schema-editor.js";
+export * from "./editor/schema-document.js";
+export * from "./editor/schema-attributes.js";
+export * from "./editor/schema-tree-actions.js";
+export * from "./editor/schema-editor-types.js";
 

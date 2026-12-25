@@ -2,6 +2,7 @@
 import { onMounted, ref, toRef } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import { todayIsoDate } from "@jsonschema-editor/json-schema-extensions";
+import { formatIsoDateForLocale } from "@jsonschema-editor/ui-schema";
 import {
   JseInput,
   JseSchemaFormField,
@@ -24,7 +25,8 @@ const documentRef = toRef(props, "document");
 const labelRef = toRef(props, "label");
 const i18nKeyRef = toRef(props, "i18nKey");
 const rootData = defineModel<Record<string, unknown>>({ required: true });
-const { t } = useJseI18n();
+const i18n = useJseI18n();
+const { t } = i18n;
 
 const { fieldSchema, value } = useScopedField(rootSchema, rootData, props.scope, documentRef);
 const { displayLabel, description } = useFormFieldLabel(
@@ -55,13 +57,24 @@ onMounted(() => {
 <template>
   <JseSchemaFormField :label="displayLabel" :description="description" :scope="scope">
     <div class="jse-date-today">
-      <JseInput
-        :model-value="(value as string) ?? ''"
-        class="jse-field__input jse-date-today__input"
-        type="date"
-        :disabled="readonly"
-        @update:model-value="value = $event === '' ? undefined : $event"
-      />
+      <div
+        class="jse-date-input"
+        :class="{ 'jse-date-input--filled': typeof value === 'string' && value !== '' }"
+      >
+        <span
+          v-if="typeof value === 'string' && value !== ''"
+          class="jse-date-input__display"
+          aria-hidden="true"
+        >{{ formatIsoDateForLocale(value, i18n.locale) }}</span>
+        <JseInput
+          :model-value="(value as string) ?? ''"
+          class="jse-field__input jse-date-today__input"
+          type="date"
+          :lang="i18n.locale"
+          :disabled="readonly"
+          @update:model-value="value = $event === '' ? undefined : $event"
+        />
+      </div>
       <button
         type="button"
         class="jse-date-today__today"

@@ -4,8 +4,7 @@ const SCOPE_SEGMENT_PATTERN = /\/(?:properties\/([^/]+)|items\/(\d+))/g;
 export function parseScope(scope: string): string[] {
   const segments: string[] = [];
   const regex = new RegExp(SCOPE_SEGMENT_PATTERN.source, "g");
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(scope)) !== null) {
+  for (const match of scope.matchAll(regex)) {
     segments.push(match[1] ?? match[2]);
   }
   return segments;
@@ -28,4 +27,11 @@ export function buildArrayItemPropertyScope(
   propertyName: string,
 ): string {
   return `${buildArrayItemScope(baseScope, index)}/properties/${propertyName}`;
+}
+
+/** Last path segment of a JSON Forms scope, if the scope is non-empty. */
+export function scopePropertyName(scope: string | undefined): string | undefined {
+  if (!scope) return undefined;
+  const match = scope.match(/\/([^/]+)$/);
+  return match?.[1];
 }

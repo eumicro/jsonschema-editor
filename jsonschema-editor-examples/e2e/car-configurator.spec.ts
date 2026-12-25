@@ -38,8 +38,9 @@ test.describe("Auto-Konfigurator (verschachtelt)", () => {
     const output = await readFormOutput(page);
     const modell = (output.fahrzeug as Record<string, unknown>).modell as Record<string, unknown>;
     expect(modell.karosserie).toBe("limousine");
-    expect(modell).toHaveProperty("radstandMm");
+    expect(modell).not.toHaveProperty("radstandMm");
     expect(modell).not.toHaveProperty("bodenhoeheMm");
+    expect(modell.tueren).not.toBe(0);
   });
 
   test("Schema-Feld hinzufügen: Stepper-Layout bleibt, Formular bleibt nutzbar", async ({ page }) => {

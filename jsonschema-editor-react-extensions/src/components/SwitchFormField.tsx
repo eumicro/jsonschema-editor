@@ -33,6 +33,7 @@ export function SwitchFormField({
       <JseSwitch
         modelValue={value === true}
         disabled={readonly}
+        ariaLabel={displayLabel}
         onModelValueChange={setValue}
       />
     </JseSchemaFormField>

@@ -210,5 +210,42 @@ describe("SchemaNode", () => {
       if: json.if,
       then: json.then,
     });
+    expect(restored.ifSchema).toBeDefined();
+    expect(restored.thenSchema).toBeDefined();
+  });
+
+  it("roundtrips additional object and numeric keywords", () => {
+    const json: JsonSchemaObject = {
+      type: "object",
+      minProperties: 1,
+      maxProperties: 4,
+      patternProperties: {
+        "^x-": { type: "string" },
+      },
+      properties: {
+        count: {
+          type: "integer",
+          exclusiveMinimum: 0,
+          exclusiveMaximum: 10,
+          multipleOf: 2,
+        },
+        tags: {
+          type: "array",
+          uniqueItems: true,
+          items: { type: "string" },
+        },
+      },
+    };
+
+    const restored = schemaFromJSON(json) as ObjectSchema;
+    expect(restored.minProperties).toBe(1);
+    expect(restored.maxProperties).toBe(4);
+    expect(restored.patternProperties.get("^x-")?.kind).toBe("string");
+    const count = restored.getProperty("count") as NumberSchema;
+    expect(count.exclusiveMinimum).toBe(0);
+    expect(count.multipleOf).toBe(2);
+    const tags = restored.getProperty("tags") as ArraySchema;
+    expect(tags.uniqueItems).toBe(true);
+    expect(restored.toJSON()).toMatchObject(json);
   });
 });

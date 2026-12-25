@@ -1,10 +1,16 @@
 <script setup lang="ts">
-defineProps<{
+import { useFieldControlId } from "../../composables/useFieldControlId";
+import { useFieldRequired } from "../../composables/useFieldRequired";
+
+const props = defineProps<{
   modelValue?: string | number;
   disabled?: boolean;
+  id?: string;
 }>();
 
 const emit = defineEmits<{ "update:modelValue": [value: string | number] }>();
+const controlId = useFieldControlId(props.id);
+const required = useFieldRequired();
 
 function parseSelectValue(raw: string): string | number {
   if (raw !== "" && !Number.isNaN(Number(raw)) && /^\d+$/.test(raw)) {
@@ -21,10 +27,13 @@ function emitValue(event: Event) {
 
 <template>
   <select
+    :id="controlId"
     class="jse-select"
-    :value="modelValue"
+    :value="modelValue ?? ''"
     :disabled="disabled"
-        @change="emitValue($event)"
+    :required="required"
+    :aria-required="required || undefined"
+    @change="emitValue($event)"
   >
     <slot />
   </select>

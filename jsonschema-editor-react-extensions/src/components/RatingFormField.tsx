@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from "react";
+import { useId, useMemo, type CSSProperties } from "react";
 import { NumberSchema } from "@jsonschema-editor/json-schema";
 import {
   normalizeRatingConfig,
@@ -39,6 +39,7 @@ export function RatingFormField({
   const numericValue =
     typeof value === "number" && Number.isFinite(value) ? value : config.min;
   const fillColor = ratingFillColor(numericValue, config);
+  const groupName = useId();
   const rootStyle = {
     ["--jse-rating-fill"]: fillColor,
   } as CSSProperties;
@@ -59,19 +60,22 @@ export function RatingFormField({
           {levels.map((level) => {
             const active = numericValue + 1e-9 >= level;
             return (
-              <button
+              <label
                 key={level}
-                type="button"
                 className={`jse-rating__symbol${active ? " jse-rating__symbol--active" : ""}`}
                 style={active ? { color: fillColor } : undefined}
-                role="radio"
-                aria-checked={Math.abs(numericValue - level) < 1e-9}
-                aria-label={`${level}`}
-                disabled={readonly}
-                onClick={() => selectLevel(level)}
               >
-                {config.character}
-              </button>
+                <input
+                  className="jse-rating__symbol-input"
+                  type="radio"
+                  name={groupName}
+                  checked={Math.abs(numericValue - level) < 1e-9}
+                  disabled={readonly}
+                  aria-label={`${level}`}
+                  onChange={() => selectLevel(level)}
+                />
+                <span aria-hidden="true">{config.character}</span>
+              </label>
             );
           })}
         </div>

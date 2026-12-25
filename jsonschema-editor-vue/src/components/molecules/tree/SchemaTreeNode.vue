@@ -56,7 +56,15 @@ const { addLabel, editLabel, deleteLabel } = useTreeNodeActionLabels(label, "sch
 </script>
 
 <template>
-  <div v-if="node" class="jse-tree-node">
+  <div
+    v-if="node"
+    class="jse-tree-node"
+    role="treeitem"
+    :tabindex="isSelected ? 0 : -1"
+    :aria-selected="isSelected"
+    :aria-expanded="hasChildren ? isExpanded : undefined"
+    @click="emit('select', path)"
+  >
     <div
       class="jse-tree-node__row"
       :class="{ 'jse-tree-node__row--selected': isSelected }"
@@ -88,7 +96,7 @@ const { addLabel, editLabel, deleteLabel } = useTreeNodeActionLabels(label, "sch
       />
     </div>
 
-    <div v-if="isExpanded && hasChildren" class="jse-tree-node__children">
+    <div v-if="isExpanded && hasChildren" class="jse-tree-node__children" role="group">
       <SchemaTreeNode
         v-for="childPath in children"
         :key="schemaPathKey(childPath)"

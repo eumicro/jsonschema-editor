@@ -20,6 +20,9 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
+      output: {
+        assetFileNames: "style.css",
+      },
       external: [
         "react",
         "react/jsx-runtime",

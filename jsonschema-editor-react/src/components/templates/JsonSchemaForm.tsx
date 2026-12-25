@@ -4,10 +4,11 @@ import {
   useEffect,
   useImperativeHandle,
   useMemo,
+  useRef,
   type FormEvent,
 } from "react";
-import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
+import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import { FormDataProvider } from "../../context/FormDataContext.js";
 import {
   FormValidationProvider,
@@ -27,6 +28,18 @@ import { UiElementRenderer } from "../molecules/ui/UiFormElementResolver.js";
 import "../../style.css";
 
 registerDefaultControls();
+
+function useFormSessionKey(schema: SchemaDocument, uiSchema: UiSchema): number {
+  const sessionRef = useRef({ schema, uiSchema, key: 0 });
+  if (sessionRef.current.schema !== schema || sessionRef.current.uiSchema !== uiSchema) {
+    sessionRef.current = {
+      schema,
+      uiSchema,
+      key: sessionRef.current.key + 1,
+    };
+  }
+  return sessionRef.current.key;
+}
 
 export interface JsonSchemaFormProps {
   schema: SchemaDocument;
@@ -63,12 +76,14 @@ export const JsonSchemaForm = forwardRef<JsonSchemaFormHandle, JsonSchemaFormPro
         }),
       [props.fallbackLocale, props.locale, props.messages, props.translate],
     );
+    const formSession = useFormSessionKey(props.schema, props.uiSchema);
 
     return (
       <JseI18nProvider options={i18nOptions}>
         <RegistriesProvider>
           <FormDataProvider data={props.data} onDataChange={props.onDataChange}>
             <FormValidationProvider
+              key={formSession}
               schema={props.schema}
               data={props.data}
               enabled={props.validation !== false}

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { useFieldControlId } from "../../composables/useFieldControlId";
+import { useFieldRequired } from "../../composables/useFieldRequired";
+
 const props = defineProps<{
   modelValue?: boolean;
   disabled?: boolean;
@@ -6,6 +9,9 @@ const props = defineProps<{
   /** Accessible name when not wrapped by a visible label. */
   ariaLabel?: string;
 }>();
+
+const controlId = useFieldControlId(props.id);
+const required = useFieldRequired();
 
 const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 
@@ -17,12 +23,13 @@ function toggle() {
 
 <template>
   <button
-    :id="id"
+    :id="controlId"
     type="button"
     class="jse-switch"
     role="switch"
     :aria-checked="modelValue ? 'true' : 'false'"
     :aria-label="ariaLabel"
+    :aria-required="required || undefined"
     :disabled="disabled"
     @click="toggle"
   >

@@ -3,7 +3,7 @@ import { computed, toRef, watch } from "vue";
 import type { ArraySchema, SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import { buildArrayItemScope } from "@jsonschema-editor/json-schema";
 import type { UiElement } from "@jsonschema-editor/ui-schema";
-import { resolveControlDetailSchema } from "@jsonschema-editor/ui-schema";
+import { omitElementLabelPropFromUi, resolveControlDetailSchema } from "@jsonschema-editor/ui-schema";
 import { useFormFieldLabel } from "../../../composables/useFormFieldLabel";
 import { useJseI18n } from "../../../composables/useJseI18n";
 import { useArrayFieldValue, useScopedField } from "../../../composables/useScopedField";
@@ -13,7 +13,7 @@ import {
   setArrayItemLabelValue,
   type ElementLabelProp,
 } from "../../../utils/array-item-label";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import JseButton from "../../atoms/JseButton.vue";
 import UiFormElementResolver from "../ui/UiFormElementResolver.vue";
 import SchemaFormFieldResolver from "./SchemaFormFieldResolver.vue";
@@ -66,6 +66,14 @@ const labelProp = computed(() =>
 );
 
 const items = useArrayFieldValue(rootData, path);
+
+const visibleDetail = computed(() => {
+  if (!props.detail || !labelProp.value) return props.detail;
+  const propertyName = Array.isArray(labelProp.value)
+    ? labelProp.value[labelProp.value.length - 1]
+    : labelProp.value;
+  return omitElementLabelPropFromUi(props.detail, propertyName);
+});
 
 watch(
   [items, arraySchema],
@@ -161,9 +169,9 @@ function removeItem(index: number): void {
       </header>
 
       <UiFormElementResolver
-        v-if="detail"
+        v-if="visibleDetail"
         v-model="rootData"
-        :element="detail"
+        :element="visibleDetail"
         :schema="schema"
         :document="document"
         :readonly="effectiveReadonly"

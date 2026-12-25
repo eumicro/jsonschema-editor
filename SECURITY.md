@@ -10,8 +10,10 @@
 
 Please **do not** report security vulnerabilities as a public GitHub issue.
 
-Instead, send an email or private message to the maintainers of the repository
-[jsonschema-editor/jsonschema-editor](https://github.com/eumicro/jsonschema-editor).
+Instead, report privately to the maintainers of
+[eumicro/jsonschema-editor](https://github.com/eumicro/jsonschema-editor)
+via [GitHub private vulnerability reporting](https://github.com/eumicro/jsonschema-editor/security/advisories/new)
+or a private message to the repository owner.
 
 Please include:
 

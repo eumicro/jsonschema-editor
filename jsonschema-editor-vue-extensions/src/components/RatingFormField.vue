@@ -75,21 +75,24 @@ function selectLevel(level: number): void {
   <JseSchemaFormField :label="displayLabel" :description="description" :scope="scope">
     <div class="jse-rating" :style="rootStyle">
       <div class="jse-rating__symbols" role="radiogroup" :aria-label="displayLabel">
-        <button
+        <label
           v-for="level in levels"
           :key="level"
-          type="button"
           class="jse-rating__symbol"
           :class="{ 'jse-rating__symbol--active': isActive(level) }"
           :style="isActive(level) ? { color: fillColor } : undefined"
-          role="radio"
-          :aria-checked="Math.abs(numericValue - level) < 1e-9"
-          :aria-label="`${level}`"
-          :disabled="readonly"
-          @click="selectLevel(level)"
         >
-          {{ config.character }}
-        </button>
+          <input
+            class="jse-rating__symbol-input"
+            type="radio"
+            :name="scope"
+            :checked="Math.abs(numericValue - level) < 1e-9"
+            :disabled="readonly"
+            :aria-label="`${level}`"
+            @change="selectLevel(level)"
+          />
+          <span aria-hidden="true">{{ config.character }}</span>
+        </label>
       </div>
       <output class="jse-rating__value">{{ numericValue.toFixed(config.step < 1 ? 1 : 0) }}</output>
     </div>

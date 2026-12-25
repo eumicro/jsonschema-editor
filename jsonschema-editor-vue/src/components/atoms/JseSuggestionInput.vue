@@ -12,6 +12,7 @@ const props = defineProps<{
   disabled?: boolean;
   placeholder?: string;
   listId?: string;
+  id?: string;
 }>();
 
 const emit = defineEmits<{
@@ -25,6 +26,7 @@ const datalistId = computed(() => props.listId ?? `jse-suggestions-${generatedId
 <template>
   <div class="jse-suggestion-input">
     <input
+      :id="id"
       class="jse-input jse-suggestion-input__field"
       type="text"
       role="combobox"

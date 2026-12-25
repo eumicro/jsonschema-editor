@@ -135,6 +135,8 @@ export function ValuesSourceFormField({
           <option disabled value="">
             …
           </option>
+        ) : value == null || value === "" ? (
+          <option value=""></option>
         ) : null}
         {options.map((option) => (
           <option key={`${option.value}-${option.label}`} value={option.value}>

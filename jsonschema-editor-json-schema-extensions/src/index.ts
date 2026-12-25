@@ -81,6 +81,7 @@ export {
   isFieldHidden,
   setFieldBooleanFlag,
 } from "./field-flags.js";
+export { isSchemaFieldReadOnly, isSchemaFieldHidden } from "./form-field-behavior.js";
 
 export {
   COMPUTED_ATTRIBUTE,
@@ -215,3 +216,4 @@ export type {
   RelationFieldProvider,
   RelationTargetAllow,
 } from "./relation.js";
+export { labelMapControls } from "./map-control-label.js";

@@ -4,4 +4,5 @@ export {
   buildPropertyScope,
   buildArrayItemScope,
   buildArrayItemPropertyScope,
+  scopePropertyName,
 } from "@jsonschema-editor/json-schema";

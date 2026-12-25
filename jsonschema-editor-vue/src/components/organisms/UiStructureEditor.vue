@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, ref } from "vue";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { UiElement } from "@jsonschema-editor/ui-schema";
 import UiTreeNode from "../molecules/tree/UiTreeNode.vue";
@@ -21,9 +21,11 @@ import {
   type UiPath,
 } from "../../utils/ui-editor";
 import { useJseI18n } from "../../composables/useJseI18n";
+import { onTreeKeydown } from "../../composables/useTreeKeyboard";
 import { useEditorContext } from "../../composables/useEditorContext";
 import type { JseLocale } from "../../i18n/types";
 import type { UiLabelMessages } from "../../utils/ui-label-messages";
+import { syncUiI18nPrefix } from "../../utils/sync-ui-i18n-prefix";
 
 const props = defineProps<{
   root: UiElement;
@@ -50,8 +52,6 @@ const addDialogOpen = ref(false);
 const attributesDialogOpen = ref(false);
 const addTargetPath = ref<UiPath>([]);
 const attributesTargetPath = ref<UiPath>([]);
-const addPanelRef = ref<InstanceType<typeof JseFloatingPanel> | null>(null);
-const attributesPanelRef = ref<InstanceType<typeof JseFloatingPanel> | null>(null);
 
 const attributesPanelTitle = computed(() => {
   try {
@@ -89,33 +89,25 @@ function togglePath(path: UiPath) {
   expandedKeys.value = next;
 }
 
-async function anchorPanel(
-  panelRef: InstanceType<typeof JseFloatingPanel> | null,
-  event: MouseEvent,
-) {
-  await nextTick();
-  const target = event.currentTarget;
-  const row =
-    target instanceof HTMLElement
-      ? (target.closest(".jse-tree-node__row") ?? target.closest(".jse-layout-block__header"))
-      : null;
-  if (row instanceof HTMLElement) panelRef?.anchorNear(row);
-}
-
-async function openAddDialog(path: UiPath, event: MouseEvent) {
+function openAddDialog(path: UiPath) {
   attributesDialogOpen.value = false;
   addTargetPath.value = path;
   emit("update:selectedPath", path);
   addDialogOpen.value = true;
-  await anchorPanel(addPanelRef.value, event);
 }
 
-async function openAttributesDialog(path: UiPath, event: MouseEvent) {
+function openAttributesDialog(path: UiPath) {
   addDialogOpen.value = false;
   attributesTargetPath.value = path;
   emit("update:selectedPath", path);
+  if (props.labelLocales && props.labelLocales.length > 0) {
+    const synced = syncUiI18nPrefix(props.root, path, props.document, props.messages);
+    if (synced.changed) {
+      emit("update:root", synced.root);
+      if (synced.messages) emit("update:messages", synced.messages);
+    }
+  }
   attributesDialogOpen.value = true;
-  await anchorPanel(attributesPanelRef.value, event);
 }
 
 function deleteAtPath(path: UiPath) {
@@ -240,6 +232,7 @@ function onTreeDrop(targetPath: UiPath, sourcePath: UiPath) {
       :selected-path="selectedPath"
       :document="document"
       @palette-drag="paletteKind = $event"
+      @palette-insert="(next, path) => patchRoot(next, path)"
     />
 
     <div
@@ -248,6 +241,7 @@ function onTreeDrop(targetPath: UiPath, sourcePath: UiPath) {
       role="tree"
       :aria-label="t('uiStructure.treeAria')"
       @dragend="onDragEnd"
+      @keydown="onTreeKeydown"
     >
       <UiTreeNode
         :root="root"
@@ -271,7 +265,11 @@ function onTreeDrop(targetPath: UiPath, sourcePath: UiPath) {
       <span class="jse-structure-editor__status-name">{{ selectedLabel }}</span>
     </div>
 
-    <JseFloatingPanel ref="addPanelRef" v-model="addDialogOpen" :title="t('uiStructure.addElement')">
+    <JseFloatingPanel
+      v-model="addDialogOpen"
+      :title="t('uiStructure.addElement')"
+      persist-key="ui-add"
+    >
       <UiElementActions
         :root="root"
         :target-path="addTargetPath"
@@ -282,9 +280,9 @@ function onTreeDrop(targetPath: UiPath, sourcePath: UiPath) {
     </JseFloatingPanel>
 
     <JseFloatingPanel
-      ref="attributesPanelRef"
       v-model="attributesDialogOpen"
       :title="attributesPanelTitle"
+      persist-key="ui-attributes"
       :initial-width="380"
       :initial-height="360"
     >

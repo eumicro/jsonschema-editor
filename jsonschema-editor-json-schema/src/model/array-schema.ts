@@ -17,6 +17,7 @@ export class ArraySchema extends CompositeSchema {
   private _tupleKeyword: ArrayTupleKeyword = "prefixItems";
   private _minItems?: number;
   private _maxItems?: number;
+  private _uniqueItems?: boolean;
 
   constructor(
     registry?: JsonSchemaAttributeRegistry,
@@ -109,6 +110,14 @@ export class ArraySchema extends CompositeSchema {
     this._maxItems = value;
   }
 
+  get uniqueItems(): boolean | undefined {
+    return this._uniqueItems;
+  }
+
+  set uniqueItems(value: boolean | undefined) {
+    this._uniqueItems = value;
+  }
+
   getChildren(): readonly SchemaNode[] {
     if (this._prefixItems.length) return this._prefixItems;
     return this._items ? [this._items] : [];
@@ -153,6 +162,7 @@ export class ArraySchema extends CompositeSchema {
     node.applyTypeFrom(json);
     node._minItems = json.minItems;
     node._maxItems = json.maxItems;
+    node._uniqueItems = json.uniqueItems;
 
     const prefixItems = json.prefixItems as JsonSchemaObject[] | undefined;
     if (prefixItems?.length) {
@@ -184,6 +194,7 @@ export class ArraySchema extends CompositeSchema {
     copy._tupleKeyword = this._tupleKeyword;
     copy._minItems = this._minItems;
     copy._maxItems = this._maxItems;
+    copy._uniqueItems = this._uniqueItems;
     return copy;
   }
 
@@ -223,6 +234,7 @@ export class ArraySchema extends CompositeSchema {
 
     if (this._minItems !== undefined) json.minItems = this._minItems;
     if (this._maxItems !== undefined) json.maxItems = this._maxItems;
+    if (this._uniqueItems !== undefined) json.uniqueItems = this._uniqueItems;
   }
 
   protected resolvePathImpl(segments: readonly string[]): SchemaNode | undefined {

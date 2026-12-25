@@ -25,9 +25,10 @@
     "@jsonschema-editor/vue": "workspace:*",
     "@jsonschema-editor/vue-extensions": "workspace:*",
     "codemirror": "^6.0.2",
-    "vue": "^3.5.16"
+    "vue": "^3.5.42"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.52.0",
     "@types/pngjs": "^6.0.5",
     "@vitejs/plugin-vue": "^5.2.4",

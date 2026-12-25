@@ -149,11 +149,24 @@ function registerSchemaAttributeControls(): void {
       "schema-attr-string",
     )
     .registerNames(
-      ["minLength", "maxLength", "minimum", "maximum", "minItems", "maxItems"],
+      [
+        "minLength",
+        "maxLength",
+        "minimum",
+        "maximum",
+        "exclusiveMinimum",
+        "exclusiveMaximum",
+        "multipleOf",
+        "minItems",
+        "maxItems",
+        "minProperties",
+        "maxProperties",
+      ],
       NumberAttributeControl,
       10,
       "schema-attr-number",
     )
+    .registerNames(["uniqueItems"], BooleanAttributeControl, 10, "schema-attr-boolean")
     .registerNames(["enum", "examples"], JsonAttributeControl, 10, "schema-attr-json")
     .registerMatch(
       (ctx) =>

@@ -20,6 +20,7 @@ import {
 export type FormValidationMode = "blur" | "change";
 
 export interface FormValidationContext {
+  schema: Ref<SchemaDocument>;
   enabled: Ref<boolean>;
   mode: Ref<FormValidationMode>;
   isValid: Ref<boolean>;
@@ -59,7 +60,16 @@ export function setupFormValidation(options: SetupFormValidationOptions): FormVa
     }
   }
 
-  watch(() => options.schema.value, recompileValidator, { immediate: true });
+  watch(
+    () => options.schema.value,
+    () => {
+      submitted.value = false;
+      touchedScopes.value = new Set();
+      errorsByScope.value = new Map();
+      recompileValidator();
+    },
+    { immediate: true },
+  );
 
   function runValidation(): Map<string, string[]> {
     if (!enabled.value || !validator.value) {
@@ -109,6 +119,7 @@ export function setupFormValidation(options: SetupFormValidationOptions): FormVa
   const isValid = computed(() => errorsByScope.value.size === 0);
 
   const context: FormValidationContext = {
+    schema: options.schema,
     enabled,
     mode,
     isValid,

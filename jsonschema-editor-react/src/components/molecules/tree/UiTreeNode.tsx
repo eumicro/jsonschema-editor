@@ -69,6 +69,7 @@ export function UiTreeNode({
   const { addLabel, editLabel, deleteLabel } = useTreeNodeActionLabels(label, "ui");
 
   function handleDragStart(event: React.DragEvent) {
+    event.stopPropagation();
     if (readonly) {
       event.preventDefault();
       return;
@@ -81,11 +82,13 @@ export function UiTreeNode({
   function handleDragOver(event: React.DragEvent) {
     if (readonly || !isContainer || !dragSourcePath) return;
     event.preventDefault();
+    event.stopPropagation();
     setIsDragOver(true);
   }
 
   function handleDrop(event: React.DragEvent) {
     event.preventDefault();
+    event.stopPropagation();
     setIsDragOver(false);
     if (readonly || !dragSourcePath) return;
     const targetPath =
@@ -94,7 +97,29 @@ export function UiTreeNode({
   }
 
   return (
-    <div className="jse-tree-node">
+    <div
+      className="jse-tree-node"
+      role="treeitem"
+      tabIndex={isSelected ? 0 : -1}
+      aria-selected={isSelected}
+      aria-expanded={isContainer && children.length > 0 ? isExpanded : undefined}
+      draggable={!readonly}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect(path);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          onSelect(path);
+        }
+      }}
+      onDragStart={handleDragStart}
+      onDragOver={handleDragOver}
+      onDragLeave={() => setIsDragOver(false)}
+      onDrop={handleDrop}
+    >
       <div
         className={[
           "jse-tree-node__row",
@@ -104,12 +129,6 @@ export function UiTreeNode({
           .filter(Boolean)
           .join(" ")}
         style={{ paddingLeft: `${depth * 16 + 4}px` }}
-        draggable={!readonly}
-        onClick={() => onSelect(path)}
-        onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
-        onDragLeave={() => setIsDragOver(false)}
-        onDrop={handleDrop}
       >
         <JseTreeToggle
           hasChildren={isContainer && children.length > 0}
@@ -138,7 +157,7 @@ export function UiTreeNode({
       </div>
 
       {isExpanded && children.length > 0 ? (
-        <div className="jse-tree-node__children">
+        <fieldset className="jse-tree-node__children">
           {children.map((childPath) => (
             <UiTreeNode
               key={uiPathKey(childPath)}
@@ -158,7 +177,7 @@ export function UiTreeNode({
               onDrop={onDrop}
             />
           ))}
-        </div>
+        </fieldset>
       ) : null}
     </div>
   );

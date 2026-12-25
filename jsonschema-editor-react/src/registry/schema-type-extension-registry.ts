@@ -2,9 +2,9 @@ import type { SchemaNode } from "@jsonschema-editor/json-schema";
 
 export interface SchemaTypeExtensionDescriptor {
   id: string;
-  label: string;
+  label?: string;
   create: () => SchemaNode;
-  match: (node: SchemaNode) => boolean;
+  match?: (node: SchemaNode) => boolean;
   /**
    * When multiple extensions match the same node (e.g. computed + presentation),
    * the highest priority wins for the display/selected kind.
@@ -34,7 +34,7 @@ export function resolveSchemaTypeExtensionId(node: SchemaNode): string | undefin
   let bestId: string | undefined;
   let bestPriority = Number.NEGATIVE_INFINITY;
   for (const extension of registeredSchemaTypes.values()) {
-    if (!extension.match(node)) continue;
+    if (!extension.match?.(node)) continue;
     const priority = extension.matchPriority ?? 0;
     if (priority > bestPriority) {
       bestPriority = priority;

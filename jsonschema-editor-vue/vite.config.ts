@@ -26,8 +26,10 @@ export default defineConfig({
       external: [
         "vue",
         "@jsonschema-editor/json-schema",
+        "@jsonschema-editor/json-schema-extensions",
         "@jsonschema-editor/ui-schema",
         "@jsonschema-editor/ui-schema/bridge",
+        "@jsonschema-editor/ui-schema/validation",
       ],
     },
   },

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import { resolveUiI18nString, type Category, type Categorization } from "@jsonschema-editor/ui-schema";
 import JseTabs from "../../atoms/JseTabs.vue";
@@ -19,6 +19,13 @@ const data = defineModel<Record<string, unknown>>({ required: true });
 
 const { t, te } = useJseI18n();
 const activeTab = ref("0");
+
+watch(
+  () => props.element,
+  () => {
+    activeTab.value = "0";
+  },
+);
 
 const categories = computed(() =>
   props.element.elements.filter((child): child is Category => child.elementKind === "Category"),

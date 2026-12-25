@@ -20,6 +20,7 @@ import {
 export type FormValidationMode = "blur" | "change";
 
 export interface FormValidationContextValue {
+  schema: SchemaDocument;
   enabled: boolean;
   mode: FormValidationMode;
   isValid: boolean;
@@ -51,7 +52,15 @@ export function FormValidationProvider({
   const [submitted, setSubmitted] = useState(false);
   const [touchedScopes, setTouchedScopes] = useState<Set<string>>(() => new Set());
   const [errorsByScope, setErrorsByScope] = useState<Map<string, string[]>>(() => new Map());
+  const [schemaSession, setSchemaSession] = useState(schema);
   const validatorRef = useRef<ValidateFunction | null>(null);
+
+  if (schema !== schemaSession) {
+    setSchemaSession(schema);
+    setSubmitted(false);
+    setTouchedScopes(new Set());
+    setErrorsByScope(new Map());
+  }
 
   const translate: FormValidationTranslate = useCallback(
     (key, params) => t(key, params),
@@ -117,6 +126,7 @@ export function FormValidationProvider({
 
   const value = useMemo<FormValidationContextValue>(
     () => ({
+      schema,
       enabled,
       mode,
       isValid: errorsByScope.size === 0,
@@ -130,6 +140,7 @@ export function FormValidationProvider({
       onFieldBlur,
     }),
     [
+      schema,
       enabled,
       errorsByScope.size,
       getFieldError,

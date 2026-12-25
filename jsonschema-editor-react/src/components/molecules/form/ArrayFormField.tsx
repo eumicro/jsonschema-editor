@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import type { ArraySchema } from "@jsonschema-editor/json-schema";
 import { buildArrayItemScope } from "@jsonschema-editor/json-schema";
-import { resolveControlDetailSchema } from "@jsonschema-editor/ui-schema";
+import { omitElementLabelPropFromUi, resolveControlDetailSchema } from "@jsonschema-editor/ui-schema";
 import { useFormFieldLabel } from "../../../hooks/useFormFieldLabel.js";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 import { useArrayFieldValue, useScopedField } from "../../../hooks/useScopedField.js";
@@ -10,7 +10,7 @@ import {
   resolveItemLabelProp,
   setArrayItemLabelValue,
 } from "../../../utils/array-item-label.js";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior.js";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import type { FormFieldProps } from "../../../types/form-field-props.js";
 import { JseButton } from "../../atoms/JseButton.js";
 import { SchemaFormFieldResolver } from "./SchemaFormFieldResolver.js";
@@ -62,6 +62,12 @@ export function ArrayFormField(props: ArrayFormFieldProps) {
     [controlOptions, elementLabelProp, itemSchema],
   );
 
+  const visibleDetail = useMemo(() => {
+    if (!detail || !labelProp) return detail;
+    const propertyName = Array.isArray(labelProp) ? labelProp[labelProp.length - 1] : labelProp;
+    return omitElementLabelPropFromUi(detail, propertyName);
+  }, [detail, labelProp]);
+
   useEffect(() => {
     if (arraySchema && !Array.isArray(items)) {
       setItems([]);
@@ -107,7 +113,7 @@ export function ArrayFormField(props: ArrayFormFieldProps) {
       ) : null}
 
       {items.map((_, index) => (
-        <article key={`${scope}-item-${index}-of-${items.length}`} className="jse-array-item">
+        <article key={`${scope}-item-${String(index)}-of-${items.length}`} className="jse-array-item">
           <header className="jse-array-item__header">
             {labelProp ? (
               <input
@@ -132,9 +138,9 @@ export function ArrayFormField(props: ArrayFormFieldProps) {
               </JseButton>
             ) : null}
           </header>
-          {detail ? (
+          {visibleDetail ? (
             <UiFormElementResolver
-              element={detail}
+              element={visibleDetail}
               schema={schema}
               document={document}
               data={data}

@@ -11,6 +11,7 @@ import {
   isGeometryCollection,
   normalizeGeometryConfig,
   readGeometryConfig,
+  labelMapControls,
   type GeoJsonGeometry,
   type GeoJsonGeometryCollection,
   type NormalizedGeometryConfig,
@@ -228,6 +229,7 @@ function applyDrawControls(
     rotateMode: false,
     cutPolygon: false,
   });
+  labelMapControls(map.getContainer());
 
   if (readonly) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -480,9 +482,11 @@ export function GeometryCollectionFormField({
 
       mapInstanceRef.current = map;
       featureGroupRef.current = group;
+      labelMapControls(map.getContainer());
 
       rafId = requestAnimationFrame(() => {
         if (cancelled || !isMapAlive(map)) return;
+        labelMapControls(map.getContainer());
         try {
           map.invalidateSize();
         } catch {

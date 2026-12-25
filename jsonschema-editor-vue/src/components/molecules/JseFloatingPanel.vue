@@ -12,10 +12,9 @@ const props = withDefaults(
     initialY?: number;
     initialWidth?: number;
     initialHeight?: number;
+    persistKey?: string;
   }>(),
   {
-    initialX: 24,
-    initialY: 24,
     initialWidth: 320,
     initialHeight: 280,
   },
@@ -30,6 +29,7 @@ const panel = useFloatingPanel({
   initialY: props.initialY,
   initialWidth: props.initialWidth,
   initialHeight: props.initialHeight,
+  persistKey: props.persistKey,
 });
 
 const panelStyle = computed(() => ({

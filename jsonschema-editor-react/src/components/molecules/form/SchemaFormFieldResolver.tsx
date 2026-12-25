@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { resolveCompositionAtScope } from "@jsonschema-editor/ui-schema/bridge";
 import { useSchemaFormTypeRegistry } from "../../../context/RegistriesContext.js";
 import { createFormFieldMatchContext } from "../../../registry/form-field-context.js";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior.js";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import type { FormFieldProps } from "../../../types/form-field-props.js";
 import { useScopedField } from "../../../hooks/useScopedField.js";
 import { DefaultFormField } from "./DefaultFormField.js";

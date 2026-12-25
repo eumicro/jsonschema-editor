@@ -1,6 +1,6 @@
 # @jsonschema-editor/react
 
-JSON Schema fillable form for **React** (scaffold / MVP).
+JSON Schema form editor and fillable form for **React 18/19**.
 
 **Live demo:** [jsonschema-editor.cloudapplication.net](https://jsonschema-editor.cloudapplication.net/)
 
@@ -57,11 +57,13 @@ export function ContactForm() {
 
 ## Status
 
-Parity with `@jsonschema-editor/vue` for core form + visual editor:
+Core form and visual editor match `@jsonschema-editor/vue`:
 
 - `JsonSchemaForm` — fillable form with validation
 - `JsonSchemaFormEditor` — schema/UI structure editor (tree, layout drag & drop, attribute panels)
-- All extensions via `@jsonschema-editor/react-extensions` (format, values-source, computed, file, geometry)
+- Extensions via `@jsonschema-editor/react-extensions` (format, values-source, computed, file, geometry, rating, progress bar, switch)
+
+Relation fields (`x-relation-reference` / `x-relation-snapshot`) are included. See [COMPATIBILITY.md](../COMPATIBILITY.md).
 
 Playwright E2E: `pnpm --filter jsonschema-editor-examples-react run test:e2e`
 

@@ -1,12 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import { SchemaTreeNode } from "../molecules/tree/SchemaTreeNode.js";
 import { SchemaDefsTreeNode } from "../molecules/tree/SchemaDefsTreeNode.js";
 import { SchemaAttributesPanel } from "../molecules/panels/SchemaAttributesPanel.js";
-import {
-  JseFloatingPanel,
-  type JseFloatingPanelHandle,
-} from "../molecules/JseFloatingPanel.js";
+import { JseFloatingPanel } from "../molecules/JseFloatingPanel.js";
 import { SchemaElementActions } from "../molecules/SchemaElementActions.js";
 import {
   DEFS_SEGMENT,
@@ -19,6 +16,7 @@ import {
 } from "../../utils/schema-document.js";
 import { schemaPathKey, type SchemaPath } from "../../utils/schema-editor.js";
 import { useJseI18n } from "../../context/JseI18nContext.js";
+import { onTreeKeydown } from "../../hooks/useTreeKeyboard.js";
 
 export interface SchemaStructureEditorProps {
   document: SchemaDocument;
@@ -48,9 +46,6 @@ export function SchemaStructureEditor({
   const [attributesDialogOpen, setAttributesDialogOpen] = useState(false);
   const [addTargetPath, setAddTargetPath] = useState<SchemaPath>([]);
   const [attributesTargetPath, setAttributesTargetPath] = useState<SchemaPath>([]);
-  const addPanelRef = useRef<JseFloatingPanelHandle>(null);
-  const attributesPanelRef = useRef<JseFloatingPanelHandle>(null);
-
   useEffect(() => {
     setExpandedKeys((current) => {
       const next = new Set(current);
@@ -112,39 +107,25 @@ export function SchemaStructureEditor({
     setExpandedKeys((current) => new Set([...current, schemaPathKey(path)]));
   }, []);
 
-  const anchorPanel = useCallback(
-    (panelRef: React.RefObject<JseFloatingPanelHandle | null>, event: React.MouseEvent) => {
-      window.requestAnimationFrame(() => {
-        const target = event.currentTarget;
-        const row =
-          target instanceof HTMLElement ? target.closest(".jse-tree-node__row") : null;
-        if (row instanceof HTMLElement) panelRef.current?.anchorNear(row);
-      });
-    },
-    [],
-  );
-
   const openAddDialog = useCallback(
-    (path: SchemaPath, event: React.MouseEvent) => {
+    (path: SchemaPath) => {
       setAttributesDialogOpen(false);
       setAddTargetPath(path);
       onSelectedPathChange(path);
       setAddDialogOpen(true);
-      anchorPanel(addPanelRef, event);
     },
-    [anchorPanel, onSelectedPathChange],
+    [onSelectedPathChange],
   );
 
   const openAttributesDialog = useCallback(
-    (path: SchemaPath, event: React.MouseEvent) => {
+    (path: SchemaPath) => {
       if (!isValidDocumentPath(document, path)) return;
       setAddDialogOpen(false);
       setAttributesTargetPath(path);
       onSelectedPathChange(path);
       setAttributesDialogOpen(true);
-      anchorPanel(attributesPanelRef, event);
     },
-    [anchorPanel, document, onSelectedPathChange],
+    [document, onSelectedPathChange],
   );
 
   const deleteAtPath = useCallback(
@@ -173,6 +154,7 @@ export function SchemaStructureEditor({
         className="jse-structure-editor__tree"
         role="tree"
         aria-label={t("schemaStructure.treeAria")}
+        onKeyDown={onTreeKeydown}
       >
         <SchemaTreeNode
           document={document}
@@ -206,10 +188,10 @@ export function SchemaStructureEditor({
       </div>
 
       <JseFloatingPanel
-        ref={addPanelRef}
         open={addDialogOpen}
         onOpenChange={setAddDialogOpen}
         title={t("schemaStructure.addElement")}
+        persistKey="schema-add"
       >
         <SchemaElementActions
           document={document}
@@ -227,10 +209,10 @@ export function SchemaStructureEditor({
       </JseFloatingPanel>
 
       <JseFloatingPanel
-        ref={attributesPanelRef}
         open={attributesDialogOpen}
         onOpenChange={setAttributesDialogOpen}
         title={attributesPanelTitle}
+        persistKey="schema-attributes"
         initialWidth={360}
         initialHeight={420}
       >

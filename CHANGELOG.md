@@ -14,6 +14,104 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- Compatibility, versioning, theming, renderer, and API documents
+- UI Schema `rule` evaluation in Vue and React forms
+- React relation extensions and `./style.css` export
+- First-class roundtrip for `uniqueItems`, `multipleOf`, exclusive bounds, `minProperties` / `maxProperties`, and `patternProperties`
+- CI typecheck, lint, audit, coverage, Node matrix, and Playwright Firefox/WebKit
+- Keyboard insertion from the layout palette and arrow-key navigation for categorization tabs
+- G37 visual-aid type is shown only while a visual aid is present
+
+### Fixed
+
+- React form labels no longer replace the accessible names of nested action buttons
+- React categorization tabs move focus with Left/Right arrows
+- Stepper keeps every step label visible instead of collapsing inactive labels
+- Demo header keeps navigation labels on one line and wraps the top bar as a whole
+- Stepper and categorization reset when the form UI schema changes
+- Form validation and local UI state no longer leak when `JsonSchemaForm` receives a new schema or UI schema
+- Switching a oneOf branch restores cached values, keeps the selected branch when the new instance is still empty, and no longer writes empty strings or numeric zeros
+- Date and date-time fields show the form locale even when the browser locale differs
+- Required fields show an asterisk and `aria-required`
+- Empty enum and values-source selects stay empty until a value is chosen
+- Nested form labels use the existing UI i18n prefix when messages exist
+- Array item headers no longer repeat the `elementLabelProp` field
+- Schema and UI trees support keyboard focus and arrow keys
+- Demo workspace tabs use roving tabindex; the hidden scenario select has an accessible name
+- Newsletter switches and map toolbar controls expose accessible names
+- The demo JSON tab applies valid edits and ignores invalid JSON
+- Schema and UI attribute dialogs open in the browser-window center and restore the last dragged position
+- Schema tree listing no longer sends debug requests from the editor library
+- Vue synchronizes UI i18n prefixes when opening attribute dialogs, matching React
+- Syncing required controls into a Stepper or Categorization no longer inserts invalid children
+- React layout-editor titles no longer inherit the generic editor button border
+- React invalid selects use the same red border as Vue
+
+### Changed
+
+- Shared schema-editor, UI-editor, and form-validation helpers live in the model packages; Vue and React wire them
+- `@jsonschema-editor/ui-schema` depends on `@jsonschema-editor/json-schema` because the published entry imports it
+
+## [0.1.18] - 2026-10-10
+
+
+
+### Fixed
+
+- Proxy-safe `cloneJsonCompatible` for schema/UI attribute clones (fixes Vue Proxy `structuredClone` failures)
+- Restore `x-relation-reference` / `x-relation-snapshot` APIs and Vue relation form controls
+
+
+
+## [0.1.17] - 2026-07-27
+
+
+
+### Added
+
+- Schema editor `readonly` mode
+- Boolean `x-switch` custom field and polished checkbox/switch atoms
+
+
+
+### Fixed
+
+- Vue categorization tab styles aligned with React
+
+
+
+## [0.1.16] - 2026-07-27
+
+
+
+### Changed
+
+- Internal package version alignment (no user-facing notes in package changelogs)
+
+
+
+## [0.1.15] - 2026-07-27
+
+
+
+### Changed
+
+- Package homepage and READMEs point at the live demo site
+
+
+
+## [0.1.14] - 2026-07-26
+
+
+
+### Added
+
+- PayPal funding metadata for npm and GitHub Sponsors button
+
 
 
 ## [0.1.13] - 2026-07-26
@@ -356,7 +454,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
-[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.1.11...HEAD
+[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.2.0...HEAD
+
+[0.2.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.2.0
+
+[0.1.18]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.18
+
+[0.1.17]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.17
+
+[0.1.16]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.16
+
+[0.1.15]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.15
+
+[0.1.14]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.14
+
+[0.1.13]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.13
+
+[0.1.12]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.12
 
 [0.1.11]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.1.11
 

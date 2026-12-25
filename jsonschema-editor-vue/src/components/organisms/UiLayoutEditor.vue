@@ -80,7 +80,7 @@ function onDropAt(parentPath: UiPath, insertIndex: number, event?: DragEvent) {
       );
     }
 
-    let parent;
+    let parent: UiElement;
     try {
       parent = getUiElementAt(workingRoot, workingParentPath);
     } catch {

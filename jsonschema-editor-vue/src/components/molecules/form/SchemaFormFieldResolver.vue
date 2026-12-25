@@ -7,7 +7,7 @@ import { useScopedField } from "../../../composables/useScopedField";
 import { useSchemaFormTypeRegistry } from "../../../composables/useRegistries";
 import { createFormFieldMatchContext } from "../../../registry/form-field-context";
 import type { ElementLabelProp } from "../../../utils/array-item-label";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import DefaultFormField from "./DefaultFormField.vue";
 import OneOfFormField from "./OneOfFormField.vue";
 

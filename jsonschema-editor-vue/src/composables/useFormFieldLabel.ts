@@ -1,6 +1,10 @@
 import { computed, type Ref } from "vue";
 import type { SchemaNode } from "@jsonschema-editor/json-schema";
-import { resolveUiI18nString } from "@jsonschema-editor/ui-schema";
+import {
+  deriveUiI18nPrefix,
+  resolveUiI18nString,
+  slugifySchemaTitle,
+} from "@jsonschema-editor/ui-schema";
 import { useJseI18n } from "./useJseI18n";
 
 export function useFormFieldLabel(
@@ -13,10 +17,20 @@ export function useFormFieldLabel(
   const { t, te } = useJseI18n();
   const resolvedSchema = computed(() => fieldSchema.value ?? rootSchema.value);
 
+  const effectiveI18n = computed(
+    () =>
+      i18nKey?.value ??
+      deriveUiI18nPrefix(
+        slugifySchemaTitle(rootSchema.value.title),
+        { elementKind: "Control", scope },
+        [],
+      ),
+  );
+
   const displayLabel = computed(() => {
     const fromI18n = resolveUiI18nString(
       {
-        i18n: i18nKey?.value,
+        i18n: effectiveI18n.value,
         defaultMessage: label?.value,
         suffix: "label",
       },
@@ -32,7 +46,7 @@ export function useFormFieldLabel(
   const description = computed(() => {
     const fromI18n = resolveUiI18nString(
       {
-        i18n: i18nKey?.value,
+        i18n: effectiveI18n.value,
         defaultMessage: resolvedSchema.value?.description,
         suffix: "description",
       },

@@ -16,14 +16,19 @@ function languageExtension(language: SiteCodeEditorLanguage) {
   return language === "json" ? json() : javascript({ typescript: true, jsx: true });
 }
 
-/** Mount a read-only CodeMirror editor into `parent` for JSON / embed snippets. */
+/** Mount a CodeMirror editor into `parent` for JSON / embed snippets. */
 export function createSiteCodeEditor(
   parent: HTMLElement,
   options: {
     value: string;
     language: SiteCodeEditorLanguage;
+    editable?: boolean;
+    onChange?: (value: string) => void;
   },
 ): SiteCodeEditorHandle {
+  const editable = options.editable === true;
+  let applyingExternalValue = false;
+
   const view = new EditorView({
     parent,
     state: EditorState.create({
@@ -32,8 +37,12 @@ export function createSiteCodeEditor(
         basicSetup,
         oneDark,
         languageExtension(options.language),
-        EditorState.readOnly.of(true),
-        EditorView.editable.of(false),
+        EditorState.readOnly.of(!editable),
+        EditorView.editable.of(editable),
+        EditorView.updateListener.of((update) => {
+          if (!editable || !update.docChanged || applyingExternalValue) return;
+          options.onChange?.(update.state.doc.toString());
+        }),
         EditorView.theme({
           "&": {
             height: "100%",
@@ -66,9 +75,11 @@ export function createSiteCodeEditor(
     setValue(value: string) {
       const current = view.state.doc.toString();
       if (current === value) return;
+      applyingExternalValue = true;
       view.dispatch({
         changes: { from: 0, to: view.state.doc.length, insert: value },
       });
+      applyingExternalValue = false;
     },
     destroy() {
       view.destroy();

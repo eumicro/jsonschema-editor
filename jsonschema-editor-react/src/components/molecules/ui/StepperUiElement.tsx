@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   resolveStepIndicatorLabel,
   resolveUiI18nString,
@@ -33,6 +33,10 @@ export function StepperUiElement({
     () => element.elements.filter((child): child is Step => child.elementKind === "Step"),
     [element.elements],
   );
+
+  useEffect(() => {
+    setActiveStep(0);
+  }, [element]);
 
   const activeStepElement = steps[activeStep] ?? steps[0];
   const isFirst = activeStep <= 0;
@@ -73,7 +77,6 @@ export function StepperUiElement({
       <ol
         ref={containerRef}
         className={`jse-stepper__steps jse-stepper__steps--${displayMode}`}
-        role="list"
       >
         {steps.map((step, index) => {
           const fullLabel = stepLabel(step, index);
@@ -81,7 +84,7 @@ export function StepperUiElement({
 
           return (
             <li
-              key={index}
+              key={fullLabel}
               className={[
                 "jse-stepper__step-indicator",
                 index === activeStep ? "jse-stepper__step-indicator--active" : "",

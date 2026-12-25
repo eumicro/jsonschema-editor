@@ -26,7 +26,7 @@ test.describe("Formular-Validierung", () => {
   });
 
   test("Ungültige E-Mail nach Blur", async ({ page }) => {
-    const emailField = fieldByLabel(page, /^Email/);
+    const emailField = fieldByLabel(page, /^E-Mail/);
     const input = emailField.locator("input");
 
     await input.fill("not-an-email");
@@ -34,5 +34,20 @@ test.describe("Formular-Validierung", () => {
 
     await expect(emailField).toHaveClass(/jse-field--invalid/);
     await expect(emailField.locator(".jse-field__error")).toBeVisible();
+  });
+
+  test("Validierungsfehler bleiben nicht im nächsten Formular", async ({ page }) => {
+    const nameField = fieldByLabel(page, /^Name/);
+    await nameField.locator("input").fill("");
+    await nameField.locator("input").blur();
+    await expect(nameField.locator(".jse-field__error")).toContainText("Pflichtfeld");
+
+    await page.getByRole("link", { name: /Kundenkontakt/ }).click();
+    await expect(page.locator(".app__scenario-title")).toHaveText("Kundenkontakt");
+
+    const nextName = fieldByLabel(page, /^Name/);
+    await expect(nextName.locator("input")).toHaveValue("Max Mustermann");
+    await expect(nextName.locator(".jse-field__error")).toHaveCount(0);
+    await expect(nextName).not.toHaveClass(/jse-field--invalid/);
   });
 });

@@ -88,7 +88,7 @@ export function UiLayoutEditor({
         );
       }
 
-      let parent;
+      let parent: UiElement;
       try {
         parent = getUiElementAt(workingRoot, workingParentPath);
       } catch {
@@ -123,7 +123,7 @@ export function UiLayoutEditor({
   }
 
   return (
-    <div
+    <fieldset
       className={[
         "jse-layout-editor",
         dragSourcePath !== null || paletteKind ? "jse-layout-editor--dragging" : "",
@@ -146,6 +146,6 @@ export function UiLayoutEditor({
         onDragStart={onDragStart}
         onDropAt={onDropAt}
       />
-    </div>
+    </fieldset>
   );
 }

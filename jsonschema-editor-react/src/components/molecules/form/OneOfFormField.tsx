@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ObjectSchema, SchemaNode } from "@jsonschema-editor/json-schema";
 import {
-  createEmptyDataForSchema,
+  createOneOfBranchValue,
   getValueAtPath,
+  inferOneOfBranchIndex,
+  rememberOneOfBranch,
   setValueAtPath,
 } from "@jsonschema-editor/json-schema";
-import { buildPropertyScope, scopeToPath } from "@jsonschema-editor/ui-schema";
+import { buildPropertyScope, resolveUiI18nString, scopeToPath } from "@jsonschema-editor/ui-schema";
 import { resolveCompositionAtScope } from "@jsonschema-editor/ui-schema/bridge";
 import { JseLabel } from "../../atoms/JseLabel.js";
 import { JseSelect } from "../../atoms/JseSelect.js";
@@ -35,7 +37,9 @@ export function OneOfFormField({
   data,
   onDataChange,
 }: FormFieldProps) {
-  const { t } = useJseI18n();
+  const { t, te } = useJseI18n();
+  const branchCache = useRef(new Map<number, Record<string, unknown>>());
+  const typeSelectId = useId();
   const { fieldSchema } = useScopedField(schema, scope, document);
   const { displayLabel } = useFormFieldLabel(schema, scope, label, fieldSchema, i18nKey);
   const rootSchema = document?.root ?? schema;
@@ -55,9 +59,14 @@ export function OneOfFormField({
     () =>
       branches.map((branch, index) => {
         const resolved = document ? document.resolveNode(branch) : branch;
-        return resolved.title ?? branch.title ?? `Option ${index + 1}`;
+        const title = resolved.title ?? branch.title ?? `Option ${index + 1}`;
+        return (
+          resolveUiI18nString({ defaultMessage: title, suffix: "label" }, (key) =>
+            te(key) ? t(key) : undefined,
+          ) ?? title
+        );
       }),
-    [branches, document],
+    [branches, document, t, te],
   );
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -76,35 +85,12 @@ export function OneOfFormField({
   }
 
   function inferSelectedIndex(branchRecord: Record<string, unknown>): number {
-    for (let i = 0; i < branches.length; i++) {
-      const resolved = resolvedBranch(i);
-      if (!isObjectSchemaNode(resolved)) continue;
-
-      const constProps = [...resolved.properties.entries()].filter(
-        ([, prop]) => prop.constValue !== undefined,
-      );
-      if (
-        constProps.length > 0 &&
-        constProps.every(([name, prop]) => branchRecord[name] === prop.constValue)
-      ) {
-        return i;
-      }
-    }
-
-    const allBranchKeys = branches.map((branch) => branchPropertyKeys(branch, document));
-    for (let i = 0; i < branches.length; i++) {
-      const uniqueKeys = allBranchKeys[i].filter(
-        (key) => allBranchKeys.filter((_, j) => j !== i).every((keys) => !keys.includes(key)),
-      );
-      if (uniqueKeys.some((key) => key in branchRecord)) return i;
-    }
-
-    for (let i = 0; i < branches.length; i++) {
-      if (branchPropertyKeys(branches[i], document).some((key) => key in branchRecord)) {
-        return i;
-      }
-    }
-    return 0;
+    return inferOneOfBranchIndex(
+      branches,
+      branchRecord,
+      (node) => (document ? document.resolveNode(node) : node),
+      selectedIndex,
+    );
   }
 
   useEffect(() => {
@@ -138,21 +124,24 @@ export function OneOfFormField({
     const index = Number(raw);
     if (Number.isNaN(index) || index < 0 || index >= branches.length) return;
 
+    const current = readBranchData(data);
+    rememberOneOfBranch(branchCache.current, selectedIndex, current);
     setSelectedIndex(index);
 
-    const current = readBranchData(data);
     const oneOfKeys = new Set(branches.flatMap((branch) => branchPropertyKeys(branch, document)));
     const preserved: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(current)) {
       if (!oneOfKeys.has(key)) preserved[key] = value;
     }
 
-    const branchData = createEmptyDataForSchema(resolvedBranch(index));
-    writeBranchData(
-      typeof branchData === "object" && branchData !== null && !Array.isArray(branchData)
-        ? { ...preserved, ...(branchData as Record<string, unknown>) }
-        : preserved,
-    );
+    writeBranchData({
+      ...preserved,
+      ...createOneOfBranchValue(
+        resolvedBranch(index),
+        current,
+        branchCache.current.get(index),
+      ),
+    });
   }
 
   if (!composition || !activeBranch) return null;
@@ -163,15 +152,16 @@ export function OneOfFormField({
 
       {branches.length > 1 ? (
         <div className="jse-field">
-          <JseLabel>{t("form.oneOf.type")}</JseLabel>
+          <JseLabel htmlFor={typeSelectId}>{t("form.oneOf.type")}</JseLabel>
           <JseSelect
+            id={typeSelectId}
             modelValue={selectedIndex}
             onModelValueChange={onVariantChange}
             className="jse-field__input"
             disabled={readonly}
           >
             {branchLabels.map((optionLabel, index) => (
-              <option key={index} value={index}>
+              <option key={`${optionLabel}-${String(index)}`} value={index}>
                 {optionLabel}
               </option>
             ))}

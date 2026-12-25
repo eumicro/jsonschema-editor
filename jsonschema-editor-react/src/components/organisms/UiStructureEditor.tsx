@@ -1,13 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { UiElement } from "@jsonschema-editor/ui-schema";
 import { UiTreeNode } from "../molecules/tree/UiTreeNode.js";
 import { UiLayoutEditor } from "./UiLayoutEditor.js";
 import { UiAttributesPanel } from "../molecules/panels/UiAttributesPanel.js";
-import {
-  JseFloatingPanel,
-  type JseFloatingPanelHandle,
-} from "../molecules/JseFloatingPanel.js";
+import { JseFloatingPanel } from "../molecules/JseFloatingPanel.js";
 import { UiElementActions } from "../molecules/UiElementActions.js";
 import { UiAddToolbar } from "../molecules/UiAddToolbar.js";
 import {
@@ -25,6 +22,7 @@ import {
 import { syncUiI18nPrefix } from "../../utils/sync-ui-i18n-prefix.js";
 import { useEditorContext } from "../../context/EditorContext.js";
 import { useJseI18n } from "../../context/JseI18nContext.js";
+import { onTreeKeydown } from "../../hooks/useTreeKeyboard.js";
 import type { JseLocale } from "../../i18n/types.js";
 import type { UiLabelMessages } from "../../utils/ui-label-messages.js";
 
@@ -60,9 +58,6 @@ export function UiStructureEditor({
   const [attributesDialogOpen, setAttributesDialogOpen] = useState(false);
   const [addTargetPath, setAddTargetPath] = useState<UiPath>([]);
   const [attributesTargetPath, setAttributesTargetPath] = useState<UiPath>([]);
-  const addPanelRef = useRef<JseFloatingPanelHandle>(null);
-  const attributesPanelRef = useRef<JseFloatingPanelHandle>(null);
-
   const attributesPanelTitle = useMemo(() => {
     try {
       const element = getUiElementAt(root, attributesTargetPath);
@@ -104,34 +99,18 @@ export function UiStructureEditor({
     setExpandedKeys((current) => new Set([...current, uiPathKey(path)]));
   }, []);
 
-  const anchorPanel = useCallback(
-    (panelRef: React.RefObject<JseFloatingPanelHandle | null>, event: React.MouseEvent) => {
-      window.requestAnimationFrame(() => {
-        const target = event.currentTarget;
-        const row =
-          target instanceof HTMLElement
-            ? (target.closest(".jse-tree-node__row") ??
-              target.closest(".jse-layout-block__header"))
-            : null;
-        if (row instanceof HTMLElement) panelRef.current?.anchorNear(row);
-      });
-    },
-    [],
-  );
-
   const openAddDialog = useCallback(
-    (path: UiPath, event: React.MouseEvent) => {
+    (path: UiPath) => {
       setAttributesDialogOpen(false);
       setAddTargetPath(path);
       onSelectedPathChange(path);
       setAddDialogOpen(true);
-      anchorPanel(addPanelRef, event);
     },
-    [anchorPanel, onSelectedPathChange],
+    [onSelectedPathChange],
   );
 
   const openAttributesDialog = useCallback(
-    (path: UiPath, event: React.MouseEvent) => {
+    (path: UiPath) => {
       setAddDialogOpen(false);
       setAttributesTargetPath(path);
       onSelectedPathChange(path);
@@ -145,10 +124,8 @@ export function UiStructureEditor({
         }
       }
       setAttributesDialogOpen(true);
-      anchorPanel(attributesPanelRef, event);
     },
     [
-      anchorPanel,
       document,
       labelLocales,
       messages,
@@ -279,6 +256,7 @@ export function UiStructureEditor({
           selectedPath={selectedPath}
           document={document}
           onPaletteDrag={setPaletteKind}
+          onPaletteInsert={(next, path) => patchRoot(next, path)}
         />
       ) : null}
 
@@ -288,6 +266,7 @@ export function UiStructureEditor({
           role="tree"
           aria-label={t("uiStructure.treeAria")}
           onDragEnd={() => setDragSourcePath(null)}
+          onKeyDown={onTreeKeydown}
         >
           <UiTreeNode
             root={root}
@@ -313,10 +292,10 @@ export function UiStructureEditor({
       </div>
 
       <JseFloatingPanel
-        ref={addPanelRef}
         open={addDialogOpen}
         onOpenChange={setAddDialogOpen}
         title={t("uiStructure.addElement")}
+        persistKey="ui-add"
       >
         <UiElementActions
           root={root}
@@ -331,10 +310,10 @@ export function UiStructureEditor({
       </JseFloatingPanel>
 
       <JseFloatingPanel
-        ref={attributesPanelRef}
         open={attributesDialogOpen}
         onOpenChange={setAttributesDialogOpen}
         title={attributesPanelTitle}
+        persistKey="ui-attributes"
         initialWidth={380}
         initialHeight={360}
       >

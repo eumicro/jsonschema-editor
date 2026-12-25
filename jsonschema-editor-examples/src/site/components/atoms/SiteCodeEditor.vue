@@ -10,6 +10,11 @@ const props = defineProps<{
   value: string;
   language: SiteCodeEditorLanguage;
   ariaLabel?: string;
+  editable?: boolean;
+}>();
+
+const emit = defineEmits<{
+  change: [value: string];
 }>();
 
 const host = ref<HTMLElement | null>(null);
@@ -21,13 +26,15 @@ function mountEditor() {
   editor = createSiteCodeEditor(host.value, {
     value: props.value,
     language: props.language,
+    editable: props.editable,
+    onChange: (value) => emit("change", value),
   });
 }
 
 onMounted(mountEditor);
 
 watch(
-  () => props.language,
+  () => [props.language, props.editable] as const,
   () => {
     mountEditor();
   },

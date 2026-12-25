@@ -27,7 +27,7 @@ export function JseSelect({
     <select
       {...rest}
       className={["jse-select", className ?? ""].filter(Boolean).join(" ")}
-      value={modelValue}
+      value={modelValue ?? ""}
       onChange={(event) => onModelValueChange?.(parseSelectValue(event.target.value))}
     >
       {children}

@@ -19,6 +19,25 @@ test.describe("G37 Arbeitsmedizin", () => {
     await expect(page.locator(".jse-stepper")).toBeVisible();
     await expect(page.locator(".jse-stepper__step-indicator")).toHaveCount(STEP_COUNT);
     await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Aufnahme");
+    for (const label of [
+      "Aufnahme",
+      "Vorgeschichte",
+      "Anamnese",
+      "Untersuchung",
+      "Beurteilung",
+      "Beratung",
+      "Mitteilung",
+      "Attest",
+    ]) {
+      await expect(page.locator(".jse-stepper__step-label", { hasText: label })).toBeVisible();
+    }
+
+    await page.getByRole("button", { name: "Weiter" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Vorgeschichte");
+    await page.getByRole("button", { name: "Zurück" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Aufnahme");
 
     await expect(page.locator(".jse-field").filter({ hasText: /^Nachname/ })).toBeVisible();
 
@@ -92,6 +111,15 @@ test.describe("G37 Arbeitsmedizin", () => {
     await expect(page.getByRole("tab", { name: "Arbeitsplatz" })).toBeVisible();
     await page.getByRole("tab", { name: "Arbeitsplatz" }).click();
     await expect(page.getByText("Arbeitseinweisung / Einweisung am Bildschirmplatz erfolgt")).toBeVisible();
+    await page.getByRole("tab", { name: "Arbeitsplatz" }).press("ArrowLeft");
+    await expect(page.getByRole("tab", { name: "Allgemein", selected: true })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Allgemein" })).toBeFocused();
+
+    await expect(page.getByRole("combobox", { name: "Art der Sehhilfe" })).toBeVisible();
+    await page.getByRole("checkbox", { name: "Sehhilfe vorhanden" }).uncheck();
+    await expect(page.getByRole("combobox", { name: "Art der Sehhilfe" })).toHaveCount(0);
+    await page.getByRole("checkbox", { name: "Sehhilfe vorhanden" }).check();
+    await expect(page.getByRole("combobox", { name: "Art der Sehhilfe" })).toBeVisible();
 
     await goToStep(page, 1);
     await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Untersuchung");
@@ -134,10 +162,39 @@ test.describe("G37 Arbeitsmedizin", () => {
       })
       .toBe("ergaenzung");
 
+    await expect(
+      page.getByRole("group", { name: "Supplementary examination (eye diagnostic)" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("combobox", { name: "Reason for the additional examination" }),
+    ).toHaveValue("");
+
     const output = await readFormOutput(page);
     const programm = output.programm as Record<string, unknown>;
-    expect(programm).toHaveProperty("detailuntersuchung");
-    expect(programm).toHaveProperty("ausloeser");
+    expect(programm.art).toBe("ergaenzung");
+    expect(programm).toHaveProperty("siebtest");
+    expect(programm).not.toHaveProperty("ausloeser");
+    expect(programm).not.toHaveProperty("detailuntersuchung");
+
+    await page.getByRole("spinbutton", { name: "Distance visual acuity corrected" }).fill("1.2");
+    await expect
+      .poll(async () => {
+        const next = await readFormOutput(page);
+        const detail = (next.programm as Record<string, unknown>).detailuntersuchung as
+          | Record<string, unknown>
+          | undefined;
+        const refraction = detail?.refraktion as Record<string, unknown> | undefined;
+        return refraction?.ferneKorrigiert;
+      })
+      .toBe(1.2);
+  });
+
+  test("Stepper startet nach Formularwechsel wieder beim ersten Schritt", async ({ page }) => {
+    await page.getByRole("button", { name: "3. Anamnese" }).click();
+    await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Anamnese");
+    await page.getByRole("link", { name: /Schadensmeldung/ }).click();
+    await expect(page.locator(".app__scenario-title")).toHaveText("Schadensmeldung");
+    await expect(page.locator(".jse-stepper__step-indicator--active")).toContainText("Vorgang");
   });
 
   test("Untersuchung: Siebtest rendert verschachtelte Felder, kein [object Object]", async ({ page }) => {

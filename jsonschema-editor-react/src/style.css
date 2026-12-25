@@ -3,8 +3,18 @@
 .jse-field,
 .jse-group,
 .jse-layout {
+  --jse-text: #1f2937;
+  --jse-text-muted: #4b5563;
+  --jse-muted: #64748b;
+  --jse-border: #d1d5db;
+  --jse-surface: #fff;
+  --jse-surface-muted: #f4f4f4;
+  --jse-bg: #f8fafc;
+  --jse-accent: #2563eb;
+  --jse-hover: #f3f4f6;
+  --jse-danger: #b91c1c;
   font-family: system-ui, -apple-system, sans-serif;
-  color: #1f2937;
+  color: var(--jse-text);
 }
 
 .jse-field {
@@ -12,6 +22,9 @@
   flex-direction: column;
   gap: 0.35rem;
   margin-bottom: 1rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
 }
 
 .jse-field__label {
@@ -19,10 +32,15 @@
   font-size: 0.9rem;
 }
 
+.jse-field__required {
+  margin-left: 0.2rem;
+  color: var(--jse-danger);
+}
+
 .jse-field__hint {
   display: block;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--jse-text-muted);
   font-size: 0.8rem;
 }
 
@@ -49,7 +67,8 @@
   max-width: 100%;
 }
 
-.jse-field--invalid .jse-field__input {
+.jse-field--invalid .jse-field__input,
+.jse-field--invalid .jse-select {
   border-color: #dc2626;
 }
 
@@ -166,7 +185,7 @@
   flex-wrap: wrap;
 }
 
-.jse-editor button:not(.jse-icon-btn):not(.jse-rating__symbol):not(.jse-rating-attr__symbol-option):not(.jse-switch) {
+.jse-editor button:not(.jse-icon-btn):not(.jse-rating__symbol):not(.jse-rating-attr__symbol-option):not(.jse-switch):not(.jse-layout-block__title) {
   cursor: pointer;
   border: 1px solid #d1d5db;
   background: #f9fafb;
@@ -174,7 +193,7 @@
   padding: 0.35rem 0.65rem;
 }
 
-.jse-editor button:not(.jse-icon-btn):not(.jse-rating__symbol):not(.jse-rating-attr__symbol-option):not(.jse-switch):hover {
+.jse-editor button:not(.jse-icon-btn):not(.jse-rating__symbol):not(.jse-rating-attr__symbol-option):not(.jse-switch):not(.jse-layout-block__title):hover {
   background: #f3f4f6;
 }
 
@@ -268,8 +287,8 @@
 }
 
 .jse-stepper__step-indicator {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: max-content;
 }
 
 .jse-stepper__step-indicator--active {
@@ -553,6 +572,18 @@
   margin-top: 0.75rem;
   border: none;
   padding: 0;
+}
+
+.jse-tree-node:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.jse-tree-node__children {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
 }
 
 .jse-tree-node__row {
@@ -1021,6 +1052,8 @@ label.jse-field__checkbox {
   max-height: min(40rem, 58vh);
   overflow: auto;
   background: #fafafa;
+  min-width: 0;
+  margin: 0;
 }
 
 .jse-layout-editor--dragging {
@@ -1086,9 +1119,21 @@ label.jse-field__checkbox {
   cursor: default;
 }
 
+.jse-editor button.jse-layout-block__title,
 .jse-layout-block__title {
   font-weight: 600;
   font-size: 0.85rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.jse-editor button.jse-layout-block__title:hover,
+.jse-layout-block__title:hover {
+  background: transparent;
 }
 
 .jse-layout-editor__stack {
@@ -1097,6 +1142,9 @@ label.jse-field__checkbox {
   gap: 0.35rem;
   padding: 0.55rem;
   min-height: 2.5rem;
+  border: 0;
+  margin: 0;
+  min-width: 0;
 }
 
 .jse-layout-editor__stack--horizontal {
@@ -1145,6 +1193,10 @@ label.jse-field__checkbox {
   min-height: 0.35rem;
   border-radius: 0.25rem;
   transition: min-height 0.12s ease, background 0.12s ease;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
 }
 
 .jse-layout-dropzone--active {
@@ -1268,5 +1320,30 @@ label.jse-field__checkbox {
 
 .jse-field-bulk-actions__btn:hover {
   background: var(--jse-surface-muted, #f4f4f4);
+}
+
+.jse-date-input {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.jse-date-input__display {
+  position: absolute;
+  inset: 0 2.2rem 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  pointer-events: none;
+  color: inherit;
+}
+
+.jse-date-input--filled .jse-input {
+  color: transparent;
+}
+
+.jse-date-input--filled .jse-input::-webkit-datetime-edit,
+.jse-date-input--filled .jse-input::-webkit-datetime-edit-fields-wrapper {
+  color: transparent;
 }
 

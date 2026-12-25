@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { todayIsoDate } from "@jsonschema-editor/json-schema-extensions";
+import { formatIsoDateForLocale } from "@jsonschema-editor/ui-schema";
 import {
   JseInput,
   JseSchemaFormField,
@@ -17,7 +18,7 @@ export function DateTodayFormField({
   i18nKey,
   readonly,
 }: FormFieldProps) {
-  const { t } = useJseI18n();
+  const { t, locale } = useJseI18n();
   const { fieldSchema, value, setValue } = useScopedField(
     schema,
     scope,
@@ -49,15 +50,25 @@ export function DateTodayFormField({
       scope={scope}
     >
       <div className="jse-date-today">
-        <JseInput
-          className="jse-field__input jse-date-today__input"
-          type="date"
-          modelValue={typeof value === "string" ? value : ""}
-          disabled={readonly}
-          onModelValueChange={(next) =>
-            setValue(next === "" ? undefined : next)
-          }
-        />
+        <div
+          className={`jse-date-input${typeof value === "string" && value !== "" ? " jse-date-input--filled" : ""}`}
+        >
+          {typeof value === "string" && value !== "" ? (
+            <span className="jse-date-input__display" aria-hidden="true">
+              {formatIsoDateForLocale(value, locale)}
+            </span>
+          ) : null}
+          <JseInput
+            className="jse-field__input jse-date-today__input"
+            type="date"
+            lang={locale}
+            modelValue={typeof value === "string" ? value : ""}
+            disabled={readonly}
+            onModelValueChange={(next) =>
+              setValue(next === "" ? undefined : next)
+            }
+          />
+        </div>
         <button
           type="button"
           className="jse-date-today__today"

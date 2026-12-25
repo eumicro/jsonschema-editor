@@ -235,7 +235,7 @@ watch(
 
     <JseSelect
 
-      :model-value="value as string | number"
+      :model-value="(value as string | number | undefined) ?? ''"
 
       class="jse-field__input"
 
@@ -246,6 +246,8 @@ watch(
     >
 
       <option v-if="loading" disabled value="">…</option>
+
+      <option v-else-if="value == null || value === ''" value=""></option>
 
       <option
 

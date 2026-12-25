@@ -4,7 +4,7 @@ import type { SchemaDocument, SchemaNode, ObjectSchema } from "@jsonschema-edito
 import { buildPropertyScope } from "@jsonschema-editor/ui-schema";
 import { useFormFieldLabel } from "../../../composables/useFormFieldLabel";
 import { useScopedField } from "../../../composables/useScopedField";
-import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "../../../utils/field-behavior";
+import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import SchemaFormFieldResolver from "./SchemaFormFieldResolver.vue";
 
 const props = defineProps<{

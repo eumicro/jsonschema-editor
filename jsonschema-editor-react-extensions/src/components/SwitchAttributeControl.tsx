@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { isSwitchExtensionConfig } from "@jsonschema-editor/json-schema-extensions";
 import { JseCheckbox, useJseI18n, type AttributeControlProps } from "@jsonschema-editor/react";
 
@@ -8,14 +9,16 @@ export function SwitchAttributeControl({
   onModelValueChange,
 }: AttributeControlProps) {
   const { t } = useJseI18n();
+  const enabledId = useId();
   const enabled = isSwitchExtensionConfig(modelValue);
 
   return (
     <div className="jse-switch-attr">
-      <label className="jse-switch-attr__label">{label}</label>
+      <span className="jse-switch-attr__label">{label}</span>
       <p className="jse-switch-attr__hint">{t("schemaAttributes.x-switch.hint")}</p>
-      <label className="jse-switch-attr__enable">
+      <label className="jse-switch-attr__enable" htmlFor={enabledId}>
         <JseCheckbox
+          id={enabledId}
           modelValue={enabled}
           disabled={readonly}
           onModelValueChange={(next) => onModelValueChange?.(next ? true : undefined)}

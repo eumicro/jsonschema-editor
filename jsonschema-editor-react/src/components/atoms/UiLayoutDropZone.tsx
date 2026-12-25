@@ -18,11 +18,11 @@ export function UiLayoutDropZone({
   const { t } = useJseI18n();
 
   return (
-    <div
+    <fieldset
       className={["jse-layout-dropzone", active ? "jse-layout-dropzone--active" : ""]
         .filter(Boolean)
         .join(" ")}
-      role="presentation"
+      aria-label={label ?? t("layout.dropHere")}
       onDragOver={(event) => {
         event.preventDefault();
         onDragOver?.(event);
@@ -36,6 +36,6 @@ export function UiLayoutDropZone({
       {active ? (
         <span className="jse-layout-dropzone__label">{label ?? t("layout.dropHere")}</span>
       ) : null}
-    </div>
+    </fieldset>
   );
 }

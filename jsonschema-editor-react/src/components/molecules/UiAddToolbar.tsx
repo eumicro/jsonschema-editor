@@ -6,16 +6,23 @@ import {
   canAcceptUiChild,
   controlPathOfDetail,
   createUiElement,
+  ensureControlDetailLayout,
   getUiElementAt,
   getUiElementLabel,
   getUiInsertParentPath,
+  insertUiElement,
+  listUiChildren,
   type UiPath,
 } from "../../utils/ui-editor.js";
 import {
   encodePaletteDragData,
   setActivePaletteKind,
 } from "../../utils/ui-layout-drag.js";
-import { UI_PALETTE_KINDS, type UiPaletteKind } from "../../utils/ui-palette.js";
+import {
+  createPaletteUiElement,
+  UI_PALETTE_KINDS,
+  type UiPaletteKind,
+} from "../../utils/ui-palette.js";
 import { useJseI18n } from "../../context/JseI18nContext.js";
 
 export interface UiAddToolbarProps {
@@ -23,9 +30,16 @@ export interface UiAddToolbarProps {
   selectedPath: UiPath;
   document?: SchemaDocument | null;
   onPaletteDrag: (kind: string | null) => void;
+  onPaletteInsert: (root: UiElement, path: UiPath) => void;
 }
 
-export function UiAddToolbar({ root, selectedPath, document, onPaletteDrag }: UiAddToolbarProps) {
+export function UiAddToolbar({
+  root,
+  selectedPath,
+  document,
+  onPaletteDrag,
+  onPaletteInsert,
+}: UiAddToolbarProps) {
   const { t } = useJseI18n();
 
   const insertParentPath = useMemo(
@@ -78,6 +92,31 @@ export function UiAddToolbar({ root, selectedPath, document, onPaletteDrag }: Ui
     onPaletteDrag(null);
   }
 
+  function insertKind(kind: UiPaletteKind) {
+    if (!isKindAllowed(kind)) return;
+    let workingRoot = root;
+    let workingParentPath = insertParentPath;
+    if (workingParentPath[workingParentPath.length - 1] === "detail") {
+      workingRoot = ensureControlDetailLayout(
+        workingRoot,
+        controlPathOfDetail(workingParentPath),
+      );
+    }
+    const parent = getUiElementAt(workingRoot, workingParentPath);
+    const element = createPaletteUiElement(kind, {
+      root: workingRoot,
+      document,
+      translate: t,
+      parentPath: workingParentPath,
+    });
+    if (!canAcceptUiChild(parent, element)) return;
+    const insertIndex = listUiChildren(parent, workingParentPath).length;
+    onPaletteInsert(
+      insertUiElement(workingRoot, workingParentPath, element, insertIndex),
+      [...workingParentPath, insertIndex],
+    );
+  }
+
   return (
     <div className="jse-structure-editor__toolbar" data-testid="ui-add-toolbar">
       <p className="jse-structure-editor__hint">
@@ -104,6 +143,7 @@ export function UiAddToolbar({ root, selectedPath, document, onPaletteDrag }: Ui
               }
               onDragStart={(event) => onDragStart(kind, event)}
               onDragEnd={onDragEnd}
+              onClick={() => insertKind(kind)}
             >
               {t("elementActions.addKind", { kind })}
             </button>

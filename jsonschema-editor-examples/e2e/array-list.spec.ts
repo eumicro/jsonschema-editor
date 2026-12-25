@@ -13,11 +13,10 @@ test.describe("Array-Listen im Formular", () => {
     const firstTitle = list.locator(".jse-array-item").first().locator(".jse-array-item__title-input");
     await expect(firstTitle).toHaveValue("Erstposition");
     await firstTitle.fill("Umbenannt");
+    await expect(firstTitle).toHaveValue("Umbenannt");
     await expect(
-      list.locator(".jse-array-item").first().locator(".jse-field").filter({
-        has: page.locator(".jse-field__label", { hasText: "Bezeichnung" }),
-      }).locator("input"),
-    ).toHaveValue("Umbenannt");
+      list.locator(".jse-array-item").first().locator(".jse-field__label", { hasText: "Bezeichnung" }),
+    ).toHaveCount(0);
 
     await list.getByRole("button", { name: "Eintrag hinzufügen" }).click();
     await expect(list.locator(".jse-array-item")).toHaveCount(2);

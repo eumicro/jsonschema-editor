@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import {
   resolveStepIndicatorLabel,
@@ -34,6 +34,13 @@ function stepLabel(step: Step, index: number): string {
   );
 }
 const activeStep = ref(0);
+
+watch(
+  () => props.element,
+  () => {
+    activeStep.value = 0;
+  },
+);
 
 const steps = computed(() =>
   props.element.elements.filter((child): child is Step => child.elementKind === "Step"),

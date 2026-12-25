@@ -36,11 +36,12 @@ const enumValues = computed(() => resolvedSchema.value?.enumValues ?? []);
 <template>
   <JseSchemaFormField :label="displayLabel" :description="description" :scope="scope">
     <JseSelect
-      :model-value="value as string | number"
+      :model-value="(value as string | number | undefined) ?? ''"
       class="jse-field__input"
       :disabled="readonly"
       @update:model-value="value = $event"
     >
+      <option v-if="value == null || value === ''" value=""></option>
       <option v-for="option in enumValues" :key="String(option)" :value="option as string | number">
         {{ option }}
       </option>

@@ -1,6 +1,6 @@
 {
   "name": "@jsonschema-editor/json-schema-extensions",
-  "version": "0.1.18",
+  "version": "0.2.0",
   "description": "Format and geometry extensions for JSON Schema (email, url, phone, x-geometry) with validators and schema helpers",
   "type": "module",
   "license": "MIT",
@@ -53,7 +53,8 @@
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "pnpm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "peerDependencies": {
     "@jsonschema-editor/json-schema": "workspace:*"

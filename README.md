@@ -204,12 +204,13 @@ json-schema          ui-schema              vue / react
 (OOP SchemaNode)     (OOP UiElement)        (components)
       │                    │                    │
       └──────── bridge ────┘                    │
-           (optional)                           │
+            (bridge)                           │
                 └───────────────────────────────┘
 ```
 
-- **No shared core package** — each model is standalone.
-- The **bridge** (`@jsonschema-editor/ui-schema/bridge`) optionally connects both worlds:
+- **No shared core package** — JSON Schema and UI Schema stay separate models.
+- `@jsonschema-editor/ui-schema` depends on `@jsonschema-editor/json-schema` for shared scope helpers, rule evaluation, and attribute cloning.
+- The **bridge** (`@jsonschema-editor/ui-schema/bridge`) connects a UI schema to a JSON Schema document:
   - `UiSchemaGenerator.generateForSchema()`
   - `FormDefinition.fromJSON()` for combined documents
   - `resolveSchemaAtScope()` delegates to `SchemaNode.resolveAtScope()`
@@ -271,6 +272,10 @@ const schema = new ObjectSchema();
 schema.setProperty("title", new StringSchema(), true);
 const ui = UiSchema.generateForSchema(schema);
 ```
+
+## Compatibility and versioning
+
+See [COMPATIBILITY.md](./COMPATIBILITY.md), [VERSIONING.md](./VERSIONING.md), [docs/THEMING.md](./docs/THEMING.md), [docs/RENDERERS.md](./docs/RENDERERS.md), [docs/API.md](./docs/API.md), and [docs/A11Y.md](./docs/A11Y.md).
 
 ## Contributing
 

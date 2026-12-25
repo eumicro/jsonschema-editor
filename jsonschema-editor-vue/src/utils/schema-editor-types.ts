@@ -1,47 +1,31 @@
-import { listSchemaTypeExtensions } from "../registry/schema-type-extension-registry.js";
 import {
-  ARRAY_ITEM_TYPE_KINDS,
-  OBJECT_PROPERTY_KINDS,
+  listArrayItemTypeOptions as listArrayItemTypeOptionsShared,
+  listExtensionTypeOptions as listExtensionTypeOptionsShared,
+  listObjectPropertyTypeOptions as listObjectPropertyTypeOptionsShared,
+  listSchemaChangeTypeOptions as listSchemaChangeTypeOptionsShared,
+  type SchemaEditorTypeOption,
+} from "@jsonschema-editor/json-schema";
+import { listSchemaTypeExtensions } from "../registry/schema-type-extension-registry.js";
+
+export type { SchemaEditorTypeOption };
+export {
+  COMPOSITE_SCHEMA_KINDS,
   PRIMITIVE_SCHEMA_KINDS,
   STRING_FORMAT_SCHEMA_KINDS,
-  COMPOSITE_SCHEMA_KINDS,
-} from "./schema-type-kinds";
-
-export interface SchemaEditorTypeOption {
-  id: string;
-  label: string;
-}
-
-function toOption(id: string, label?: string): SchemaEditorTypeOption {
-  return { id, label: label ?? id };
-}
+} from "@jsonschema-editor/json-schema";
 
 export function listExtensionTypeOptions(): SchemaEditorTypeOption[] {
-  return listSchemaTypeExtensions().map((extension) =>
-    toOption(extension.id, extension.label),
-  );
+  return listExtensionTypeOptionsShared(listSchemaTypeExtensions());
 }
 
 export function listObjectPropertyTypeOptions(): SchemaEditorTypeOption[] {
-  return [
-    ...OBJECT_PROPERTY_KINDS.map((id) => toOption(id)),
-    ...listExtensionTypeOptions(),
-  ];
+  return listObjectPropertyTypeOptionsShared(listSchemaTypeExtensions());
 }
 
 export function listSchemaChangeTypeOptions(): SchemaEditorTypeOption[] {
-  return listObjectPropertyTypeOptions();
+  return listSchemaChangeTypeOptionsShared(listSchemaTypeExtensions());
 }
 
 export function listArrayItemTypeOptions(): SchemaEditorTypeOption[] {
-  return [
-    ...ARRAY_ITEM_TYPE_KINDS.map((id) => toOption(id)),
-    ...listExtensionTypeOptions(),
-  ];
+  return listArrayItemTypeOptionsShared(listSchemaTypeExtensions());
 }
-
-export {
-  PRIMITIVE_SCHEMA_KINDS,
-  STRING_FORMAT_SCHEMA_KINDS,
-  COMPOSITE_SCHEMA_KINDS,
-};

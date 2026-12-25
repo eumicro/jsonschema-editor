@@ -32,7 +32,6 @@ export function JseSuggestionInput({
       <input
         className="jse-input jse-suggestion-input__field"
         type="text"
-        role="combobox"
         aria-autocomplete="list"
         aria-expanded={suggestions.length > 0}
         list={datalistId}

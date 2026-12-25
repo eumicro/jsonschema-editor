@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
+import { nextTabIndex } from "@jsonschema-editor/ui-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
 import { JsonSchemaForm, JsonSchemaFormEditor, JseCheckbox, type JseLocale } from "@jsonschema-editor/vue";
+import { applyJsonPaneEdit } from "../../json-pane";
 import type { AppLocale } from "../../../app-routing";
 import {
   exampleCopyFor,
@@ -71,6 +73,26 @@ const embedCode = computed(() =>
 );
 
 const editorReadonly = ref(false);
+const workspaceModes = ["form", "editor", "json", "code"] as const;
+
+function onWorkspaceTabKeydown(event: KeyboardEvent) {
+  const currentIndex = workspaceModes.indexOf(mode.value);
+  const nextIndex = nextTabIndex(event.key, currentIndex, workspaceModes.length);
+  if (nextIndex == null) return;
+  event.preventDefault();
+  mode.value = workspaceModes[nextIndex];
+  const tabs = (event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  tabs[nextIndex]?.focus();
+}
+
+function onJsonEdit(text: string) {
+  if (text === props.activeJsonContent) return;
+  const applied = applyJsonPaneEdit(jsonPane.value, text);
+  if (!applied.ok) return;
+  if (applied.schema) schema.value = applied.schema;
+  if (applied.uiSchema) uiSchema.value = applied.uiSchema;
+  if (applied.formData) formData.value = applied.formData;
+}
 </script>
 
 <template>
@@ -90,12 +112,15 @@ const editorReadonly = ref(false);
         v-model="activeExampleId"
         class="app__example-select-hidden"
         tabindex="-1"
-        aria-hidden="true"
+        :aria-label="ui.scenariosHeading"
       >
         <option v-for="entry in exampleManifests" :key="entry.id" :value="entry.id">
           {{ exampleCopyFor(entry, locale).label }}
         </option>
       </select>
+
+      <!-- Machine-readable mirror for E2E; remains available outside form mode. -->
+      <pre class="app__form-data-output" hidden>{{ dataJson }}</pre>
 
       <header v-if="activeExample" class="app__scenario-header">
         <h1 id="json-schema-editor-beispiel" class="app__scenario-title">
@@ -105,13 +130,19 @@ const editorReadonly = ref(false);
       </header>
 
       <section class="app__panel">
-        <div class="app__view-tabs" role="tablist" :aria-label="ui.tabsAria">
+        <div
+          class="app__view-tabs"
+          role="tablist"
+          :aria-label="ui.tabsAria"
+          @keydown="onWorkspaceTabKeydown"
+        >
           <button
             type="button"
             role="tab"
             class="app__view-tab"
             :class="{ 'app__view-tab--active': mode === 'form' }"
             :aria-selected="mode === 'form'"
+            :tabindex="mode === 'form' ? 0 : -1"
             aria-controls="app-panel-form"
             @click="mode = 'form'"
           >
@@ -123,6 +154,7 @@ const editorReadonly = ref(false);
             class="app__view-tab"
             :class="{ 'app__view-tab--active': mode === 'editor' }"
             :aria-selected="mode === 'editor'"
+            :tabindex="mode === 'editor' ? 0 : -1"
             aria-controls="app-panel-editor"
             @click="mode = 'editor'"
           >
@@ -134,6 +166,7 @@ const editorReadonly = ref(false);
             class="app__view-tab"
             :class="{ 'app__view-tab--active': mode === 'json' }"
             :aria-selected="mode === 'json'"
+            :tabindex="mode === 'json' ? 0 : -1"
             aria-controls="app-panel-json"
             @click="mode = 'json'"
           >
@@ -145,6 +178,7 @@ const editorReadonly = ref(false);
             class="app__view-tab"
             :class="{ 'app__view-tab--active': mode === 'code' }"
             :aria-selected="mode === 'code'"
+            :tabindex="mode === 'code' ? 0 : -1"
             aria-controls="app-panel-code"
             @click="mode = 'code'"
           >
@@ -171,8 +205,6 @@ const editorReadonly = ref(false);
           </div>
           <aside class="app__split-side">
             <div class="app__code-header">{{ ui.dataPanelTitle }}</div>
-            <!-- Machine-readable mirror for E2E; CodeMirror textContent is not reliable JSON. -->
-            <pre class="app__form-data-output" hidden>{{ dataJson }}</pre>
             <SiteCodeEditor
               :value="dataJson"
               language="json"
@@ -193,6 +225,7 @@ const editorReadonly = ref(false);
             <span class="app__editor-readonly__label">{{ ui.editorReadonly }}</span>
           </label>
           <JsonSchemaFormEditor
+            :key="activeExampleId"
             v-model:schema="schema"
             v-model:ui-schema="uiSchema"
             v-model:messages="uiLabelMessages"
@@ -246,7 +279,9 @@ const editorReadonly = ref(false);
             class="app__json-editor"
             :value="activeJsonContent"
             language="json"
+            editable
             :aria-label="ui.jsonPanelAria"
+            @change="onJsonEdit"
           />
         </div>
 

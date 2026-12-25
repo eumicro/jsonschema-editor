@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   DEFAULT_GEOMETRY_STYLE_URL,
   isGeometryExtensionConfig,
@@ -50,6 +50,11 @@ export function GeometryAttributeControl({
   onModelValueChange,
 }: AttributeControlProps) {
   const { t } = useJseI18n();
+  const styleUrlId = useId();
+  const countModeId = useId();
+  const minObjectsId = useId();
+  const maxObjectsId = useId();
+  const exactObjectsId = useId();
   const [draft, setDraft] = useState<NormalizedGeometryConfig>(() =>
     readConfig(modelValue)
   );
@@ -97,9 +102,10 @@ export function GeometryAttributeControl({
     <fieldset className="jse-geometry-attr">
       <legend>{label}</legend>
 
-      <label className="jse-geometry-attr__row">
+      <label className="jse-geometry-attr__row" htmlFor={styleUrlId}>
         <span>styleUrl</span>
         <JseInput
+          id={styleUrlId}
           className="jse-field__input"
           modelValue={draft.styleUrl}
           disabled={readonly}
@@ -156,9 +162,10 @@ export function GeometryAttributeControl({
         {t("extensions.geometry.polygon")}
       </label>
 
-      <label className="jse-geometry-attr__row">
+      <label className="jse-geometry-attr__row" htmlFor={countModeId}>
         <span>{t("schemaAttributes.x-geometry.countMode")}</span>
         <JseSelect
+          id={countModeId}
           className="jse-field__input"
           modelValue={countMode}
           disabled={readonly}
@@ -177,9 +184,10 @@ export function GeometryAttributeControl({
 
       {countMode === "range" ? (
         <>
-          <label className="jse-geometry-attr__row">
+          <label className="jse-geometry-attr__row" htmlFor={minObjectsId}>
             <span>minObjects</span>
             <JseInput
+              id={minObjectsId}
               className="jse-field__input"
               type="number"
               modelValue={draft.minObjects}
@@ -196,9 +204,10 @@ export function GeometryAttributeControl({
               }}
             />
           </label>
-          <label className="jse-geometry-attr__row">
+          <label className="jse-geometry-attr__row" htmlFor={maxObjectsId}>
             <span>maxObjects</span>
             <JseInput
+              id={maxObjectsId}
               className="jse-field__input"
               type="number"
               modelValue={draft.maxObjects}
@@ -218,9 +227,10 @@ export function GeometryAttributeControl({
           </label>
         </>
       ) : (
-        <label className="jse-geometry-attr__row">
+        <label className="jse-geometry-attr__row" htmlFor={exactObjectsId}>
           <span>exactObjects</span>
           <JseInput
+            id={exactObjectsId}
             className="jse-field__input"
             type="number"
             modelValue={draft.maxObjects}

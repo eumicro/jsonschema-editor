@@ -38,6 +38,7 @@ const { displayLabel, description } = useFormFieldLabel(
     <JseSwitch
       :model-value="value === true"
       :disabled="readonly"
+      :aria-label="displayLabel"
       @update:model-value="value = $event"
     />
   </JseSchemaFormField>

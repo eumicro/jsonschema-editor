@@ -1,11 +1,12 @@
 import { onBeforeUnmount, ref, type Ref } from "vue";
+import {
+  clampFloatingPanelRect,
+  initialFloatingPanelRect,
+  rememberFloatingPanelRect,
+  type FloatingPanelRect,
+} from "@jsonschema-editor/ui-schema";
 
-export interface FloatingPanelRect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+export type { FloatingPanelRect };
 
 export interface UseFloatingPanelOptions {
   initialX?: number;
@@ -15,17 +16,31 @@ export interface UseFloatingPanelOptions {
   minWidth?: number;
   minHeight?: number;
   minimizedHeight?: number;
+  persistKey?: string;
+}
+
+function viewportSize() {
+  if (typeof window === "undefined") return { width: 1280, height: 800 };
+  return { width: window.innerWidth, height: window.innerHeight };
 }
 
 export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   const open = ref(false);
   const minimized = ref(false);
-  const rect = ref<FloatingPanelRect>({
-    x: options.initialX ?? 24,
-    y: options.initialY ?? 24,
-    width: options.initialWidth ?? 320,
-    height: options.initialHeight ?? 280,
-  });
+  const width = options.initialWidth ?? 320;
+  const height = options.initialHeight ?? 280;
+  const viewport = viewportSize();
+  const rect = ref<FloatingPanelRect>(
+    initialFloatingPanelRect({
+      width,
+      height,
+      viewportWidth: viewport.width,
+      viewportHeight: viewport.height,
+      persistKey: options.persistKey,
+      initialX: options.initialX,
+      initialY: options.initialY,
+    }),
+  );
 
   const minWidth = options.minWidth ?? 260;
   const minHeight = options.minHeight ?? 160;
@@ -34,11 +49,13 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   let dragStart: { x: number; y: number; rectX: number; rectY: number } | null = null;
   let resizeStart: { x: number; y: number; width: number; height: number } | null = null;
 
+  function persist() {
+    if (options.persistKey) rememberFloatingPanelRect(options.persistKey, rect.value);
+  }
+
   function clampPosition() {
-    const maxX = Math.max(0, window.innerWidth - rect.value.width - 8);
-    const maxY = Math.max(0, window.innerHeight - 40);
-    rect.value.x = Math.min(Math.max(8, rect.value.x), maxX);
-    rect.value.y = Math.min(Math.max(8, rect.value.y), maxY);
+    const viewportNow = viewportSize();
+    rect.value = clampFloatingPanelRect(rect.value, viewportNow.width, viewportNow.height);
   }
 
   function onDragMove(event: PointerEvent) {
@@ -49,6 +66,7 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   }
 
   function onDragEnd() {
+    if (dragStart) persist();
     dragStart = null;
     window.removeEventListener("pointermove", onDragMove);
     window.removeEventListener("pointerup", onDragEnd);
@@ -74,6 +92,7 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   }
 
   function onResizeEnd() {
+    if (resizeStart) persist();
     resizeStart = null;
     window.removeEventListener("pointermove", onResizeMove);
     window.removeEventListener("pointerup", onResizeEnd);
@@ -104,9 +123,11 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
     minimized.value = false;
     open.value = true;
     clampPosition();
+    persist();
   }
 
   function hide() {
+    persist();
     open.value = false;
   }
 

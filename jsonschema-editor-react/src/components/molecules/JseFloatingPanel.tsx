@@ -26,6 +26,7 @@ export interface JseFloatingPanelProps {
   initialY?: number;
   initialWidth?: number;
   initialHeight?: number;
+  persistKey?: string;
   children: ReactNode;
 }
 
@@ -35,10 +36,11 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
       open,
       onOpenChange,
       title,
-      initialX = 24,
-      initialY = 24,
+      initialX,
+      initialY,
       initialWidth = 320,
       initialHeight = 280,
+      persistKey,
       children,
     },
     ref,
@@ -49,6 +51,7 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
       initialY,
       initialWidth,
       initialHeight,
+      persistKey,
     });
     const rectRef = useRef(panel.rect);
     rectRef.current = panel.rect;

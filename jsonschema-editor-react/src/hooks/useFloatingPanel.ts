@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  clampFloatingPanelRect,
+  initialFloatingPanelRect,
+  rememberFloatingPanelRect,
+  type FloatingPanelRect,
+} from "@jsonschema-editor/ui-schema";
 
-export interface FloatingPanelRect {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+export type { FloatingPanelRect };
 
 export interface UseFloatingPanelOptions {
   initialX?: number;
@@ -15,21 +16,38 @@ export interface UseFloatingPanelOptions {
   minWidth?: number;
   minHeight?: number;
   minimizedHeight?: number;
+  persistKey?: string;
+}
+
+function viewportSize() {
+  if (typeof window === "undefined") return { width: 1280, height: 800 };
+  return { width: window.innerWidth, height: window.innerHeight };
 }
 
 export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   const [open, setOpen] = useState(false);
   const [minimized, setMinimized] = useState(false);
-  const [rect, setRect] = useState<FloatingPanelRect>({
-    x: options.initialX ?? 24,
-    y: options.initialY ?? 24,
-    width: options.initialWidth ?? 320,
-    height: options.initialHeight ?? 280,
+  const width = options.initialWidth ?? 320;
+  const height = options.initialHeight ?? 280;
+  const [rect, setRect] = useState<FloatingPanelRect>(() => {
+    const viewport = viewportSize();
+    return initialFloatingPanelRect({
+      width,
+      height,
+      viewportWidth: viewport.width,
+      viewportHeight: viewport.height,
+      persistKey: options.persistKey,
+      initialX: options.initialX,
+      initialY: options.initialY,
+    });
   });
 
   const minWidth = options.minWidth ?? 260;
   const minHeight = options.minHeight ?? 160;
   const minimizedHeight = options.minimizedHeight ?? 42;
+  const persistKey = options.persistKey;
+  const rectRef = useRef(rect);
+  rectRef.current = rect;
 
   const dragStartRef = useRef<{
     x: number;
@@ -44,14 +62,16 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
     height: number;
   } | null>(null);
 
+  const persist = useCallback(
+    (next: FloatingPanelRect) => {
+      if (persistKey) rememberFloatingPanelRect(persistKey, next);
+    },
+    [persistKey],
+  );
+
   const clampPosition = useCallback((next: FloatingPanelRect): FloatingPanelRect => {
-    const maxX = Math.max(0, window.innerWidth - next.width - 8);
-    const maxY = Math.max(0, window.innerHeight - 40);
-    return {
-      ...next,
-      x: Math.min(Math.max(8, next.x), maxX),
-      y: Math.min(Math.max(8, next.y), maxY),
-    };
+    const viewport = viewportSize();
+    return clampFloatingPanelRect(next, viewport.width, viewport.height);
   }, []);
 
   const onDragMoveRef = useRef<(event: PointerEvent) => void>(() => undefined);
@@ -62,16 +82,17 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   onDragMoveRef.current = (event: PointerEvent) => {
     const dragStart = dragStartRef.current;
     if (!dragStart) return;
-    setRect((current) =>
-      clampPosition({
-        ...current,
-        x: dragStart.rectX + (event.clientX - dragStart.x),
-        y: dragStart.rectY + (event.clientY - dragStart.y),
-      }),
-    );
+    const next = clampPosition({
+      ...rectRef.current,
+      x: dragStart.rectX + (event.clientX - dragStart.x),
+      y: dragStart.rectY + (event.clientY - dragStart.y),
+    });
+    rectRef.current = next;
+    setRect(next);
   };
 
   onDragEndRef.current = () => {
+    if (dragStartRef.current) persist(rectRef.current);
     dragStartRef.current = null;
     window.removeEventListener("pointermove", onDragMoveRef.current);
     window.removeEventListener("pointerup", onDragEndRef.current);
@@ -80,16 +101,17 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
   onResizeMoveRef.current = (event: PointerEvent) => {
     const resizeStart = resizeStartRef.current;
     if (!resizeStart) return;
-    setRect((current) =>
-      clampPosition({
-        ...current,
-        width: Math.max(minWidth, resizeStart.width + (event.clientX - resizeStart.x)),
-        height: Math.max(minHeight, resizeStart.height + (event.clientY - resizeStart.y)),
-      }),
-    );
+    const next = clampPosition({
+      ...rectRef.current,
+      width: Math.max(minWidth, resizeStart.width + (event.clientX - resizeStart.x)),
+      height: Math.max(minHeight, resizeStart.height + (event.clientY - resizeStart.y)),
+    });
+    rectRef.current = next;
+    setRect(next);
   };
 
   onResizeEndRef.current = () => {
+    if (resizeStartRef.current) persist(rectRef.current);
     resizeStartRef.current = null;
     window.removeEventListener("pointermove", onResizeMoveRef.current);
     window.removeEventListener("pointerup", onResizeEndRef.current);
@@ -135,24 +157,41 @@ export function useFloatingPanel(options: UseFloatingPanelOptions = {}) {
       // Only reposition when an explicit anchor is provided. Calling show() on
       // every open-effect tick must not allocate a new rect (update-depth loop).
       if (at) {
-        setRect((current) =>
-          clampPosition({
+        setRect((current) => {
+          const next = clampPosition({
             x: at.x ?? current.x,
             y: at.y ?? current.y,
             width: at.width ?? current.width,
             height: at.height ?? current.height,
-          }),
-        );
+          });
+          persist(next);
+          return next;
+        });
+      } else {
+        setRect((current) => {
+          const next = clampPosition(current);
+          persist(next);
+          if (
+            next.x === current.x &&
+            next.y === current.y &&
+            next.width === current.width &&
+            next.height === current.height
+          ) {
+            return current;
+          }
+          return next;
+        });
       }
       setMinimized(false);
       setOpen(true);
     },
-    [clampPosition],
+    [clampPosition, persist],
   );
 
   const hide = useCallback(() => {
+    persist(rectRef.current);
     setOpen(false);
-  }, []);
+  }, [persist]);
 
   useEffect(() => {
     return () => {

@@ -3,8 +3,18 @@
 .jse-field,
 .jse-group,
 .jse-layout {
+  --jse-text: #1f2937;
+  --jse-text-muted: #4b5563;
+  --jse-muted: #64748b;
+  --jse-border: #d1d5db;
+  --jse-surface: #fff;
+  --jse-surface-muted: #f4f4f4;
+  --jse-bg: #f8fafc;
+  --jse-accent: #2563eb;
+  --jse-hover: #f3f4f6;
+  --jse-danger: #b91c1c;
   font-family: system-ui, -apple-system, sans-serif;
-  color: #1f2937;
+  color: var(--jse-text);
 }
 
 .jse-field {
@@ -19,10 +29,15 @@
   font-size: 0.9rem;
 }
 
+.jse-field__required {
+  margin-left: 0.2rem;
+  color: var(--jse-danger);
+}
+
 .jse-field__hint {
   display: block;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--jse-text-muted);
   font-size: 0.8rem;
 }
 
@@ -260,8 +275,8 @@
 }
 
 .jse-stepper__step-indicator {
-  flex: 1 1 0;
-  min-width: 0;
+  flex: 0 0 auto;
+  min-width: max-content;
 }
 
 .jse-stepper__step-indicator--active {
@@ -1227,5 +1242,30 @@ label.jse-field__checkbox {
 
 .jse-array-field__add {
   margin-top: 0.25rem;
+}
+
+.jse-date-input {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.jse-date-input__display {
+  position: absolute;
+  inset: 0 2.2rem 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  pointer-events: none;
+  color: inherit;
+}
+
+.jse-date-input--filled .jse-input {
+  color: transparent;
+}
+
+.jse-date-input--filled .jse-input::-webkit-datetime-edit,
+.jse-date-input--filled .jse-input::-webkit-datetime-edit-fields-wrapper {
+  color: transparent;
 }
 

@@ -39,7 +39,10 @@
     "vehicle-order.ui.2.0.0.label": "Ausstattung",
     "vehicle-order.bestellung.ausstattung.label": "Paket",
     "vehicle-order.ui.2.0.1.label": "Finanzierung",
-    "vehicle-order.bestellung.finanzierung.label": "Finanzierung"
+    "vehicle-order.bestellung.finanzierung.label": "Finanzierung",
+    "vehicle-order.fahrzeug.modell.tueren.label": "Türen",
+    "vehicle-order.fahrzeug.modell.radstandMm.label": "Radstand (mm)",
+    "vehicle-order.fahrzeug.modell.bodenhoeheMm.label": "Bodenfreiheit (mm)"
   },
   "fr": {
     "vehicle-order.ui.0.label": "Véhicule",

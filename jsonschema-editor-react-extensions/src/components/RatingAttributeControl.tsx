@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   DEFAULT_RATING_COLOR,
   DEFAULT_RATING_COLOR_HIGH,
@@ -66,6 +66,8 @@ export function RatingAttributeControl({
   onModelValueChange,
 }: AttributeControlProps) {
   const { t } = useJseI18n();
+  const customSymbolId = useId();
+  const stepId = useId();
   const [draft, setDraft] = useState(() => readDraft(modelValue));
   const enabled = modelValue === true || isRatingExtensionConfig(modelValue);
 
@@ -108,7 +110,7 @@ export function RatingAttributeControl({
 
   return (
     <div className="jse-rating-attr">
-      <label className="jse-rating-attr__label">{label}</label>
+      <span className="jse-rating-attr__label">{label}</span>
 
       <label className="jse-rating-attr__enable">
         <input
@@ -148,7 +150,7 @@ export function RatingAttributeControl({
         </div>
       </div>
 
-      <label className="jse-rating-attr__field">
+      <label className="jse-rating-attr__field" htmlFor={customSymbolId}>
         <span className="jse-rating-attr__field-label">
           {t("schemaAttributes.x-rating.customSymbol")}
         </span>
@@ -157,6 +159,7 @@ export function RatingAttributeControl({
             {draft.symbol}
           </span>
           <JseInput
+            id={customSymbolId}
             className="jse-rating-attr__input"
             type="text"
             modelValue={draft.symbol}
@@ -167,9 +170,10 @@ export function RatingAttributeControl({
         </div>
       </label>
 
-      <label className="jse-rating-attr__field">
+      <label className="jse-rating-attr__field" htmlFor={stepId}>
         <span className="jse-rating-attr__field-label">step</span>
         <JseInput
+          id={stepId}
           className="jse-rating-attr__input"
           type="number"
           modelValue={draft.step}

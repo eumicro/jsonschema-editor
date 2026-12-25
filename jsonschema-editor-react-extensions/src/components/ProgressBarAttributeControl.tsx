@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   DEFAULT_PROGRESS_BAR_COLOR,
   DEFAULT_PROGRESS_BAR_COLOR_HIGH,
@@ -61,6 +61,8 @@ export function ProgressBarAttributeControl({
   onModelValueChange,
 }: AttributeControlProps) {
   const { t } = useJseI18n();
+  const stepId = useId();
+  const colorId = useId();
   const [draft, setDraft] = useState(() => readDraft(modelValue));
   const enabled = modelValue === true || isProgressBarExtensionConfig(modelValue);
 
@@ -93,7 +95,7 @@ export function ProgressBarAttributeControl({
 
   return (
     <div className="jse-progress-bar-attr">
-      <label className="jse-progress-bar-attr__label">{label}</label>
+      <span className="jse-progress-bar-attr__label">{label}</span>
 
       <label className="jse-progress-bar-attr__enable">
         <input
@@ -105,9 +107,10 @@ export function ProgressBarAttributeControl({
         <span>{t("schemaAttributes.extensionEnabled")}</span>
       </label>
 
-      <label className="jse-progress-bar-attr__field">
+      <label className="jse-progress-bar-attr__field" htmlFor={stepId}>
         <span className="jse-progress-bar-attr__field-label">step</span>
         <JseInput
+          id={stepId}
           className="jse-progress-bar-attr__input"
           type="number"
           modelValue={draft.step}
@@ -137,10 +140,11 @@ export function ProgressBarAttributeControl({
       </label>
 
       {draft.colorMode === "solid" ? (
-        <label className="jse-progress-bar-attr__color">
+        <label className="jse-progress-bar-attr__color" htmlFor={colorId}>
           <span className="jse-progress-bar-attr__field-label">color</span>
           <div className="jse-progress-bar-attr__color-row">
             <input
+              id={colorId}
               type="color"
               className="jse-progress-bar-attr__swatch"
               value={draft.color}
@@ -164,10 +168,11 @@ export function ProgressBarAttributeControl({
               ["colorHigh", draft.colorHigh],
             ] as const
           ).map(([key, value]) => (
-            <label key={key} className="jse-progress-bar-attr__color">
+            <label key={key} className="jse-progress-bar-attr__color" htmlFor={`${colorId}-${key}`}>
               <span className="jse-progress-bar-attr__field-label">{key}</span>
               <div className="jse-progress-bar-attr__color-row">
                 <input
+                  id={`${colorId}-${key}`}
                   type="color"
                   className="jse-progress-bar-attr__swatch"
                   value={value}

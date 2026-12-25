@@ -1,11 +1,41 @@
 {
   "en": {
     "contact-person.ui.0.label": "Person",
-    "contact-person.ui.0.description": "Enter a person or an assigned asset with contact details"
+    "contact-person.ui.0.description": "Enter a person or an assigned asset with contact details",
+    "contact-person.name.label": "Name",
+    "contact-person.name.description": "Full name",
+    "contact-person.email.label": "Email",
+    "contact-person.email.description": "Business email address",
+    "contact-person.website.label": "Website",
+    "contact-person.website.description": "Department or company website",
+    "contact-person.phone.label": "Phone",
+    "contact-person.phone.description": "Telephone number with country code",
+    "contact-person.abteilung.label": "Department",
+    "contact-person.abteilung.description": "Responsible department",
+    "contact-person.manager.label": "Superior",
+    "contact-person.manager.description": "Selection from the employee list",
+    "contact-person.nummer.label": "Number",
+    "contact-person.nummer.description": "Serial or inventory number",
+    "Operating resources": "Operating resources"
   },
   "de": {
     "contact-person.ui.0.label": "Person",
-    "contact-person.ui.0.description": "Erfassen Sie eine Person oder ein zugeordnetes Betriebsmittel mit Kontaktdaten"
+    "contact-person.ui.0.description": "Erfassen Sie eine Person oder ein zugeordnetes Betriebsmittel mit Kontaktdaten",
+    "contact-person.name.label": "Name",
+    "contact-person.name.description": "Vollständiger Name",
+    "contact-person.email.label": "E-Mail",
+    "contact-person.email.description": "Geschäftliche E-Mail-Adresse",
+    "contact-person.website.label": "Website",
+    "contact-person.website.description": "Website der Abteilung oder Firma",
+    "contact-person.phone.label": "Telefon",
+    "contact-person.phone.description": "Telefonnummer mit Ländervorwahl",
+    "contact-person.abteilung.label": "Abteilung",
+    "contact-person.abteilung.description": "Zuständige Abteilung",
+    "contact-person.manager.label": "Vorgesetzter",
+    "contact-person.manager.description": "Auswahl aus der Mitarbeiterliste",
+    "contact-person.nummer.label": "Nummer",
+    "contact-person.nummer.description": "Serien- oder Inventarnummer",
+    "Operating resources": "Betriebsmittel"
   },
   "fr": {
     "contact-person.ui.0.label": "Personne",

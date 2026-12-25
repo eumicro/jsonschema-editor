@@ -68,12 +68,18 @@ export class SchemaDocument {
     return this._defs.get(parsed.name);
   }
 
-  /** Folgt $ref-Ketten bis zu einer konkreten Definition. */
+  /** Folgt $ref-Ketten bis zu einer konkreten Definition. Missing refs stay unresolved. */
   resolveNode(node: SchemaNode, depth = 8): SchemaNode {
     if (!(node instanceof RefSchema) || depth <= 0) return node;
     const target = this.resolveRef(node.ref);
     if (!target) return node;
+    if (target === node) return node;
     return this.resolveNode(target, depth - 1);
+  }
+
+  /** True when `$ref` points at a known local definition. */
+  hasResolvableRef(ref: string): boolean {
+    return this.resolveRef(ref) !== undefined;
   }
 
   static fromRoot(root: SchemaNode): SchemaDocument {

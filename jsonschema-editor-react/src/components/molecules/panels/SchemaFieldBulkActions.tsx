@@ -1,8 +1,8 @@
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 import {
-  FIELD_HIDDEN_ATTRIBUTE,
-  FIELD_READ_ONLY_ATTRIBUTE,
-} from "../../../utils/field-behavior.js";
+  HIDDEN_ATTRIBUTE as FIELD_HIDDEN_ATTRIBUTE,
+  READ_ONLY_ATTRIBUTE as FIELD_READ_ONLY_ATTRIBUTE,
+} from "@jsonschema-editor/json-schema-extensions";
 
 export interface SchemaFieldBulkActionsProps {
   onApply: (attributeName: string, value: boolean) => void;

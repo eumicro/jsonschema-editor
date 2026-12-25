@@ -1,30 +1,30 @@
 import { createContext, useContext, type ReactNode } from "react";
-import type { FileFieldProvider } from "@jsonschema-editor/json-schema-extensions";
+import type { FileFieldProvider as FileFieldProviderApi } from "@jsonschema-editor/json-schema-extensions";
 import { createInMemoryFileFieldProvider } from "./in-memory-file-field-provider.js";
 
-const FileFieldProviderContext = createContext<FileFieldProvider | null>(null);
+const FileFieldProviderContext = createContext<FileFieldProviderApi | null>(null);
 
-let fallbackProvider: FileFieldProvider | undefined;
+let fallbackProvider: FileFieldProviderApi | undefined;
 
-function getFallbackFileFieldProvider(): FileFieldProvider {
+function getFallbackFileFieldProvider(): FileFieldProviderApi {
   fallbackProvider ??= createInMemoryFileFieldProvider();
   return fallbackProvider;
 }
 
-export interface FileFieldProviderProps {
-  provider: FileFieldProvider;
+export interface FileFieldProviderComponentProps {
+  provider: FileFieldProviderApi;
   children: ReactNode;
 }
 
 /** Provide a custom file storage/preview implementation for descendant form fields. */
-export function FileFieldProvider({ provider, children }: FileFieldProviderProps) {
+export function FileFieldProvider({ provider, children }: FileFieldProviderComponentProps) {
   return (
     <FileFieldProviderContext.Provider value={provider}>{children}</FileFieldProviderContext.Provider>
   );
 }
 
 /** Resolve the active file provider (injected or in-memory fallback for demos). */
-export function useFileFieldProvider(): FileFieldProvider {
+export function useFileFieldProvider(): FileFieldProviderApi {
   return useContext(FileFieldProviderContext) ?? getFallbackFileFieldProvider();
 }
 

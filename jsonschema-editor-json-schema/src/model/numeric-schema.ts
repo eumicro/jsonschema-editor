@@ -9,6 +9,9 @@ import type { SchemaVisitor } from "./visitor.js";
 export abstract class NumericSchema extends LeafSchema {
   protected _minimum?: number;
   protected _maximum?: number;
+  protected _exclusiveMinimum?: number;
+  protected _exclusiveMaximum?: number;
+  protected _multipleOf?: number;
 
   protected constructor(
     registry?: JsonSchemaAttributeRegistry,
@@ -34,14 +37,44 @@ export abstract class NumericSchema extends LeafSchema {
     this._maximum = value;
   }
 
+  get exclusiveMinimum(): number | undefined {
+    return this._exclusiveMinimum;
+  }
+
+  set exclusiveMinimum(value: number | undefined) {
+    this._exclusiveMinimum = value;
+  }
+
+  get exclusiveMaximum(): number | undefined {
+    return this._exclusiveMaximum;
+  }
+
+  set exclusiveMaximum(value: number | undefined) {
+    this._exclusiveMaximum = value;
+  }
+
+  get multipleOf(): number | undefined {
+    return this._multipleOf;
+  }
+
+  set multipleOf(value: number | undefined) {
+    this._multipleOf = value;
+  }
+
   protected applyNumericConstraints(json: JsonSchemaObject): void {
     this._minimum = json.minimum;
     this._maximum = json.maximum;
+    this._exclusiveMinimum = json.exclusiveMinimum;
+    this._exclusiveMaximum = json.exclusiveMaximum;
+    this._multipleOf = json.multipleOf;
   }
 
   protected writeNumericConstraints(json: JsonSchemaObject): void {
     if (this._minimum !== undefined) json.minimum = this._minimum;
     if (this._maximum !== undefined) json.maximum = this._maximum;
+    if (this._exclusiveMinimum !== undefined) json.exclusiveMinimum = this._exclusiveMinimum;
+    if (this._exclusiveMaximum !== undefined) json.exclusiveMaximum = this._exclusiveMaximum;
+    if (this._multipleOf !== undefined) json.multipleOf = this._multipleOf;
   }
 }
 
@@ -74,6 +107,9 @@ export class NumberSchema extends NumericSchema {
     copy.typeVariants = typeVariants;
     copy._minimum = this._minimum;
     copy._maximum = this._maximum;
+    copy._exclusiveMinimum = this._exclusiveMinimum;
+    copy._exclusiveMaximum = this._exclusiveMaximum;
+    copy._multipleOf = this._multipleOf;
     return copy;
   }
 
@@ -116,6 +152,9 @@ export class IntegerSchema extends NumericSchema {
     copy.typeVariants = typeVariants;
     copy._minimum = this._minimum;
     copy._maximum = this._maximum;
+    copy._exclusiveMinimum = this._exclusiveMinimum;
+    copy._exclusiveMaximum = this._exclusiveMaximum;
+    copy._multipleOf = this._multipleOf;
     return copy;
   }
 

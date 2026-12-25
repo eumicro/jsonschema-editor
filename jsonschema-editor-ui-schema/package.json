@@ -1,6 +1,6 @@
 {
   "name": "@jsonschema-editor/ui-schema",
-  "version": "0.1.18",
+  "version": "0.2.0",
   "description": "Object-oriented JSON UI Schema data model",
   "type": "module",
   "license": "MIT",
@@ -39,6 +39,10 @@
     "./bridge": {
       "types": "./dist/bridge/index.d.ts",
       "import": "./dist/bridge/index.js"
+    },
+    "./validation": {
+      "types": "./dist/validation/schema-validator.d.ts",
+      "import": "./dist/validation/schema-validator.js"
     }
   },
   "files": [
@@ -52,21 +56,16 @@
     "prepublishOnly": "pnpm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "domain-qa:fixtures": "tsx src/domain-qa/build-fixtures.ts"
   },
-  "peerDependencies": {
-    "@jsonschema-editor/json-schema": "workspace:*"
-  },
-  "peerDependenciesMeta": {
-    "@jsonschema-editor/json-schema": {
-      "optional": true
-    }
+  "dependencies": {
+    "@jsonschema-editor/json-schema": "workspace:*",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
     "@jsonforms/core": "^3.7.0",
-    "@jsonschema-editor/json-schema": "workspace:*",
-    "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1",
     "tsx": "^4.22.4",
     "typescript": "^5.8.3",
     "vitest": "^3.2.4"

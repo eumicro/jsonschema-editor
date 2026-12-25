@@ -1,5 +1,7 @@
 import type { SchemaNode } from "@jsonschema-editor/json-schema";
-import { StringSchema } from "@jsonschema-editor/json-schema";
+import { StringSchema, scopePropertyName } from "@jsonschema-editor/json-schema";
+
+export { scopePropertyName };
 
 export interface FormFieldMatchContext {
   scope: string;
@@ -12,12 +14,6 @@ export interface FormFieldMatchContext {
 }
 
 export type FormFieldMatcher = (schema: SchemaNode, context: FormFieldMatchContext) => boolean;
-
-export function scopePropertyName(scope: string | undefined): string | undefined {
-  if (!scope) return undefined;
-  const match = scope.match(/\/([^/]+)$/);
-  return match?.[1];
-}
 
 export function fieldStringSchema(
   schema: SchemaNode,

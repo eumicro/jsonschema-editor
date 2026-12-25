@@ -93,4 +93,16 @@ describe("SchemaNode with refs", () => {
     expect(root.oneOf[0]).toBeInstanceOf(RefSchema);
     expect(doc.resolveRef("#/$defs/A")).toBeInstanceOf(ObjectSchema);
   });
+
+  it("leaves missing refs unresolved", () => {
+    const doc = documentFromJSON({
+      type: "object",
+      properties: { item: { $ref: "#/$defs/Missing" } },
+    });
+    expect(doc.hasResolvableRef("#/$defs/Missing")).toBe(false);
+    const root = doc.root as ObjectSchema;
+    const item = root.getProperty("item");
+    expect(item).toBeInstanceOf(RefSchema);
+    expect(doc.resolveNode(item!)).toBe(item);
+  });
 });

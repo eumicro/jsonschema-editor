@@ -45,20 +45,20 @@ test.describe("Vue-Extensions", () => {
     await openFormMode(page);
     await oneOfSelect(page).selectOption("0");
 
-    await expect(fieldByLabel(page, /^Email/)).toBeVisible();
+    await expect(fieldByLabel(page, /^E-Mail/)).toBeVisible();
     await expect(fieldByLabel(page, /^Website/)).toBeVisible();
-    await expect(fieldByLabel(page, /^Phone/)).toBeVisible();
-    await expect(fieldByLabel(page, /^Department/)).toBeVisible();
-    await expect(fieldByLabel(page, /^Superior/)).toBeVisible();
+    await expect(fieldByLabel(page, /^Telefon/)).toBeVisible();
+    await expect(fieldByLabel(page, /^Abteilung/)).toBeVisible();
+    await expect(fieldByLabel(page, /^Vorgesetzter/)).toBeVisible();
 
-    await expect(fieldByLabel(page, /^Email/).locator("input")).toHaveAttribute("type", "email");
+    await expect(fieldByLabel(page, /^E-Mail/).locator("input")).toHaveAttribute("type", "email");
 
-    const abteilungOptions = await fieldByLabel(page, /^Department/)
+    const abteilungOptions = await fieldByLabel(page, /^Abteilung/)
       .locator("select option")
       .allTextContents();
     expect(abteilungOptions).toEqual(expect.arrayContaining(["Vertrieb", "Entwicklung", "Support"]));
 
-    const managerSelect = fieldByLabel(page, /^Superior/).locator("select");
+    const managerSelect = fieldByLabel(page, /^Vorgesetzter/).locator("select");
     await expect
       .poll(async () => managerSelect.locator("option").count(), { timeout: 15_000 })
       .toBeGreaterThan(1);
@@ -67,6 +67,18 @@ test.describe("Vue-Extensions", () => {
     expect(managerOptions.some((label) => /Leanne|Ervin|Clementine/i.test(label))).toBe(true);
 
     expect(errors).toEqual([]);
+  });
+
+  test("Formular: fehlgeschlagene select-api-Quelle zeigt Fehler", async ({ page }) => {
+    await page.route("https://jsonplaceholder.typicode.com/users", (route) =>
+      route.fulfill({ status: 503, body: "unavailable" }),
+    );
+    await page.reload();
+    await openFormMode(page);
+    await oneOfSelect(page).selectOption("0");
+    await expect(fieldByLabel(page, /^Vorgesetzter/).locator(".jse-field__hint--error")).toContainText(
+      "503",
+    );
   });
 
   test("Formular: neues Feld per Extension-Typ anlegbar", async ({ page }) => {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, toRef } from "vue";
+import { computed, ref, toRef, watch } from "vue";
 import { registerDefaultControls } from "../../registry/register-defaults.js";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
@@ -55,6 +55,11 @@ const validation = setupFormValidation({
 });
 
 const rootElement = computed(() => props.uiSchema.root);
+const formSession = ref(0);
+
+watch([() => props.schema, () => props.uiSchema], () => {
+  formSession.value += 1;
+});
 
 function onSubmit() {
   if (!validationEnabled.value) {
@@ -77,6 +82,7 @@ defineExpose({
 <template>
   <form class="jse-form" novalidate @submit.prevent="onSubmit">
     <UiElementRenderer
+      :key="formSession"
       v-model="data"
       :element="rootElement"
       :schema="schema.root"

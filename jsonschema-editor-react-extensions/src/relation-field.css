@@ -1,0 +1,83 @@
+.jse-relation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.jse-relation-field__selected {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.jse-relation-field__link {
+  background: none;
+  border: none;
+  color: var(--jse-accent, #2563eb);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+.jse-relation-field__link:disabled {
+  color: inherit;
+  cursor: default;
+  text-decoration: none;
+}
+.jse-relation-field__clear,
+.jse-relation-field__hits button {
+  cursor: pointer;
+}
+.jse-relation-field__hits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--jse-border, #d1d5db);
+  border-radius: 0.375rem;
+  max-height: 12rem;
+  overflow: auto;
+}
+.jse-relation-field__hits li button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.4rem 0.6rem;
+}
+.jse-relation-field__hits li button:hover {
+  background: var(--jse-hover, #f3f4f6);
+}
+.jse-relation-field__error {
+  color: var(--jse-danger, #b91c1c);
+  margin: 0;
+  font-size: 0.85rem;
+}
+.jse-relation-field__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+.jse-relation-attr {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.jse-relation-attr__target {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--jse-border, #e5e7eb);
+}
+.jse-relation-attr__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.jse-relation-attr__label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.jse-relation-attr__add,
+.jse-relation-attr__remove {
+  align-self: flex-start;
+  cursor: pointer;
+}

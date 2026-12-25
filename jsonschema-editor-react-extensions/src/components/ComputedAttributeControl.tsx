@@ -52,7 +52,7 @@ export function ComputedAttributeControl({
 
   return (
     <div className="jse-computed-attr">
-      <label className="jse-computed-attr__label">{label}</label>
+      <span className="jse-computed-attr__label">{label}</span>
       <label className="jse-computed-attr__enable">
         <input
           type="checkbox"

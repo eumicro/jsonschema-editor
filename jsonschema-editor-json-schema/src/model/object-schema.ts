@@ -12,6 +12,9 @@ export class ObjectSchema extends CompositeSchema {
 
   private readonly propertyCollection = new PropertyCollection();
   private _additionalProperties: boolean | SchemaNode = true;
+  private readonly _patternProperties = new Map<string, SchemaNode>();
+  private _minProperties?: number;
+  private _maxProperties?: number;
   private _if?: JsonSchemaObject;
   private _then?: JsonSchemaObject;
   private _else?: JsonSchemaObject;
@@ -44,6 +47,55 @@ export class ObjectSchema extends CompositeSchema {
     this._additionalProperties = value;
   }
 
+  get patternProperties(): ReadonlyMap<string, SchemaNode> {
+    return this._patternProperties;
+  }
+
+  setPatternProperty(pattern: string, schema: SchemaNode): this {
+    this._patternProperties.set(pattern, schema);
+    return this;
+  }
+
+  get minProperties(): number | undefined {
+    return this._minProperties;
+  }
+
+  set minProperties(value: number | undefined) {
+    this._minProperties = value;
+  }
+
+  get maxProperties(): number | undefined {
+    return this._maxProperties;
+  }
+
+  set maxProperties(value: number | undefined) {
+    this._maxProperties = value;
+  }
+
+  get ifSchema(): JsonSchemaObject | undefined {
+    return this._if;
+  }
+
+  set ifSchema(value: JsonSchemaObject | undefined) {
+    this._if = value;
+  }
+
+  get thenSchema(): JsonSchemaObject | undefined {
+    return this._then;
+  }
+
+  set thenSchema(value: JsonSchemaObject | undefined) {
+    this._then = value;
+  }
+
+  get elseSchema(): JsonSchemaObject | undefined {
+    return this._else;
+  }
+
+  set elseSchema(value: JsonSchemaObject | undefined) {
+    this._else = value;
+  }
+
   getProperty(name: string): SchemaNode | undefined {
     return this.propertyCollection.get(name);
   }
@@ -68,6 +120,7 @@ export class ObjectSchema extends CompositeSchema {
 
   getChildren(): readonly SchemaNode[] {
     const children = [...this.propertyCollection.entries()].map(([, schema]) => schema);
+    children.push(...this._patternProperties.values());
     if (this._additionalProperties !== true && this._additionalProperties !== false) {
       children.push(this._additionalProperties);
     }
@@ -94,6 +147,15 @@ export class ObjectSchema extends CompositeSchema {
       node._additionalProperties = factory.fromJSON(json.additionalProperties);
     }
 
+    if (json.patternProperties) {
+      for (const [pattern, schemaJson] of Object.entries(json.patternProperties)) {
+        node._patternProperties.set(pattern, factory.fromJSON(schemaJson));
+      }
+    }
+
+    node._minProperties = json.minProperties;
+    node._maxProperties = json.maxProperties;
+
     if (json.if && typeof json.if === "object") node._if = json.if;
     if (json.then && typeof json.then === "object") node._then = json.then;
     if (json.else && typeof json.else === "object") node._else = json.else;
@@ -118,9 +180,14 @@ export class ObjectSchema extends CompositeSchema {
       this._additionalProperties === true || this._additionalProperties === false
         ? this._additionalProperties
         : this._additionalProperties.deepClone();
-    copy._if = this._if ? { ...this._if } : undefined;
-    copy._then = this._then ? { ...this._then } : undefined;
-    copy._else = this._else ? { ...this._else } : undefined;
+    for (const [pattern, schema] of this._patternProperties) {
+      copy._patternProperties.set(pattern, schema.deepClone());
+    }
+    copy._minProperties = this._minProperties;
+    copy._maxProperties = this._maxProperties;
+    copy._if = this._if ? structuredClone(this._if) : undefined;
+    copy._then = this._then ? structuredClone(this._then) : undefined;
+    copy._else = this._else ? structuredClone(this._else) : undefined;
     return copy;
   }
 
@@ -150,9 +217,20 @@ export class ObjectSchema extends CompositeSchema {
       json.additionalProperties = this._additionalProperties.toJSON();
     }
 
-    if (this._if) json.if = { ...this._if };
-    if (this._then) json.then = { ...this._then };
-    if (this._else) json.else = { ...this._else };
+    if (this._patternProperties.size > 0) {
+      const patternProperties: Record<string, JsonSchemaObject> = {};
+      for (const [pattern, schema] of this._patternProperties) {
+        patternProperties[pattern] = schema.toJSON();
+      }
+      json.patternProperties = patternProperties;
+    }
+
+    if (this._minProperties !== undefined) json.minProperties = this._minProperties;
+    if (this._maxProperties !== undefined) json.maxProperties = this._maxProperties;
+
+    if (this._if) json.if = structuredClone(this._if);
+    if (this._then) json.then = structuredClone(this._then);
+    if (this._else) json.else = structuredClone(this._else);
   }
 
   protected resolvePathImpl(segments: readonly string[]): SchemaNode | undefined {

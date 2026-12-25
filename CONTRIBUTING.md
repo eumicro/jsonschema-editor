@@ -10,6 +10,7 @@ Requirements: **Node.js ≥ 20**, **pnpm** (see root `packageManager`).
 pnpm install
 pnpm run build
 pnpm run typecheck
+pnpm run lint
 pnpm run test
 ```
 
@@ -26,7 +27,7 @@ pnpm --filter jsonschema-editor-examples-react run dev
 
 1. Fork the repo and create a branch from `main`.
 2. Keep changes focused; follow existing patterns (Vue **and** React when the concern is shared; keep locales consistent where UI copy is involved).
-3. Run `pnpm run build`, `pnpm run typecheck`, and `pnpm run test` before opening a PR.
+3. Run `pnpm run build`, `pnpm run typecheck`, `pnpm run lint`, and `pnpm run test` before opening a PR. See [VERSIONING.md](./VERSIONING.md) and [COMPATIBILITY.md](./COMPATIBILITY.md).
 4. Use a clear conventional-style summary (`feat`, `fix`, `docs`, `chore`, …).
 5. Open a PR against `main` and describe **why** the change is needed.
 

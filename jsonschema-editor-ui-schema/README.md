@@ -17,11 +17,7 @@ Standalone, **strictly object-oriented** UI schema data model (JSON Forms compat
 npm install @jsonschema-editor/ui-schema
 ```
 
-Optional for the bridge:
-
-```bash
-npm install @jsonschema-editor/json-schema
-```
+`@jsonschema-editor/json-schema` is installed with this package.
 
 Development in the monorepo:
 
@@ -30,7 +26,7 @@ pnpm install
 pnpm run build
 ```
 
-## Standalone (without JSON Schema)
+## UI Schema without a JSON Schema document
 
 ```ts
 import { UiSchemaFactory } from "@jsonschema-editor/ui-schema";
@@ -163,7 +159,8 @@ Controls bind to JSON Schema paths using JSON Pointer–style scopes:
 | `#/items` | Array item schema |
 | `#/oneOf/0/properties/title` | Branch in a composition |
 
-## No JSON Schema in the core
+## JSON Schema coupling
 
-The `src/model/` folder does **not** import from `@jsonschema-editor/json-schema`.
-Coupling lives exclusively in `src/bridge/`.
+UI documents can be authored without a JSON Schema document. The published package depends on `@jsonschema-editor/json-schema` because the main entry re-exports scope helpers and clones custom attributes with `cloneJsonCompatible`. Schema-aware helpers live in `src/bridge/`, `src/editor/`, and `src/validation/`.
+
+Form validation is available as `@jsonschema-editor/ui-schema/validation`.

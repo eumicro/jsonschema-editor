@@ -40,7 +40,24 @@ export function SchemaDefsTreeNode({
   const defsSelected = schemaPathKey(selectedPath) === DEFS_SEGMENT;
 
   return (
-    <div className="jse-tree-node">
+    <div
+      className="jse-tree-node"
+      role="treeitem"
+      tabIndex={defsSelected ? 0 : -1}
+      aria-selected={defsSelected}
+      aria-expanded={defsExpanded}
+      onClick={(event) => {
+        event.stopPropagation();
+        onSelect(defsPath);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          onSelect(defsPath);
+        }
+      }}
+    >
       <div
         className={[
           "jse-tree-node__row",
@@ -49,7 +66,6 @@ export function SchemaDefsTreeNode({
           .filter(Boolean)
           .join(" ")}
         style={{ paddingLeft: "4px" }}
-        onClick={() => onSelect(defsPath)}
       >
         <JseTreeToggle hasChildren expanded={defsExpanded} onToggle={() => onToggle(defsPath)} />
         <span className="jse-tree-node__kind">$defs</span>
@@ -64,7 +80,7 @@ export function SchemaDefsTreeNode({
       </div>
 
       {defsExpanded ? (
-        <div className="jse-tree-node__children">
+        <fieldset className="jse-tree-node__children">
           {defsChildren.map((defPath) => (
             <SchemaTreeNode
               key={schemaPathKey(defPath)}
@@ -80,7 +96,7 @@ export function SchemaDefsTreeNode({
               onDelete={onDelete}
             />
           ))}
-        </div>
+        </fieldset>
       ) : null}
     </div>
   );

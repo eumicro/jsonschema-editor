@@ -3,6 +3,7 @@ import {
   buildArrayItemScope,
   buildPropertyScope,
   parseScope,
+  scopePropertyName,
   scopeToPath,
 } from "./scope.js";
 
@@ -23,5 +24,10 @@ describe("scope", () => {
     expect(buildArrayItemScope("#/properties/positionen", 2)).toBe(
       "#/properties/positionen/items/2",
     );
+  });
+
+  it("reads the last scope segment", () => {
+    expect(scopePropertyName("#/properties/name")).toBe("name");
+    expect(scopePropertyName(undefined)).toBeUndefined();
   });
 });

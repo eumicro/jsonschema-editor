@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import SchemaTreeNode from "../molecules/tree/SchemaTreeNode.vue";
 import SchemaDefsTreeNode from "../molecules/tree/SchemaDefsTreeNode.vue";
@@ -17,6 +17,7 @@ import {
 } from "../../utils/schema-document";
 import { schemaPathKey, type SchemaPath } from "../../utils/schema-editor";
 import { useJseI18n } from "../../composables/useJseI18n";
+import { onTreeKeydown } from "../../composables/useTreeKeyboard";
 
 const props = defineProps<{
   document: SchemaDocument;
@@ -35,9 +36,6 @@ const addDialogOpen = ref(false);
 const attributesDialogOpen = ref(false);
 const addTargetPath = ref<SchemaPath>([]);
 const attributesTargetPath = ref<SchemaPath>([]);
-const addPanelRef = ref<InstanceType<typeof JseFloatingPanel> | null>(null);
-const attributesPanelRef = ref<InstanceType<typeof JseFloatingPanel> | null>(null);
-
 watch(
   () => props.document,
   (document) => {
@@ -103,32 +101,19 @@ function expandPath(path: SchemaPath) {
   expandedKeys.value = new Set([...expandedKeys.value, schemaPathKey(path)]);
 }
 
-async function anchorPanel(
-  panelRef: InstanceType<typeof JseFloatingPanel> | null,
-  event: MouseEvent,
-) {
-  await nextTick();
-  const target = event.currentTarget;
-  const row =
-    target instanceof HTMLElement ? target.closest(".jse-tree-node__row") : null;
-  if (row instanceof HTMLElement) panelRef?.anchorNear(row);
-}
-
-async function openAddDialog(path: SchemaPath, event: MouseEvent) {
+function openAddDialog(path: SchemaPath) {
   attributesDialogOpen.value = false;
   addTargetPath.value = path;
   emit("update:selectedPath", path);
   addDialogOpen.value = true;
-  await anchorPanel(addPanelRef.value, event);
 }
 
-async function openAttributesDialog(path: SchemaPath, event: MouseEvent) {
+function openAttributesDialog(path: SchemaPath) {
   if (!isValidDocumentPath(props.document, path)) return;
   addDialogOpen.value = false;
   attributesTargetPath.value = path;
   emit("update:selectedPath", path);
   attributesDialogOpen.value = true;
-  await anchorPanel(attributesPanelRef.value, event);
 }
 
 function deleteAtPath(path: SchemaPath) {
@@ -170,6 +155,7 @@ function onAttributesPathChange(path: SchemaPath) {
       class="jse-structure-editor__tree"
       role="tree"
       :aria-label="t('schemaStructure.treeAria')"
+      @keydown="onTreeKeydown"
     >
       <SchemaTreeNode
         :document="document"
@@ -201,7 +187,11 @@ function onAttributesPathChange(path: SchemaPath) {
       <span class="jse-structure-editor__status-name">{{ selectedLabel }}</span>
     </div>
 
-    <JseFloatingPanel ref="addPanelRef" v-model="addDialogOpen" :title="t('schemaStructure.addElement')">
+    <JseFloatingPanel
+      v-model="addDialogOpen"
+      :title="t('schemaStructure.addElement')"
+      persist-key="schema-add"
+    >
       <SchemaElementActions
         :document="document"
         :target-path="addTargetPath"
@@ -212,9 +202,9 @@ function onAttributesPathChange(path: SchemaPath) {
     </JseFloatingPanel>
 
     <JseFloatingPanel
-      ref="attributesPanelRef"
       v-model="attributesDialogOpen"
       :title="attributesPanelTitle"
+      persist-key="schema-attributes"
       :initial-width="360"
       :initial-height="420"
     >

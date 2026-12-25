@@ -1,5 +1,11 @@
 # @jsonschema-editor/json-schema
 
+## 0.2.0
+
+### Minor Changes
+
+- Evaluate UI Schema rules at runtime, roundtrip additional JSON Schema keywords, add React relation controls, and share editor helpers from the model packages.
+
 ## 0.1.18
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@jsonschema-editor/vue",
-  "version": "0.1.18",
+  "version": "0.2.0",
   "description": "JSON Schema form editor and fillable form for Vue 3",
   "type": "module",
   "license": "MIT",
@@ -51,7 +51,8 @@
     "prebuild": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist',{recursive:true,force:true})\"",
     "build": "vue-tsc -p tsconfig.json --noEmit && vite build",
     "prepublishOnly": "pnpm run build",
-    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -60,15 +61,15 @@
     "@jsonschema-editor/json-schema": "workspace:*",
     "@jsonschema-editor/json-schema-extensions": "workspace:*",
     "@jsonschema-editor/ui-schema": "workspace:*",
-    "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1"
+    "ajv": "^8.20.0"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "vite-plugin-dts": "^4.5.4",
-    "vue": "^3.5.16",
+    "vitest": "^3.2.4",
+    "vue": "^3.5.42",
     "vue-tsc": "^2.2.10"
   }
 }

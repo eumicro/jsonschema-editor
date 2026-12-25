@@ -43,6 +43,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   padding: 0.85rem 1.5rem;
   background: var(--app-surface);
@@ -53,6 +54,7 @@ body {
 .app__topbar-start {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
   min-width: 0;
 }
@@ -76,6 +78,7 @@ body {
 .app__topnav {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 
@@ -86,6 +89,7 @@ body {
   font-weight: 500;
   color: var(--app-muted);
   text-decoration: none;
+  white-space: nowrap;
   transition:
     color 0.12s ease,
     background 0.12s ease;
@@ -118,7 +122,9 @@ body {
 .app__topbar-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .app__stack-switch {

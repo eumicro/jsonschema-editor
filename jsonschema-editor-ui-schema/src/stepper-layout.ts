@@ -29,9 +29,12 @@ export function stepperStepsOverflows(container: HTMLElement): boolean {
 }
 
 export function activeStepLabelClipped(container: HTMLElement): boolean {
-  const activeLabel = container.querySelector<HTMLElement>(
-    ".jse-stepper__step-indicator--active .jse-stepper__step-label",
-  );
-  if (!activeLabel) return stepperStepsOverflows(container);
-  return activeLabel.scrollWidth > activeLabel.clientWidth + 1;
+  const labels = container.querySelectorAll<HTMLElement>(".jse-stepper__step-label");
+  if (labels.length === 0) return stepperStepsOverflows(container);
+  for (const label of labels) {
+    if (label.clientWidth === 0 || label.scrollWidth > label.clientWidth + 1) {
+      return true;
+    }
+  }
+  return false;
 }

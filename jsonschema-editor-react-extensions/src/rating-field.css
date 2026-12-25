@@ -12,6 +12,14 @@
 }
 
 /* Beat .jse-form button:not(.jse-icon-btn) (color/background). */
+.jse-rating__symbol-input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
 .jse-form .jse-rating__symbol,
 .jse-editor .jse-rating__symbol,
 .jse-rating__symbol.jse-rating__symbol {
@@ -20,6 +28,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  position: relative;
   margin: 0;
   min-width: 2.35rem;
   min-height: 2.35rem;
@@ -39,9 +48,9 @@
     box-shadow 0.12s ease;
 }
 
-.jse-form .jse-rating__symbol:hover:not(:disabled),
-.jse-editor .jse-rating__symbol:hover:not(:disabled),
-.jse-rating__symbol.jse-rating__symbol:hover:not(:disabled) {
+.jse-form .jse-rating__symbol:hover:not(:has(.jse-rating__symbol-input:disabled)),
+.jse-editor .jse-rating__symbol:hover:not(:has(.jse-rating__symbol-input:disabled)),
+.jse-rating__symbol.jse-rating__symbol:hover:not(:has(.jse-rating__symbol-input:disabled)) {
   transform: translateY(-1px);
   border-color: #94a3b8;
   background: #f1f5f9;
@@ -49,9 +58,9 @@
   outline: none;
 }
 
-.jse-form .jse-rating__symbol:focus-visible:not(:disabled),
-.jse-editor .jse-rating__symbol:focus-visible:not(:disabled),
-.jse-rating__symbol.jse-rating__symbol:focus-visible:not(:disabled) {
+.jse-form .jse-rating__symbol:has(.jse-rating__symbol-input:focus-visible),
+.jse-editor .jse-rating__symbol:has(.jse-rating__symbol-input:focus-visible),
+.jse-rating__symbol.jse-rating__symbol:has(.jse-rating__symbol-input:focus-visible) {
   outline: 2px solid color-mix(in srgb, var(--jse-rating-fill, #f59e0b) 55%, #fff);
   outline-offset: 2px;
 }
@@ -65,17 +74,17 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--jse-rating-fill, #f59e0b) 25%, transparent);
 }
 
-.jse-form .jse-rating__symbol--active:hover:not(:disabled),
-.jse-editor .jse-rating__symbol--active:hover:not(:disabled),
-.jse-rating__symbol--active.jse-rating__symbol:hover:not(:disabled) {
+.jse-form .jse-rating__symbol--active:hover:not(:has(.jse-rating__symbol-input:disabled)),
+.jse-editor .jse-rating__symbol--active:hover:not(:has(.jse-rating__symbol-input:disabled)),
+.jse-rating__symbol--active.jse-rating__symbol:hover:not(:has(.jse-rating__symbol-input:disabled)) {
   color: var(--jse-rating-fill, #f59e0b);
   background: color-mix(in srgb, var(--jse-rating-fill, #f59e0b) 28%, #fff);
   border-color: color-mix(in srgb, var(--jse-rating-fill, #f59e0b) 70%, #94a3b8);
 }
 
-.jse-form .jse-rating__symbol:disabled,
-.jse-editor .jse-rating__symbol:disabled,
-.jse-rating__symbol.jse-rating__symbol:disabled {
+.jse-form .jse-rating__symbol:has(.jse-rating__symbol-input:disabled),
+.jse-editor .jse-rating__symbol:has(.jse-rating__symbol-input:disabled),
+.jse-rating__symbol.jse-rating__symbol:has(.jse-rating__symbol-input:disabled) {
   cursor: default;
   opacity: 1;
 }

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useJseI18n } from "../../../composables/useJseI18n";
 import {
-  FIELD_HIDDEN_ATTRIBUTE,
-  FIELD_READ_ONLY_ATTRIBUTE,
-} from "../../../utils/field-behavior";
+  HIDDEN_ATTRIBUTE as FIELD_HIDDEN_ATTRIBUTE,
+  READ_ONLY_ATTRIBUTE as FIELD_READ_ONLY_ATTRIBUTE,
+} from "@jsonschema-editor/json-schema-extensions";
 
 const emit = defineEmits<{
   apply: [attributeName: string, value: boolean];

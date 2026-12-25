@@ -33,7 +33,14 @@ const defsSelected = computed(() => schemaPathKey(props.selectedPath) === DEFS_S
 </script>
 
 <template>
-  <div class="jse-tree-node">
+  <div
+    class="jse-tree-node"
+    role="treeitem"
+    :tabindex="defsSelected ? 0 : -1"
+    :aria-selected="defsSelected"
+    :aria-expanded="defsExpanded"
+    @click="emit('select', defsPath)"
+  >
     <div
       class="jse-tree-node__row"
       :class="{ 'jse-tree-node__row--selected': defsSelected }"
@@ -56,7 +63,7 @@ const defsSelected = computed(() => schemaPathKey(props.selectedPath) === DEFS_S
       />
     </div>
 
-    <div v-if="defsExpanded" class="jse-tree-node__children">
+    <div v-if="defsExpanded" class="jse-tree-node__children" role="group">
       <SchemaTreeNode
         v-for="defPath in defsChildren"
         :key="schemaPathKey(defPath)"

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   resolveUiI18nString,
   type Category,
@@ -26,6 +26,10 @@ export function CategorizationUiElement({
 }: CategorizationUiElementProps) {
   const { t, te } = useJseI18n();
   const [activeTab, setActiveTab] = useState("0");
+
+  useEffect(() => {
+    setActiveTab("0");
+  }, [element]);
 
   const categories = useMemo(
     () => element.elements.filter((child): child is Category => child.elementKind === "Category"),

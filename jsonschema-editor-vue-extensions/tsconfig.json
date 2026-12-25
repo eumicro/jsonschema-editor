@@ -11,7 +11,10 @@
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@jsonschema-editor/vue": ["../jsonschema-editor-vue/src/index.ts"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.vue"]
 }
