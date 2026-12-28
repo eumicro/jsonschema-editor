@@ -1,12 +1,14 @@
 name: Publish
 
 on:
+  push:
+    branches: [maintenance/0.2.x]
   release:
     types: [published]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -54,3 +56,14 @@ jobs:
         run: pnpm publish -r --access public --no-git-checks --tag maintenance-0-2
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create maintenance GitHub release
+        if: github.event_name != 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./jsonschema-editor-json-schema/package.json').version")
+          TAG="v${VERSION}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --latest=false --notes "Maintenance patch release."
+          fi
