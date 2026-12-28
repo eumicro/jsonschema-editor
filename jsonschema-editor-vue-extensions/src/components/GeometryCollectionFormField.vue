@@ -17,7 +17,7 @@ import {
   useJseI18n,
   useScopedField,
 } from "@jsonschema-editor/vue";
-import L from "leaflet";
+import L from "../leaflet-global";
 import "@geoman-io/leaflet-geoman-free";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
