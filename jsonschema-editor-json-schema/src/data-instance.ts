@@ -5,27 +5,44 @@ function isArrayIndex(key: string): boolean {
   return /^\d+$/.test(key);
 }
 
+// Treat JSON property names as data, never as links into an object prototype.
+function readOwnProperty(current: object, key: PropertyKey): unknown {
+  // Reflect.has/get preserve dependency tracking for reactive form-data proxies.
+  return Reflect.has(current, key) && Object.hasOwn(current, key)
+    ? Reflect.get(current, key)
+    : undefined;
+}
+
+function writeOwnProperty(current: object, key: PropertyKey, value: unknown): void {
+  Object.defineProperty(current, key, {
+    value,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+}
+
 function readSegment(current: unknown, key: string): unknown {
   if (current === null || current === undefined) {
     return undefined;
   }
   if (Array.isArray(current)) {
     if (!isArrayIndex(key)) return undefined;
-    return current[Number(key)];
+    return readOwnProperty(current, Number(key));
   }
   if (typeof current === "object") {
-    return (current as Record<string, unknown>)[key];
+    return readOwnProperty(current, key);
   }
   return undefined;
 }
 
 function ensureContainer(current: Record<string, unknown>, key: string, nextKey?: string): unknown {
-  const existing = current[key];
+  const existing = readOwnProperty(current, key);
   if (existing !== undefined && existing !== null && typeof existing === "object") {
     return existing;
   }
   const created = nextKey !== undefined && isArrayIndex(nextKey) ? [] : {};
-  current[key] = created;
+  writeOwnProperty(current, key, created);
   return created;
 }
 
@@ -68,16 +85,16 @@ export function setValueAtPath(
       }
       const index = Number(key);
       while (current.length <= index) {
-        current.push(undefined);
+        writeOwnProperty(current, current.length, undefined);
       }
-      if (
-        current[index] === undefined ||
-        current[index] === null ||
-        typeof current[index] !== "object"
-      ) {
-        current[index] = nextKey !== undefined && isArrayIndex(nextKey) ? [] : {};
+      const existing = readOwnProperty(current, index);
+      if (existing === null || typeof existing !== "object") {
+        const created = nextKey !== undefined && isArrayIndex(nextKey) ? [] : {};
+        writeOwnProperty(current, index, created);
+        current = created;
+      } else {
+        current = existing;
       }
-      current = current[index];
       continue;
     }
 
@@ -92,13 +109,13 @@ export function setValueAtPath(
     }
     const index = Number(lastKey);
     while (current.length <= index) {
-      current.push(undefined);
+      writeOwnProperty(current, current.length, undefined);
     }
-    current[index] = value;
+    writeOwnProperty(current, index, value);
     return clone;
   }
 
-  (current as Record<string, unknown>)[lastKey] = value;
+  writeOwnProperty(current as object, lastKey, value);
   return clone;
 }
 
@@ -115,7 +132,7 @@ export function createEmptyDataForSchema(schema: SchemaNode): Record<string, unk
     const obj = schema as ObjectSchema;
     const data: Record<string, unknown> = {};
     for (const [name, propSchema] of obj.properties) {
-      data[name] = createDefaultForSchema(propSchema);
+      writeOwnProperty(data, name, createDefaultForSchema(propSchema));
     }
     return data;
   }
@@ -125,12 +142,16 @@ export function createEmptyDataForSchema(schema: SchemaNode): Record<string, unk
     const data: Record<string, unknown> = {};
     for (const branch of comp.allOf) {
       if (branch.kind === "object") {
-        Object.assign(data, createEmptyDataForSchema(branch));
+        for (const [name, value] of Object.entries(createEmptyDataForSchema(branch))) {
+          writeOwnProperty(data, name, value);
+        }
       }
     }
     const variant = comp.oneOf[0] ?? comp.anyOf[0];
     if (variant?.kind === "object") {
-      Object.assign(data, createEmptyDataForSchema(variant));
+      for (const [name, value] of Object.entries(createEmptyDataForSchema(variant))) {
+        writeOwnProperty(data, name, value);
+      }
     }
     if (Object.keys(data).length > 0) {
       return data;

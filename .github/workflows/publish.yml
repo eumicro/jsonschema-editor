@@ -3,6 +3,7 @@ name: Publish
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -50,6 +51,6 @@ jobs:
         run: pnpm run test:e2e
 
       - name: Publish to npm
-        run: pnpm publish -r --access public --no-git-checks
+        run: pnpm publish -r --access public --no-git-checks --tag maintenance-0-2
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
