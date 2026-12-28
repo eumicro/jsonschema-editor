@@ -1,6 +1,23 @@
 # JSON Schema Editor
 
-[![CI](https://github.com/eumicro/jsonschema-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/eumicro/jsonschema-editor/actions/workflows/ci.yml)
+[![CI](https://github.com/eumicro/jsonschema-editor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eumicro/jsonschema-editor/actions/workflows/ci.yml)
+[![Release](https://github.com/eumicro/jsonschema-editor/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/eumicro/jsonschema-editor/actions/workflows/release.yml)
+[![Publish](https://github.com/eumicro/jsonschema-editor/actions/workflows/publish.yml/badge.svg)](https://github.com/eumicro/jsonschema-editor/actions/workflows/publish.yml)
+[![GitHub Pages](https://github.com/eumicro/jsonschema-editor/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/eumicro/jsonschema-editor/actions/workflows/pages.yml)
+[![Dependabot](https://github.com/eumicro/jsonschema-editor/actions/workflows/dependabot/dependabot-updates/badge.svg?branch=main)](https://github.com/eumicro/jsonschema-editor/actions/workflows/dependabot/dependabot-updates)
+
+[![Latest GitHub release](https://img.shields.io/github/v/release/eumicro/jsonschema-editor?label=release)](https://github.com/eumicro/jsonschema-editor/releases/latest)
+[![Latest npm version](https://img.shields.io/npm/v/@jsonschema-editor/json-schema?logo=npm)](https://www.npmjs.com/package/@jsonschema-editor/json-schema)
+[![Node.js support](https://img.shields.io/node/v/@jsonschema-editor/json-schema?logo=nodedotjs)](https://nodejs.org/)
+[![License](https://img.shields.io/github/license/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/blob/main/LICENSE)
+[![Security policy](https://img.shields.io/badge/security-policy-blue)](https://github.com/eumicro/jsonschema-editor/security/policy)
+
+[![GitHub stars](https://img.shields.io/github/stars/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/forks)
+[![Open issues](https://img.shields.io/github/issues/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/issues)
+[![Open pull requests](https://img.shields.io/github/issues-pr/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/pulls)
+[![Contributors](https://img.shields.io/github/contributors/eumicro/jsonschema-editor)](https://github.com/eumicro/jsonschema-editor/graphs/contributors)
+[![Last commit](https://img.shields.io/github/last-commit/eumicro/jsonschema-editor/main)](https://github.com/eumicro/jsonschema-editor/commits/main)
 
 **Live demo:** [jsonschema-editor.cloudapplication.net](https://jsonschema-editor.cloudapplication.net/) — Get started guide and curated scenarios (GitHub Pages).
 
@@ -8,17 +25,17 @@
 
 Monorepo of **standalone npm packages** for JSON Schema, UI Schema, and form editors for **Vue 3** and **React 19**. JSON Schema (structure/validation) and UI Schema (layout/presentation) are intentionally separate.
 
-| Project | Package | Responsibility |
-| --- | --- | --- |
-| [jsonschema-editor-json-schema](./jsonschema-editor-json-schema) | `@jsonschema-editor/json-schema` | Object-oriented **JSON Schema** model |
-| [jsonschema-editor-json-schema-extensions](./jsonschema-editor-json-schema-extensions) | `@jsonschema-editor/json-schema-extensions` | Format extensions, `x-values-source`, `x-computed`, `x-file`, `x-geometry`, `x-rating`, `x-progress-bar`, AJV helpers |
-| [jsonschema-editor-ui-schema](./jsonschema-editor-ui-schema) | `@jsonschema-editor/ui-schema` | Object-oriented **UI Schema** model |
-| [jsonschema-editor-vue](./jsonschema-editor-vue) | `@jsonschema-editor/vue` | Vue 3 form editor & fillable form |
-| [jsonschema-editor-vue-extensions](./jsonschema-editor-vue-extensions) | `@jsonschema-editor/vue-extensions` | Vue renderers for schema extensions |
-| [jsonschema-editor-react](./jsonschema-editor-react) | `@jsonschema-editor/react` | React 19 form editor & fillable form |
-| [jsonschema-editor-react-extensions](./jsonschema-editor-react-extensions) | `@jsonschema-editor/react-extensions` | React renderers for schema extensions |
-| [jsonschema-editor-examples](./jsonschema-editor-examples) | – | Vue demo app (not published to npm) |
-| [jsonschema-editor-examples-react](./jsonschema-editor-examples-react) | – | React demo app (not published to npm) |
+| Project | Package | Responsibility | npm status |
+| --- | --- | --- | --- |
+| [jsonschema-editor-json-schema](./jsonschema-editor-json-schema) | `@jsonschema-editor/json-schema` | Object-oriented **JSON Schema** model | [![@jsonschema-editor/json-schema version](https://img.shields.io/npm/v/@jsonschema-editor/json-schema)](https://www.npmjs.com/package/@jsonschema-editor/json-schema) [![@jsonschema-editor/json-schema weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/json-schema)](https://www.npmjs.com/package/@jsonschema-editor/json-schema) |
+| [jsonschema-editor-json-schema-extensions](./jsonschema-editor-json-schema-extensions) | `@jsonschema-editor/json-schema-extensions` | Format extensions, `x-values-source`, `x-computed`, `x-file`, `x-geometry`, `x-rating`, `x-progress-bar`, AJV helpers | [![@jsonschema-editor/json-schema-extensions version](https://img.shields.io/npm/v/@jsonschema-editor/json-schema-extensions)](https://www.npmjs.com/package/@jsonschema-editor/json-schema-extensions) [![@jsonschema-editor/json-schema-extensions weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/json-schema-extensions)](https://www.npmjs.com/package/@jsonschema-editor/json-schema-extensions) |
+| [jsonschema-editor-ui-schema](./jsonschema-editor-ui-schema) | `@jsonschema-editor/ui-schema` | Object-oriented **UI Schema** model | [![@jsonschema-editor/ui-schema version](https://img.shields.io/npm/v/@jsonschema-editor/ui-schema)](https://www.npmjs.com/package/@jsonschema-editor/ui-schema) [![@jsonschema-editor/ui-schema weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/ui-schema)](https://www.npmjs.com/package/@jsonschema-editor/ui-schema) |
+| [jsonschema-editor-vue](./jsonschema-editor-vue) | `@jsonschema-editor/vue` | Vue 3 form editor & fillable form | [![@jsonschema-editor/vue version](https://img.shields.io/npm/v/@jsonschema-editor/vue)](https://www.npmjs.com/package/@jsonschema-editor/vue) [![@jsonschema-editor/vue weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/vue)](https://www.npmjs.com/package/@jsonschema-editor/vue) |
+| [jsonschema-editor-vue-extensions](./jsonschema-editor-vue-extensions) | `@jsonschema-editor/vue-extensions` | Vue renderers for schema extensions | [![@jsonschema-editor/vue-extensions version](https://img.shields.io/npm/v/@jsonschema-editor/vue-extensions)](https://www.npmjs.com/package/@jsonschema-editor/vue-extensions) [![@jsonschema-editor/vue-extensions weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/vue-extensions)](https://www.npmjs.com/package/@jsonschema-editor/vue-extensions) |
+| [jsonschema-editor-react](./jsonschema-editor-react) | `@jsonschema-editor/react` | React 19 form editor & fillable form | [![@jsonschema-editor/react version](https://img.shields.io/npm/v/@jsonschema-editor/react)](https://www.npmjs.com/package/@jsonschema-editor/react) [![@jsonschema-editor/react weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/react)](https://www.npmjs.com/package/@jsonschema-editor/react) |
+| [jsonschema-editor-react-extensions](./jsonschema-editor-react-extensions) | `@jsonschema-editor/react-extensions` | React renderers for schema extensions | [![@jsonschema-editor/react-extensions version](https://img.shields.io/npm/v/@jsonschema-editor/react-extensions)](https://www.npmjs.com/package/@jsonschema-editor/react-extensions) [![@jsonschema-editor/react-extensions weekly downloads](https://img.shields.io/npm/dw/@jsonschema-editor/react-extensions)](https://www.npmjs.com/package/@jsonschema-editor/react-extensions) |
+| [jsonschema-editor-examples](./jsonschema-editor-examples) | – | Vue demo app (not published to npm) | — |
+| [jsonschema-editor-examples-react](./jsonschema-editor-examples-react) | – | React demo app (not published to npm) | — |
 
 ## Installation (npm)
 
