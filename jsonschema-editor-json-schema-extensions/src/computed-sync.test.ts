@@ -19,6 +19,29 @@ describe("syncComputedFormData", () => {
     expect(next).toEqual({ a: 2, b: 3, total: 5 });
   });
 
+  it("keeps computed field results in own instance properties", () => {
+    const marker = "jseSecurityRegressionMarker";
+    const doc = documentFromJSONWithExtensions({
+      type: "object",
+      properties: {
+        ["__proto__"]: {
+          type: "object",
+          properties: {
+            [marker]: { type: "string", "x-computed": { expression: "'value'" } },
+          },
+        },
+      },
+    });
+    try {
+      const next = syncComputedFormData(doc.root, {});
+      expect(Object.hasOwn(Object.prototype, marker)).toBe(false);
+      expect(Object.hasOwn(next, "__proto__")).toBe(true);
+      expect(next).toEqual({ ["__proto__"]: { [marker]: "value" } });
+    } finally {
+      Reflect.deleteProperty(Object.prototype, marker);
+    }
+  });
+
   it("returns the same reference when values are already current", () => {
     const doc = documentFromJSONWithExtensions({
       type: "object",

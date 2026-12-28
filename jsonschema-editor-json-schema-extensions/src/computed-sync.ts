@@ -36,7 +36,7 @@ export function collectComputedFieldBindings(
         : undefined;
     for (const [name, property] of node.properties) {
       bindings.push(
-        ...collectComputedFieldBindings(property, record?.[name], [...path, name]),
+        ...collectComputedFieldBindings(property, record ? getValueAtPath(record, [name]) : undefined, [...path, name]),
       );
     }
     return bindings;

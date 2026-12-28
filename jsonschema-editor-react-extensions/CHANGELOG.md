@@ -1,5 +1,15 @@
 # @jsonschema-editor/react-extensions
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @jsonschema-editor/json-schema@0.3.1
+  - @jsonschema-editor/json-schema-extensions@0.3.1
+  - @jsonschema-editor/react@0.3.1
+  - @jsonschema-editor/ui-schema@0.3.1
+
 ## 0.3.0
 
 ### Minor Changes
