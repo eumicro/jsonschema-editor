@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { computed, toRef } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
-import { StringSchema } from "@jsonschema-editor/json-schema";
+import { StringSchema, resolveFormatFormPresentation } from "@jsonschema-editor/json-schema";
 import { formatIsoDateForLocale, formatIsoDateTimeForLocale } from "@jsonschema-editor/ui-schema";
 import { useFormFieldLabel } from "../../../composables/useFormFieldLabel";
 import { useJseI18n } from "../../../composables/useJseI18n";
 import { useScopedField } from "../../../composables/useScopedField";
 import JseInput from "../../atoms/JseInput.vue";
+import ColorAttributeControl from "./ColorAttributeControl.vue";
 import JseSchemaFormField from "./JseSchemaFormField.vue";
+
+const FORMAT_FORM_CONTROLS = {
+  color: ColorAttributeControl,
+} as const;
 
 const props = defineProps<{
   schema: SchemaNode;
@@ -34,13 +39,21 @@ const { resolvedSchema, displayLabel, description } = useFormFieldLabel(
   i18nKeyRef,
 );
 
-const inputType = computed((): string => {
+const formPresentation = computed(() => {
   const node = resolvedSchema.value;
-  if (!(node instanceof StringSchema)) return "text";
-  if (node.format === "date") return "date";
-  if (node.format === "date-time") return "datetime-local";
-  return "text";
+  const format = node instanceof StringSchema ? node.format : undefined;
+  return resolveFormatFormPresentation(format);
 });
+
+const inputType = computed(() => formPresentation.value.inputType);
+
+const formatFormControl = computed(() => {
+  const control = formPresentation.value.formControl;
+  if (!control || !(control in FORMAT_FORM_CONTROLS)) return null;
+  return FORMAT_FORM_CONTROLS[control as keyof typeof FORMAT_FORM_CONTROLS];
+});
+
+const colorText = computed(() => (typeof value.value === "string" ? value.value : ""));
 
 const localeDateLabel = computed(() => {
   const raw = typeof value.value === "string" ? value.value : "";
@@ -70,6 +83,14 @@ const localeDateLabel = computed(() => {
         @update:model-value="value = $event"
       />
     </div>
+    <component
+      :is="formatFormControl"
+      v-else-if="formatFormControl"
+      :model-value="colorText"
+      :label="displayLabel"
+      :readonly="readonly"
+      @update:model-value="value = $event"
+    />
     <JseInput
       v-else
       :model-value="value as string"

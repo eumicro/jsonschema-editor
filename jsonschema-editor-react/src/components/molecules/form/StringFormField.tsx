@@ -1,11 +1,16 @@
-import { StringSchema } from "@jsonschema-editor/json-schema";
+import { StringSchema, resolveFormatFormPresentation } from "@jsonschema-editor/json-schema";
 import { formatIsoDateForLocale, formatIsoDateTimeForLocale } from "@jsonschema-editor/ui-schema";
 import { JseInput } from "../../atoms/JseInput.js";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 import { useFormFieldLabel } from "../../../hooks/useFormFieldLabel.js";
 import { useScopedField } from "../../../hooks/useScopedField.js";
 import type { FormFieldProps } from "../../../types/form-field-props.js";
+import { ColorAttributeControl } from "./ColorAttributeControl.js";
 import { JseSchemaFormField } from "./JseSchemaFormField.js";
+
+const FORMAT_FORM_CONTROLS = {
+  color: ColorAttributeControl,
+} as const;
 
 export function StringFormField({
   schema,
@@ -25,11 +30,13 @@ export function StringFormField({
     i18nKey,
   );
 
-  let inputType = "text";
-  if (resolvedSchema instanceof StringSchema) {
-    if (resolvedSchema.format === "date") inputType = "date";
-    else if (resolvedSchema.format === "date-time") inputType = "datetime-local";
-  }
+  const format = resolvedSchema instanceof StringSchema ? resolvedSchema.format : undefined;
+  const formPresentation = resolveFormatFormPresentation(format);
+  const inputType = formPresentation.inputType;
+  const FormatFormControl =
+    formPresentation.formControl && formPresentation.formControl in FORMAT_FORM_CONTROLS
+      ? FORMAT_FORM_CONTROLS[formPresentation.formControl as keyof typeof FORMAT_FORM_CONTROLS]
+      : undefined;
 
   const raw = typeof value === "string" ? value : String(value ?? "");
   const localeDateLabel =
@@ -58,6 +65,13 @@ export function StringFormField({
             onModelValueChange={setValue}
           />
         </div>
+      ) : FormatFormControl ? (
+        <FormatFormControl
+          modelValue={raw}
+          label={displayLabel}
+          readonly={readonly}
+          onModelValueChange={setValue}
+        />
       ) : (
         <JseInput
           className="jse-field__input"

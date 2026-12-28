@@ -42,6 +42,7 @@ export function JseTreeNodeActions({
       ) : null}
       {showEdit ? (
         <JseIconButton
+          data-jse-tree-action="edit"
           label={editLabel ?? t("tree.actions.edit")}
           onClick={(event) => {
             event.stopPropagation();

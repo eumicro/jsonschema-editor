@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { computed, toRef } from "vue";
+import { computed, ref, toRef } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
+import { resolveFormatPreview } from "@jsonschema-editor/json-schema";
+import { useFieldControlId } from "../../../composables/useFieldControlId";
+import { useFieldRequired } from "../../../composables/useFieldRequired";
 import { useFormFieldLabel } from "../../../composables/useFormFieldLabel";
 import { useScopedField } from "../../../composables/useScopedField";
 import JseSelect from "../../atoms/JseSelect.vue";
@@ -31,11 +34,74 @@ const { resolvedSchema, displayLabel, description } = useFormFieldLabel(
 );
 
 const enumValues = computed(() => resolvedSchema.value?.enumValues ?? []);
+const options = computed(() =>
+  enumValues.value.map((option) => ({
+    value: option,
+    label: String(option),
+    preview: resolveFormatPreview(String(option)),
+  })),
+);
+const usePreviewList = computed(() => options.value.some((option) => option.preview));
+const currentLabel = computed(() =>
+  value.value == null || value.value === "" ? "" : String(value.value),
+);
+const currentPreview = computed(() => resolveFormatPreview(currentLabel.value));
+const listOpen = ref(false);
+const controlId = useFieldControlId();
+const required = useFieldRequired();
+
+function choose(option: unknown) {
+  value.value = option;
+  listOpen.value = false;
+}
 </script>
 
 <template>
   <JseSchemaFormField :label="displayLabel" :description="description" :scope="scope">
+    <div v-if="usePreviewList" class="jse-enum-select">
+      <button
+        :id="controlId"
+        type="button"
+        class="jse-select jse-field__input"
+        role="combobox"
+        :disabled="readonly"
+        :aria-expanded="listOpen"
+        :aria-required="required || undefined"
+        :aria-label="currentLabel || undefined"
+        aria-haspopup="listbox"
+        @click="listOpen = !listOpen"
+        @blur="listOpen = false"
+      >
+        <span
+          v-if="currentPreview"
+          class="jse-enum-select__swatch"
+          :style="{ background: currentPreview.color }"
+          aria-hidden="true"
+        />
+        <span v-else>{{ currentLabel }}</span>
+      </button>
+      <div v-if="listOpen && !readonly" class="jse-enum-select__list" role="listbox">
+        <div
+          v-for="option in options"
+          :key="option.label"
+          role="option"
+          tabindex="-1"
+          class="jse-enum-select__option"
+          :aria-label="option.label"
+          @mousedown.prevent="choose(option.value)"
+        >
+          <span
+            v-if="option.preview"
+            class="jse-enum-select__swatch"
+            :style="{ background: option.preview.color }"
+            aria-hidden="true"
+          />
+          <span v-else>{{ option.label }}</span>
+        </div>
+      </div>
+    </div>
     <JseSelect
+      v-else
       :model-value="(value as string | number | undefined) ?? ''"
       class="jse-field__input"
       :disabled="readonly"

@@ -1,0 +1,23 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/accountHolder",
+      "label": "Account holder",
+      "i18n": "format-examples.accountHolder"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/iban",
+      "label": "IBAN",
+      "i18n": "format-examples.iban"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/color",
+      "label": "Color",
+      "i18n": "format-examples.color"
+    }
+  ]
+}

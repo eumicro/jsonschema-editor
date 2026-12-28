@@ -80,6 +80,19 @@ export class AttributeControlRegistry<TNode = unknown> {
     return this.registrations.length < before;
   }
 
+  resolveByAttributeName(attributeName: string): ComponentType<any> | null {
+    const sorted = [...this.registrations].sort(
+      (a, b) => (b.matcher.priority ?? 0) - (a.matcher.priority ?? 0),
+    );
+
+    for (const entry of sorted) {
+      if (entry.matcher.name === attributeName) return entry.component;
+      if (entry.matcher.names?.includes(attributeName)) return entry.component;
+    }
+
+    return null;
+  }
+
   resolve(context: AttributeControlContext<TNode>): ComponentType<any> | null {
     const sorted = [...this.registrations].sort(
       (a, b) => (b.matcher.priority ?? 0) - (a.matcher.priority ?? 0),

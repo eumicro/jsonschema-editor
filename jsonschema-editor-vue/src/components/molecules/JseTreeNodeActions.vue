@@ -32,6 +32,7 @@ const { t } = useJseI18n();
     </JseIconButton>
     <JseIconButton
       v-if="showEdit"
+      data-jse-tree-action="edit"
       :label="editLabel ?? t('tree.actions.edit')"
       @click.stop="$emit('edit', $event)"
     >

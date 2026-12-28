@@ -21,8 +21,8 @@ import {
 } from "../utils/schema-editor.js";
 import {
   getSchemaAttributeValue,
-  listSchemaAttributeFields,
   patchSchemaAttribute,
+  resolveSchemaKeywordStrategies,
 } from "../utils/schema-attributes.js";
 import { useJseI18n } from "../context/JseI18nContext.js";
 
@@ -73,10 +73,30 @@ export function useSchemaAttributesPanel(
     return last;
   }, [isDefRoot, selectedPath]);
 
-  const showPropertyName = (!!parentObject && !!propertyName) || isDefRoot;
+  const keywordStrategies = useMemo(
+    () =>
+      resolveSchemaKeywordStrategies({
+        node: selectedNode,
+        document,
+        path: selectedPath,
+      }),
+    [document, selectedNode, selectedPath],
+  );
+  const showPropertyName = keywordStrategies.some((entry) => entry.keyword === "propertyName");
   const attributeFields = useMemo(
-    () => listSchemaAttributeFields(selectedNode),
-    [selectedNode],
+    () =>
+      keywordStrategies
+        .filter(
+          (entry) =>
+            !["propertyName", "required", "$ref", "itemsType", "type"].includes(entry.keyword),
+        )
+        .map((entry) => ({
+          name: entry.keyword,
+          labelKey: entry.labelKey,
+          control: entry.control,
+          group: entry.group,
+        })),
+    [keywordStrategies],
   );
 
   const isRequired = useMemo(() => {
@@ -85,8 +105,8 @@ export function useSchemaAttributesPanel(
   }, [isDefRoot, parentObject, propertyName]);
 
   const isItemsNode = selectedPath[selectedPath.length - 1] === "items";
-  const showItemsTypeControl =
-    selectedNode instanceof ArraySchema || isItemsNode;
+  const showItemsTypeControl = keywordStrategies.some((entry) => entry.keyword === "itemsType");
+  const showTypeControl = keywordStrategies.some((entry) => entry.keyword === "type");
 
   const showBulkFieldActions =
     selectedNode instanceof ObjectSchema && selectedNode.propertyCount > 0;
@@ -247,9 +267,11 @@ export function useSchemaAttributesPanel(
     parentObject,
     propertyName,
     showPropertyName,
+    keywordStrategies,
     attributeFields,
     isRequired,
     showItemsTypeControl,
+    showTypeControl,
     itemsTypeKind,
     showBulkFieldActions,
     commitPropertyRename,

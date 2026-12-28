@@ -1,6 +1,6 @@
 {
   "name": "@jsonschema-editor/json-schema",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Object-oriented JSON Schema data model",
   "type": "module",
   "license": "MIT",
@@ -42,11 +42,15 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "prebuild": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist',{recursive:true,force:true})\"",
+    "generate:keyword-strategies": "node ./scripts/generate-keyword-strategy-builtins.mjs",
+    "prebuild": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist',{recursive:true,force:true})\" && node ./scripts/generate-keyword-strategy-builtins.mjs",
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "pnpm run build",
+    "pretypecheck": "node ./scripts/generate-keyword-strategy-builtins.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "node ./scripts/generate-keyword-strategy-builtins.mjs",
     "test": "vitest run",
+    "pretest:coverage": "node ./scripts/generate-keyword-strategy-builtins.mjs",
     "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {

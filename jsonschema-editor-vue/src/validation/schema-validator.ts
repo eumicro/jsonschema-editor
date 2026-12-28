@@ -15,6 +15,7 @@ export {
   instancePathToScope,
   mapErrorToScope,
   registerFormFormat,
+  registerFormatPlugin,
   validateFormData,
   validationSchemaFromDocument,
   type FormFormatValidator,

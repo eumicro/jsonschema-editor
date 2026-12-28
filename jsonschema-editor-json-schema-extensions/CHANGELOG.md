@@ -1,5 +1,16 @@
 # @jsonschema-editor/json-schema-extensions
 
+## 0.3.0
+
+### Minor Changes
+
+- Resolve schema keywords through strategies, edit enum values as tags, choose formats from a combobox with preview, register format plugins, and show the color picker only in the test form.
+
+### Patch Changes
+
+- Updated dependencies
+  - @jsonschema-editor/json-schema@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes

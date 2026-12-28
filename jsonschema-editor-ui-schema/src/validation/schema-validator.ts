@@ -5,7 +5,10 @@ import {
   ObjectSchema,
   RefSchema,
   buildPropertyScope,
+  getFormatPlugin,
+  registerFormatPlugin as registerFormatCatalogEntry,
   scopeToPath,
+  type FormatPlugin,
   type JsonSchemaObject,
   type SchemaDocument,
   type SchemaNode,
@@ -27,6 +30,20 @@ export function registerFormFormat(format: string, validate: FormFormatValidator
   registeredFormats.set(format, validate);
   if (sharedAjv) {
     sharedAjv.addFormat(format, { type: "string", validate });
+  }
+  if (!getFormatPlugin(format)) {
+    registerFormatCatalogEntry({ name: format, validate });
+  }
+}
+
+/**
+ * Registers a format for the attribute combobox and, when `validate` is set,
+ * for AJV form validation via {@link registerFormFormat}.
+ */
+export function registerFormatPlugin(plugin: FormatPlugin): void {
+  registerFormatCatalogEntry(plugin);
+  if (plugin.validate) {
+    registerFormFormat(plugin.name, plugin.validate);
   }
 }
 

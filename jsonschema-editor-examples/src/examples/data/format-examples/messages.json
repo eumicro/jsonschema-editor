@@ -1,0 +1,12 @@
+{
+  "en": {
+    "format-examples.accountHolder.label": "Account holder",
+    "format-examples.iban.label": "IBAN",
+    "format-examples.color.label": "Color"
+  },
+  "de": {
+    "format-examples.accountHolder.label": "Kontoinhaber",
+    "format-examples.iban.label": "IBAN",
+    "format-examples.color.label": "Farbe"
+  }
+}

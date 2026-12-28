@@ -12,6 +12,6 @@ const modelValue = defineModel<string>({ default: "" });
 
 <template>
   <JseFormField :label="label">
-    <JseInput v-model="modelValue" :disabled="readonly" />
+    <JseInput v-model="modelValue" :readonly="readonly" />
   </JseFormField>
 </template>

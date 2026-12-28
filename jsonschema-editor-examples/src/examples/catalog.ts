@@ -77,6 +77,11 @@ import pvGridConnectionMeta from "./data/pv-grid-connection/meta.json";
 import pvGridConnectionMessages from "./data/pv-grid-connection/messages.json";
 import pvGridConnectionSchema from "./data/pv-grid-connection/schema.json";
 import pvGridConnectionUi from "./data/pv-grid-connection/ui.schema.json";
+import formatExamplesDefaults from "./data/format-examples/defaults.json";
+import formatExamplesMeta from "./data/format-examples/meta.json";
+import formatExamplesMessages from "./data/format-examples/messages.json";
+import formatExamplesSchema from "./data/format-examples/schema.json";
+import formatExamplesUi from "./data/format-examples/ui.schema.json";
 
 export type ExampleId =
   | "person-one-of"
@@ -93,7 +98,8 @@ export type ExampleId =
   | "computed-cost-qa"
   | "computed-status-qa"
   | "array-list-qa"
-  | "file-qa";
+  | "file-qa"
+  | "format-examples";
 
 export type ExampleVisibility = "public" | "internal";
 
@@ -289,6 +295,14 @@ export const exampleManifests: ExampleManifest[] = [
     fileQaUi as unknown as UiSchemaObject,
     fileQaDefaults,
     fileQaMessages as ExampleUiMessages,
+  ),
+  manifest(
+    "format-examples",
+    formatExamplesMeta as ExampleMetaSource,
+    formatExamplesSchema as unknown as JsonSchemaObject,
+    formatExamplesUi as unknown as UiSchemaObject,
+    formatExamplesDefaults,
+    formatExamplesMessages as ExampleUiMessages,
   ),
 ];
 

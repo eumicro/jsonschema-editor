@@ -14,7 +14,7 @@ export function JseInput({
   return (
     <input
       {...rest}
-      className={className}
+      className={["jse-input", className ?? ""].filter(Boolean).join(" ")}
       value={modelValue ?? ""}
       onChange={(event) => onModelValueChange?.(event.target.value)}
     />

@@ -66,6 +66,33 @@ export * from "./editor/schema-type-kinds.js";
 export * from "./editor/schema-editor.js";
 export * from "./editor/schema-document.js";
 export * from "./editor/schema-attributes.js";
+export * from "./editor/keyword-strategies/schema-keyword-strategy.js";
+export { JSON_SCHEMA_FORMAT_OPTIONS } from "./editor/keyword-strategies/format-keyword-strategy.js";
+export type {
+  FormatFormPresentation,
+  FormatPlugin,
+  FormatValidator,
+} from "./editor/format-plugin.js";
+export {
+  getFormatPlugin,
+  listFormatPlugins,
+  loadBuiltInFormatPlugins,
+  registerFormatPlugin,
+  resolveFormatFormPresentation,
+  unregisterFormatPlugin,
+  unregisterFormatPluginsBySource,
+} from "./editor/format-registry.js";
+export type { FormatPreview, FormatPreviewStrategy } from "./editor/format-preview-strategy.js";
+export {
+  loadBuiltInFormatPreviewStrategies,
+  registerFormatPreviewStrategy,
+  resolveFormatPreview,
+} from "./editor/format-preview-strategy.js";
+export {
+  SchemaKeywordStrategyRegistry,
+  globalSchemaKeywordStrategyRegistry,
+  registerSchemaKeywordStrategy,
+} from "./editor/keyword-strategies/schema-keyword-registry.js";
 export * from "./editor/schema-tree-actions.js";
 export * from "./editor/schema-editor-types.js";
 

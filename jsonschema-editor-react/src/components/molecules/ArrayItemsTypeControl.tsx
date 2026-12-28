@@ -41,6 +41,7 @@ export function ArrayItemsTypeControl({
               key={kind}
               type="button"
               className={currentKind === kind ? "jse-btn--active" : ""}
+              aria-pressed={currentKind === kind}
               onClick={() => onSelect(kind)}
             >
               {kind}
@@ -51,6 +52,7 @@ export function ArrayItemsTypeControl({
               key={option.id}
               type="button"
               className={currentKind === option.id ? "jse-btn--active" : ""}
+              aria-pressed={currentKind === option.id}
               onClick={() => onSelect(option.id)}
             >
               {option.label}
@@ -67,6 +69,7 @@ export function ArrayItemsTypeControl({
               key={kind}
               type="button"
               className={currentKind === kind ? "jse-btn--active" : ""}
+              aria-pressed={currentKind === kind}
               onClick={() => onSelect(kind)}
             >
               {kind}
@@ -83,6 +86,7 @@ export function ArrayItemsTypeControl({
               key={kind}
               type="button"
               className={currentKind === kind ? "jse-btn--active" : ""}
+              aria-pressed={currentKind === kind}
               onClick={() => onSelect(kind)}
             >
               {kind}

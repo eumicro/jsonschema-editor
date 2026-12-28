@@ -6,6 +6,7 @@ const props = defineProps<{
   modelValue?: string;
   rows?: number;
   disabled?: boolean;
+  readonly?: boolean;
   placeholder?: string;
   id?: string;
 }>();
@@ -23,6 +24,7 @@ const required = useFieldRequired();
     :value="modelValue"
     :rows="rows ?? 3"
     :disabled="disabled"
+    :readonly="readonly"
     :placeholder="placeholder"
     :required="required"
     :aria-required="required || undefined"

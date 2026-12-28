@@ -13,6 +13,15 @@ export function onTreeKeydown(event: KeyboardEvent): void {
     return;
   }
 
+  if (event.key === "F2") {
+    const edit = current.querySelector<HTMLElement>("[data-jse-tree-action='edit']");
+    if (edit) {
+      event.preventDefault();
+      edit.click();
+    }
+    return;
+  }
+
   const nextIndex = nextTreeItemIndex(event.key, index, items.length);
   if (nextIndex == null) return;
   event.preventDefault();

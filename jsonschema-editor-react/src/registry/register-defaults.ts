@@ -40,6 +40,9 @@ import { BooleanAttributeControl } from "../components/molecules/attributes/Bool
 import { JsonAttributeControl } from "../components/molecules/attributes/JsonAttributeControl.js";
 import { NumberAttributeControl } from "../components/molecules/attributes/NumberAttributeControl.js";
 import { StringAttributeControl } from "../components/molecules/attributes/StringAttributeControl.js";
+import { DescriptionAttributeControl } from "../components/molecules/attributes/DescriptionAttributeControl.js";
+import { EnumAttributeControl } from "../components/molecules/attributes/EnumAttributeControl.js";
+import { FormatAttributeControl } from "../components/molecules/attributes/FormatAttributeControl.js";
 import { ControlUiElement } from "../components/molecules/ui/ControlUiElement.js";
 import { GroupUiElement } from "../components/molecules/ui/GroupUiElement.js";
 import { LabelUiElement } from "../components/molecules/ui/LabelUiElement.js";
@@ -143,11 +146,12 @@ function registerUiFormTypes(): void {
 function registerSchemaAttributeControls(): void {
   globalSchemaAttributeControlRegistry
     .registerNames(
-      ["title", "description", "pattern", "format"],
+      ["title", "pattern"],
       StringAttributeControl,
       10,
       "schema-attr-string",
     )
+    .registerNames(["description"], DescriptionAttributeControl, 10, "schema-attr-description")
     .registerNames(
       [
         "minLength",
@@ -167,7 +171,9 @@ function registerSchemaAttributeControls(): void {
       "schema-attr-number",
     )
     .registerNames(["uniqueItems"], BooleanAttributeControl, 10, "schema-attr-boolean")
-    .registerNames(["enum", "examples"], JsonAttributeControl, 10, "schema-attr-json")
+    .registerNames(["enum"], EnumAttributeControl, 10, "schema-attr-enum")
+    .registerNames(["format"], FormatAttributeControl, 10, "schema-attr-format")
+    .registerNames(["examples"], JsonAttributeControl, 10, "schema-attr-json")
     .registerMatch(
       (ctx) =>
         globalJsonSchemaAttributeRegistry.isRegistered(ctx.attributeName) &&

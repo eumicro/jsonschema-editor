@@ -16,6 +16,8 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "../jsonschema-editor-examples/src/examples/catalog.ts",
+    "../jsonschema-editor-examples/src/extensions/iban-format-plugin.ts",
+    "../jsonschema-editor-examples/src/extensions/color-format-plugin.ts",
     "../jsonschema-editor-examples/src/examples/demo-file-seeds.ts",
     "../jsonschema-editor-examples/src/examples/data/**/*.json"
   ]

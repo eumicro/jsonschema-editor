@@ -14,6 +14,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
+### Added
+
+- Schema keyword strategies for attribute read and write in the Vue and React schema editors
+- Enum tag input with duplicate rejection and format preview swatches
+- Format combobox with free text and Format Preview Strategy swatches
+- Format registry, `registerFormFormat`, and `registerFormatPlugin` for catalog entries and form validation
+- Color picker on `format: color` fields in the generated test form
+- Demo Format Examples page with IBAN and color format plugins
+
+### Changed
+
+- Schema attribute dialog groups fields into Identity, Presentation, Validation, Structure, and Extensions
+- The non-editable type display is omitted from the Structure group
+- Date, date-time, and color form widgets resolve through the format registry
+- Attribute dialog styles use existing `--jse-*` tokens where those tokens are defined
+
+### Fixed
+
+- Number and JSON attribute fields reject invalid input instead of writing it
+- Unused color preview helpers and leftover color CSS are removed
+
 ## [0.2.0] - 2026-12-25
 
 ### Added
@@ -454,7 +477,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
-[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.3.0...HEAD
+
+[0.3.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.3.0
 
 [0.2.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.2.0
 

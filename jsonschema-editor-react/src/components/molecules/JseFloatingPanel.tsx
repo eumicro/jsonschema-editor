@@ -55,6 +55,8 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
     });
     const rectRef = useRef(panel.rect);
     rectRef.current = panel.rect;
+    const panelRef = useRef<HTMLDivElement | null>(null);
+    const restoreFocusTo = useRef<HTMLElement | null>(null);
 
     const { show, hide } = panel;
     useEffect(() => {
@@ -75,7 +77,14 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
     }));
 
     useEffect(() => {
-      if (!open) return;
+      if (!open) {
+        restoreFocusTo.current?.focus();
+        restoreFocusTo.current = null;
+        return;
+      }
+
+      restoreFocusTo.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
       function onKeydown(event: KeyboardEvent) {
         if (event.key === "Escape") {
@@ -85,7 +94,18 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
       }
 
       window.addEventListener("keydown", onKeydown);
-      return () => window.removeEventListener("keydown", onKeydown);
+      const frame = window.requestAnimationFrame(() => {
+        const root = panelRef.current;
+        const target =
+          root?.querySelector<HTMLElement>(
+            ".jse-floating-panel__body input, .jse-floating-panel__body select, .jse-floating-panel__body textarea",
+          ) ?? root?.querySelector<HTMLElement>("button");
+        target?.focus();
+      });
+      return () => {
+        window.cancelAnimationFrame(frame);
+        window.removeEventListener("keydown", onKeydown);
+      };
     }, [onOpenChange, open]);
 
     if (!open) return null;
@@ -99,6 +119,7 @@ export const JseFloatingPanel = forwardRef<JseFloatingPanelHandle, JseFloatingPa
 
     return createPortal(
       <div
+        ref={panelRef}
         className="jse-floating-panel"
         style={panelStyle}
         role="dialog"

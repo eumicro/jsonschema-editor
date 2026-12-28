@@ -44,6 +44,7 @@ function select(kind: string) {
           :key="kind"
           type="button"
           :class="{ 'jse-btn--active': currentKind === kind }"
+          :aria-pressed="currentKind === kind"
           @click="select(kind)"
         >
           {{ kind }}
@@ -53,6 +54,7 @@ function select(kind: string) {
           :key="option.id"
           type="button"
           :class="{ 'jse-btn--active': currentKind === option.id }"
+          :aria-pressed="currentKind === option.id"
           @click="select(option.id)"
         >
           {{ option.label }}
@@ -68,6 +70,7 @@ function select(kind: string) {
           :key="kind"
           type="button"
           :class="{ 'jse-btn--active': currentKind === kind }"
+          :aria-pressed="currentKind === kind"
           @click="select(kind)"
         >
           {{ kind }}
@@ -83,6 +86,7 @@ function select(kind: string) {
           :key="kind"
           type="button"
           :class="{ 'jse-btn--active': currentKind === kind }"
+          :aria-pressed="currentKind === kind"
           @click="select(kind)"
         >
           {{ kind }}

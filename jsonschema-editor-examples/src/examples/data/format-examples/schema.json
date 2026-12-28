@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Format examples",
+  "properties": {
+    "accountHolder": {
+      "type": "string",
+      "title": "Account holder"
+    },
+    "iban": {
+      "type": "string",
+      "title": "IBAN",
+      "format": "iban",
+      "description": "International Bank Account Number"
+    },
+    "color": {
+      "type": "string",
+      "title": "Color",
+      "format": "color",
+      "enum": ["#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff"],
+      "default": "#ff6600",
+      "description": "CSS color as hex, rgb(), rgba(), or a named color"
+    }
+  },
+  "required": ["accountHolder", "iban", "color"]
+}

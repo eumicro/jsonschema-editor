@@ -12,7 +12,7 @@ export function StringAttributeControl({
     <JseFormField label={label}>
       <JseInput
         modelValue={typeof modelValue === "string" ? modelValue : String(modelValue ?? "")}
-        disabled={readonly}
+        readOnly={readonly}
         onModelValueChange={(value) => onModelValueChange?.(value)}
       />
     </JseFormField>

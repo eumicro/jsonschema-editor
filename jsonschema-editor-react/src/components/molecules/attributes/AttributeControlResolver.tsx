@@ -6,6 +6,22 @@ import {
   useUiAttributeControlRegistry,
 } from "../../../context/RegistriesContext.js";
 import { StringAttributeControl } from "./StringAttributeControl.js";
+import { DescriptionAttributeControl } from "./DescriptionAttributeControl.js";
+import { NumberAttributeControl } from "./NumberAttributeControl.js";
+import { BooleanAttributeControl } from "./BooleanAttributeControl.js";
+import { JsonAttributeControl } from "./JsonAttributeControl.js";
+import { EnumAttributeControl } from "./EnumAttributeControl.js";
+import { FormatAttributeControl } from "./FormatAttributeControl.js";
+
+const controlsByKind = {
+  string: StringAttributeControl,
+  description: DescriptionAttributeControl,
+  number: NumberAttributeControl,
+  boolean: BooleanAttributeControl,
+  json: JsonAttributeControl,
+  enum: EnumAttributeControl,
+  format: FormatAttributeControl,
+} as const;
 
 export interface AttributeControlResolverProps {
   node: SchemaNode | UiElement;
@@ -16,6 +32,7 @@ export interface AttributeControlResolverProps {
   modelValue?: unknown;
   onModelValueChange?: (value: unknown) => void;
   document?: SchemaDocument;
+  control?: string;
 }
 
 export function AttributeControlResolver({
@@ -27,6 +44,7 @@ export function AttributeControlResolver({
   modelValue,
   onModelValueChange,
   document,
+  control,
 }: AttributeControlResolverProps) {
   const schemaRegistry = useSchemaAttributeControlRegistry();
   const uiRegistry = useUiAttributeControlRegistry();
@@ -41,11 +59,16 @@ export function AttributeControlResolver({
     };
 
     if (mode === "schema") {
+      const named = schemaRegistry.resolveByAttributeName(attributeName);
+      if (named) return named;
+      if (control && control in controlsByKind) {
+        return controlsByKind[control as keyof typeof controlsByKind];
+      }
       return schemaRegistry.resolve(context as never) ?? StringAttributeControl;
     }
 
     return uiRegistry.resolve(context as never) ?? StringAttributeControl;
-  }, [attributeName, label, mode, modelValue, node, readonly, schemaRegistry, uiRegistry]);
+  }, [attributeName, control, label, mode, modelValue, node, readonly, schemaRegistry, uiRegistry]);
 
   return (
     <Resolved

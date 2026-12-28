@@ -1,0 +1,14 @@
+{
+  "label": "Format Examples",
+  "tagline": "IBAN and color format validation",
+  "description": "Demo of the IBAN and color format plugins: the schema fields use format iban and format color, the attribute dialog offers both formats, the color form field shows a color picker with preview, and invalid values fail validation.",
+  "category": "Stammdaten",
+  "visibility": "public",
+  "locales": {
+    "de": {
+      "label": "Format Examples",
+      "tagline": "IBAN- und Farbformat mit Validierung",
+      "description": "Demo der Format-Plugins für IBAN und Farbe: Die Schemafelder nutzen format iban und format color, der Attribut-Dialog bietet beide Formate an, das Farbfeld im Formular zeigt einen Color-Picker mit Vorschau, und ungültige Werte schlagen bei der Validierung fehl."
+    }
+  }
+}
