@@ -1,5 +1,14 @@
 # @jsonschema-editor/react-extensions
 
+## 0.1.19
+
+### Patch Changes
+
+- Updated dependencies
+  - @jsonschema-editor/json-schema@0.1.19
+  - @jsonschema-editor/json-schema-extensions@0.1.19
+  - @jsonschema-editor/react@0.1.19
+
 ## 0.1.18
 
 ### Patch Changes

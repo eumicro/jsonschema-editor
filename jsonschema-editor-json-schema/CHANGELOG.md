@@ -1,5 +1,11 @@
 # @jsonschema-editor/json-schema
 
+## 0.1.19
+
+### Patch Changes
+
+- Safely read and write own JSON instance properties, including in computed form data.
+
 ## 0.1.18
 
 ### Patch Changes

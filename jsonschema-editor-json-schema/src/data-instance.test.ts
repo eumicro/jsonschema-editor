@@ -35,6 +35,31 @@ describe("data-instance", () => {
     expect(getValueAtPath(data, ["positionen", "1", "bezeichnung"])).toBe("Zweite");
   });
 
+  it("treats special JSON property names as own data properties", () => {
+    const marker = "jseSecurityRegressionMarker";
+    try {
+      const data = setValueAtPath({}, ["__proto__", marker], "value");
+      expect(Object.hasOwn(Object.prototype, marker)).toBe(false);
+      expect(Object.getPrototypeOf(data)).toBe(Object.prototype);
+      expect(Object.hasOwn(data, "__proto__")).toBe(true);
+      expect(getValueAtPath(data, ["__proto__", marker])).toBe("value");
+      const nested = setValueAtPath(data, ["constructor", "prototype", marker], 42);
+      expect(getValueAtPath(nested, ["constructor", "prototype", marker])).toBe(42);
+      expect(Object.hasOwn(Object.prototype, marker)).toBe(false);
+      const leaf = setValueAtPath({}, ["__proto__"], { value: 1 });
+      expect(Object.getPrototypeOf(leaf)).toBe(Object.prototype);
+      expect(getValueAtPath(leaf, ["__proto__", "value"])).toBe(1);
+    } finally {
+      Reflect.deleteProperty(Object.prototype, marker);
+    }
+  });
+
+  it("does not return inherited properties from instance paths", () => {
+    expect(getValueAtPath({}, ["__proto__"])).toBeUndefined();
+    expect(getValueAtPath({}, ["constructor"])).toBeUndefined();
+    expect(getValueAtPath({}, ["toString"])).toBeUndefined();
+  });
+
   it("normalizes invalid array values", () => {
     expect(normalizeArrayValue(undefined)).toEqual([]);
     expect(normalizeArrayValue(null)).toEqual([]);
