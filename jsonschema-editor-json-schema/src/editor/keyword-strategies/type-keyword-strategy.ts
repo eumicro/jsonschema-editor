@@ -1,5 +1,4 @@
 import { RefSchema } from "../../model/index.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -24,5 +23,3 @@ export class TypeKeywordStrategy extends SchemaKeywordStrategyBase {
     // The first migration shows the type and does not switch it here.
   }
 }
-
-registerSchemaKeywordStrategy(new TypeKeywordStrategy());

@@ -1,5 +1,4 @@
 import { ArraySchema } from "../../model/index.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -26,5 +25,3 @@ export class ItemsTypeKeywordStrategy extends SchemaKeywordStrategyBase {
     // Item type changes stay in the dialog because they replace nodes.
   }
 }
-
-registerSchemaKeywordStrategy(new ItemsTypeKeywordStrategy());

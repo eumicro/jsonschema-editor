@@ -1,5 +1,4 @@
 import { RefSchema } from "../../model/index.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -24,5 +23,3 @@ export class RefKeywordStrategy extends SchemaKeywordStrategyBase {
     // Reference changes stay in the dialog because they replace the node.
   }
 }
-
-registerSchemaKeywordStrategy(new RefKeywordStrategy());

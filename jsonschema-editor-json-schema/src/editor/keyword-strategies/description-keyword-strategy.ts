@@ -2,7 +2,6 @@ import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
 } from "./schema-keyword-strategy.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import { writeOptionalString } from "./keyword-strategy-helpers.js";
 
 export class DescriptionKeywordStrategy extends SchemaKeywordStrategyBase {
@@ -24,5 +23,3 @@ export class DescriptionKeywordStrategy extends SchemaKeywordStrategyBase {
     context.node.description = writeOptionalString(value);
   }
 }
-
-registerSchemaKeywordStrategy(new DescriptionKeywordStrategy());

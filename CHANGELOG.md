@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Restore the attribute dialog fields (enum, default, minimum, maximum and others) in production builds by registering the built-in schema keyword strategies explicitly
+
 ## [0.4.0] - 2026-12-29
 
 ### Added
