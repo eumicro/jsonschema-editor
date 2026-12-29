@@ -58,8 +58,6 @@ export interface JsonSchemaFormProps {
   validationMode?: FormValidationMode;
   /** Removes values of fields that are forbidden or only defined in an inactive rule branch. */
   pruneInactiveRuleValues?: boolean;
-  /** Field paths (`a/b`) highlighted by the rule preview. */
-  highlightedRuleFields?: readonly string[];
   onSubmit?: (payload: { valid: boolean }) => void;
   onValidated?: (payload: { valid: boolean }) => void;
 }
@@ -95,7 +93,7 @@ export const JsonSchemaForm = forwardRef<JsonSchemaFormHandle, JsonSchemaFormPro
               enabled={props.validation !== false}
               mode={props.validationMode ?? "blur"}
             >
-              <FormRuleProvider schema={props.schema} data={props.data} highlighted={props.highlightedRuleFields}>
+              <FormRuleProvider schema={props.schema} data={props.data}>
                 <JsonSchemaFormBody {...props} ref={ref} />
               </FormRuleProvider>
             </FormValidationProvider>

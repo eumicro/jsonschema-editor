@@ -9,7 +9,7 @@ import {
 } from "react";
 import { isRequiredAtScope } from "@jsonschema-editor/json-schema";
 import { useFieldValidation, useFormValidation } from "../../../context/FormValidationContext.js";
-import { isRuleHighlighted, useFormRules } from "../../../context/FormRuleContext.js";
+import { useFormRules } from "../../../context/FormRuleContext.js";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 
 export interface JseSchemaFormFieldProps {
@@ -78,7 +78,6 @@ export function JseSchemaFormField({
       ? rules.reader.isRequired(scope)
       : !!validation?.schema && isRequiredAtScope(validation.schema, scope);
   const forbidden = !!scope && !!rules?.reader.isForbidden(scope);
-  const highlighted = isRuleHighlighted(rules, scope);
   const labelledChildren = withControlId(children, fieldId, required);
 
   function onFieldBlur(event: FocusEvent<HTMLFieldSetElement>) {
@@ -92,7 +91,7 @@ export function JseSchemaFormField({
 
   return (
     <fieldset
-      className={`jse-field${error ? " jse-field--invalid" : ""}${highlighted ? " jse-field--rule-highlight" : ""}`}
+      className={`jse-field${error ? " jse-field--invalid" : ""}`}
       onBlur={onFieldBlur}
     >
       <label className="jse-field__label" htmlFor={fieldId}>

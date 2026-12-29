@@ -46,6 +46,7 @@ The landing page shows **curated use-case scenarios** grouped by domain (occupat
 | Damage report | `insurance-claim` | Multi-step claim with damage type, witnesses, map, computed status |
 | Shipping order | `logistics-freight-order` | Pickup/delivery route, cargo lines, service oneOf, freight calculation |
 | Construction project registration | `construction-project-application` | Plot/site maps, dual oneOf, trade packages, cost/CO₂ calculation |
+| Vehicle leasing application | `leasing-application` | Conditional contract rules with if/then/else |
 | Vehicle order | `car-configurator` | Multi-step configuration with model, equipment, financing |
 | Funding application | `computed-status-qa` | Application workflow with automatic processing status |
 | Cost estimate | `computed-cost-qa` | Line items with automatic total |

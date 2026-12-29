@@ -4,7 +4,7 @@ import { isRequiredAtScope } from "@jsonschema-editor/json-schema";
 import { useFieldValidation, useFormValidation } from "../../../composables/useFormValidation";
 import { jseFieldControlIdKey } from "../../../composables/useFieldControlId";
 import { jseFieldRequiredKey } from "../../../composables/useFieldRequired";
-import { isRuleHighlighted, readFormRules, useFormRules } from "../../../composables/useFormRules";
+import { readFormRules, useFormRules } from "../../../composables/useFormRules";
 import { useJseI18n } from "../../../composables/useJseI18n";
 
 const props = defineProps<{
@@ -27,7 +27,6 @@ const required = computed(() => {
   return isRequiredAtScope(validation.schema.value, props.scope);
 });
 const forbidden = computed(() => !!props.scope && !!readFormRules(rules)?.isForbidden(props.scope));
-const highlighted = computed(() => isRuleHighlighted(rules, props.scope));
 provide(jseFieldControlIdKey, fieldId);
 provide(jseFieldRequiredKey, required);
 
@@ -44,7 +43,7 @@ function onFieldFocusOut(event: FocusEvent) {
 <template>
   <div
     class="jse-field"
-    :class="{ 'jse-field--invalid': !!error, 'jse-field--rule-highlight': highlighted }"
+    :class="{ 'jse-field--invalid': !!error }"
     @focusout="onFieldFocusOut"
   >
     <label class="jse-field__label" :for="boolean ? undefined : fieldId">

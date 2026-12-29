@@ -1,5 +1,5 @@
 import { computed, inject, provide, shallowRef, toRaw, watch, type ComputedRef, type InjectionKey, type Ref } from "vue";
-import { parseScope, type SchemaDocument } from "@jsonschema-editor/json-schema";
+import { type SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { SchemaValidator } from "@jsonschema-editor/ui-schema";
 import {
   createFormRuleState,
@@ -13,7 +13,6 @@ export interface FormRuleContext {
   readonly reader: ComputedRef<RuleStateReader>;
   readonly state: Ref<FormRuleState>;
   readonly uiRuleValidator: ComputedRef<SchemaValidator>;
-  readonly highlighted: ComputedRef<ReadonlySet<string>>;
 }
 
 export const FORM_RULES_KEY: InjectionKey<FormRuleContext> = Symbol("jseFormRules");
@@ -21,7 +20,6 @@ export const FORM_RULES_KEY: InjectionKey<FormRuleContext> = Symbol("jseFormRule
 export function provideFormRules(
   schema: Ref<SchemaDocument>,
   data: Ref<Record<string, unknown>>,
-  highlighted: Ref<readonly string[] | undefined>,
 ): FormRuleContext {
   const viewModel = computed<FormRuleStateViewModel>(() => createFormRuleState(toRaw(schema.value)));
   const state = shallowRef<FormRuleState>(viewModel.value.state);
@@ -36,7 +34,6 @@ export function provideFormRules(
     reader: viewModel,
     state,
     uiRuleValidator: computed(() => createUiRuleValidator(toRaw(schema.value))),
-    highlighted: computed(() => new Set(highlighted.value ?? [])),
   };
   provide(FORM_RULES_KEY, context);
   return context;
@@ -51,9 +48,4 @@ export function readFormRules(context: FormRuleContext | null): RuleStateReader 
   if (!context) return undefined;
   void context.state.value;
   return context.reader.value;
-}
-
-export function isRuleHighlighted(context: FormRuleContext | null, scope: string | undefined): boolean {
-  if (!context || !scope || context.highlighted.value.size === 0) return false;
-  return context.highlighted.value.has(parseScope(scope).join("/"));
 }

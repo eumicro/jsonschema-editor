@@ -208,7 +208,6 @@ describe("RuleWorkbenchController", () => {
     list.focus("none");
     const listHost = ruleHostId(["list", "items"]);
     list.selectHost(listHost);
-    expect(controller.preview.state.document?.root).not.toBe(controller.store.document.root);
     controller.open({ hostId: ROOT, create: true, target: ["text"] });
     expect(controller.editor.state.then[0].fieldKey).toBe(key("text"));
     controller.editor.discard();
@@ -242,39 +241,6 @@ describe("RuleWorkbenchController", () => {
     expect(editor.state.presentation[0].effect).toBe("ENABLE");
   });
 
-  it("previews rules with test data", () => {
-    const { controller } = setup({
-      examples: [{ flag: false }],
-      allOf: [
-        rule,
-        {
-          if: { anyOf: [{ properties: { count: { minimum: 6 } }, required: ["count"] }, { required: ["text"] }] },
-          then: { properties: { text: { minLength: 2 } } },
-        },
-        { if: { allOf: [{ required: ["kind"] }, { not: { required: ["text"] } }] }, then: { required: ["count"] } },
-      ],
-    });
-    const { preview, list } = controller;
-    expect(preview.state.data).toEqual({ flag: false });
-    expect(preview.state.statuses[0].matched).toBe(false);
-    preview.satisfySelected();
-    expect(preview.state.statuses[0].branch).toBe("then");
-    expect(preview.state.statuses[0].hasErrors).toBe(true);
-    expect(preview.state.fields[0].required).toBe(true);
-    expect(preview.state.highlightedScopes).toContain("kind");
-    list.select(list.state.items[1].id);
-    preview.satisfySelected();
-    expect(preview.state.data.count).toBe(6);
-    list.select(list.state.items[2].id);
-    preview.setData({ text: "x" });
-    preview.satisfySelected();
-    expect(preview.state.data).toEqual({ kind: "a" });
-    preview.reset();
-    expect(preview.state.data).toEqual({ flag: false });
-    controller.createRule(ROOT, ["text"]);
-    expect(preview.state.statuses).toHaveLength(4);
-  });
-
   it("reacts to external changes and promotes fields", () => {
     const { controller, uiSchema } = setup({ if: rule.if, then: { properties: { extra: { minLength: 1 } } } });
     expect(controller.editor.state.conditionalFields).toEqual([{ value: "extra", label: "extra" }]);
@@ -295,7 +261,6 @@ describe("RuleWorkbenchController", () => {
     expect(controller.editor.state.status).toBe("empty");
     controller.editor.sync();
     controller.update(documentFromJSON({ type: "string" }), uiSchema);
-    expect(controller.preview.state.document).toBeUndefined();
     controller.createRule();
   });
 

@@ -16,12 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- Conditional field properties with JSON Schema `if`/`then`/`else`: rule model, mapping of existing schemas and a Rules tab in the Vue and React editors
+- Conditional field properties with JSON Schema `if`/`then`/`else`: rule model, mapping of existing schemas and a Rules tab with rule list and rule editor in the Vue and React editors
 - Form runtime that applies conditionally required fields, restricted choices and limits from active rule branches
 - Rule badges in the schema tree and a Conditions group in the attribute panel
 - `registerConditionKind`, `registerEffectKind` and a `ConditionInputRegistry` for custom rule kinds
 - Optional `pruneInactiveRuleValues` on `JsonSchemaForm`
-- Conditional Rules demo example
+- Conditional Rules and Vehicle leasing application demo examples
 
 ### Fixed
 

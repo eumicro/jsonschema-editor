@@ -7,7 +7,6 @@ import { useRuleServices } from "../../context/RegistriesContext.js";
 import { useViewModel } from "../../hooks/useViewModel.js";
 import { RuleEditor } from "../organisms/rules/RuleEditor.js";
 import { RuleList } from "../organisms/rules/RuleList.js";
-import { RulePreview } from "../organisms/rules/RulePreview.js";
 
 export interface RuleWorkbenchProps {
   document: SchemaDocument;
@@ -61,7 +60,6 @@ export function RuleWorkbench({ document, uiSchema, readonly = false, request, o
     <div className="jse-rule-workbench">
       <RuleList viewModel={controller.list} onCreate={() => controller.createRule()} />
       <RuleEditor viewModel={controller.editor} />
-      <RulePreview viewModel={controller.preview} />
     </div>
   );
 }

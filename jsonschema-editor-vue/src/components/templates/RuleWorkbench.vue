@@ -8,7 +8,6 @@ import { useRuleServices } from "../../composables/useRegistries";
 import { useViewModel } from "../../composables/useViewModel";
 import RuleEditor from "../organisms/rules/RuleEditor.vue";
 import RuleList from "../organisms/rules/RuleList.vue";
-import RulePreview from "../organisms/rules/RulePreview.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -54,6 +53,5 @@ const list = useViewModel(controller.list);
   <div v-else class="jse-rule-workbench">
     <RuleList :view-model="controller.list" @create="controller.createRule()" />
     <RuleEditor :view-model="controller.editor" />
-    <RulePreview :view-model="controller.preview" />
   </div>
 </template>

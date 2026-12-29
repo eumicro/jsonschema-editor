@@ -30,8 +30,6 @@ const props = withDefaults(
     validationMode?: FormValidationMode;
     /** Removes values of fields that are forbidden or only defined in an inactive rule branch. */
     pruneInactiveRuleValues?: boolean;
-    /** Field paths (`a/b`) highlighted by the rule preview. */
-    highlightedRuleFields?: readonly string[];
   }>(),
   {
     validation: true,
@@ -51,7 +49,7 @@ registerDefaultControls();
 const data = defineModel<Record<string, unknown>>({ required: true });
 provideFormData(data);
 useFormDataSync(toRef(props, "schema"), data);
-provideFormRules(toRef(props, "schema"), data, toRef(props, "highlightedRuleFields"));
+provideFormRules(toRef(props, "schema"), data);
 
 const pruner = computed(() => (props.pruneInactiveRuleValues ? createFormRuleState(toRaw(props.schema)) : undefined));
 watch(

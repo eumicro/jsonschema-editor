@@ -11,11 +11,10 @@ import {
 } from "@jsonschema-editor/json-schema";
 import { UiSchema } from "../bridge/form-definition.js";
 import type { UiElement } from "../model/node.js";
-import { AjvSchemaValidator, createFormRuleState } from "../validation/schema-validator.js";
+import { AjvSchemaValidator } from "../validation/schema-validator.js";
 import type { SchemaValidator } from "../validation/validator-contract.js";
 import { RuleEditorViewModel } from "./rule-editor.js";
 import { RuleListViewModel } from "./rule-list.js";
-import { RulePreviewViewModel } from "./rule-preview.js";
 import { RuleSummarizer, type RuleTranslate } from "./rule-summary.js";
 import { UiSchemaPresentationStore } from "./ui-rule-link.js";
 
@@ -47,7 +46,6 @@ export class RuleWorkbenchController {
   readonly store: SchemaDocumentRuleStore;
   readonly list: RuleListViewModel;
   readonly editor: RuleEditorViewModel;
-  readonly preview: RulePreviewViewModel;
   private uiSchema: UiSchema;
   private readonly unsubscribe: (() => void)[] = [];
 
@@ -77,12 +75,6 @@ export class RuleWorkbenchController {
       promoteField: (hostId, name) => this.store.promoteConditionalField(hostId, name),
       onSaved: (ruleId) => this.list.select(ruleId, false),
     });
-    this.preview = new RulePreviewViewModel({
-      createRuleState: (document) => createFormRuleState(document),
-      validator: services.validator,
-      conditionKinds: services.mapper.conditionKinds,
-      summarizer,
-    });
     this.list = new RuleListViewModel(this.store, this.store, summarizer, (hostId, ruleId) => {
       if (ruleId) this.editor.open(hostId, ruleId);
       else this.editor.clear(hostId);
@@ -93,9 +85,7 @@ export class RuleWorkbenchController {
         options.onDocumentChange(document);
         this.list.refresh(true);
       }),
-      this.editor.subscribe(() => this.refreshPreview()),
     );
-    this.refreshPreview();
   }
 
   setReadonly(readonly: boolean): void {
@@ -113,7 +103,6 @@ export class RuleWorkbenchController {
       this.list.refresh();
     }
     this.editor.sync();
-    this.refreshPreview();
   }
 
   createRule(hostId: string = this.list.state.hostId, target?: FieldPath): void {
@@ -132,10 +121,6 @@ export class RuleWorkbenchController {
     for (const unsubscribe of this.unsubscribe) unsubscribe();
   }
 
-  private refreshPreview(): void {
-    const hostId = this.editor.state.hostId || this.list.state.hostId;
-    this.preview.load(this.store.document, this.store.getHost(hostId), this.uiSchema, this.editor.draft);
-  }
 }
 
 export interface RuleWorkbenchRequest {

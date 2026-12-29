@@ -35,12 +35,9 @@ test.describe("Bedingte Regeln", () => {
     await page.getByRole("tab", { name: "Regeln" }).click();
     const workbench = page.locator(".jse-rule-workbench");
     await expect(workbench.locator(".jse-rule-list .jse-rule-item")).toHaveCount(2);
+    await expect(workbench.locator(".jse-condition-row")).toHaveCount(1);
+    await expect(workbench.locator(".jse-rule-editor").getByLabel("Name", { exact: true })).toHaveValue("Business customer");
     await expect(workbench.locator(".jse-rule-list")).toContainText("Business customer");
-
-    const preview = workbench.locator(".jse-rule-preview");
-    await preview.getByRole("button", { name: "Gewählte Regel erfüllen" }).click();
-    await expect(preview.locator(".jse-rule-status").first()).toContainText("Dann-Zweig aktiv");
-    await expect(fieldByLabel(preview, /Firma/).locator(".jse-field__required")).toHaveCount(1);
 
     const editor = workbench.locator(".jse-rule-editor");
     await editor.getByLabel("Name", { exact: true }).fill("Firmenkunde");
@@ -79,5 +76,29 @@ test.describe("Bedingte Regeln", () => {
     const workbench = page.locator(".jse-rule-workbench");
     await expect(workbench.locator(".jse-rule-list .jse-rule-item")).toHaveCount(1);
     await expect(workbench.locator(".jse-condition-row")).toHaveCount(1);
+  });
+
+  test("Leasingantrag passt Vertragsregeln an den Kundentyp an", async ({ page }) => {
+    await selectExample(page, "leasing-application");
+    await openFormMode(page);
+
+    const company = fieldByLabel(page, /^Firma/);
+    const category = fieldByLabel(page, /^Fahrzeugkategorie/).locator("select");
+    const payment = fieldByLabel(page, /^Zahlungsweise/).locator("select");
+    await expect(company.locator(".jse-field__required")).toHaveCount(1);
+    await expect(payment.locator("option")).toHaveText(["SEPA-Lastschrift", "Überweisung auf Rechnung"]);
+
+    await fieldByLabel(page, /^Kundentyp/).locator("select").selectOption("Privatkunde");
+    await expect(company.locator(".jse-field__required")).toHaveCount(0);
+    await expect(fieldByLabel(page, /^Monatliches Nettoeinkommen/).locator(".jse-field__required")).toHaveCount(1);
+    await expect(category.locator("option")).toHaveText(["Pkw", "Kombi", "SUV"]);
+    await expect(payment.locator("option")).toHaveText(["SEPA-Lastschrift", "Kreditkarte"]);
+
+    await fieldByLabel(page, /^Zustand/).locator("select").selectOption("Gebrauchtwagen");
+    await expect(fieldByLabel(page, /^Laufzeit/).locator("select option")).toHaveText(["12", "24", "36"]);
+
+    await openEditorMode(page);
+    await page.getByRole("tab", { name: "Regeln" }).click();
+    await expect(page.locator(".jse-rule-list .jse-rule-item")).toHaveCount(8);
   });
 });

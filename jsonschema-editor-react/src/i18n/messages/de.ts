@@ -352,20 +352,6 @@ export const deMessages = {
   "rules.presentation.confirm": "Ersetzen",
   "rules.presentation.cancel": "Abbrechen",
   "rules.presentation.unavailable": "Für dieses Feld ist kein Control vorhanden.",
-  "rules.preview.title": "Vorschau",
-  "rules.preview.reset": "Zurücksetzen",
-  "rules.preview.satisfy": "Gewählte Regel erfüllen",
-  "rules.preview.matched": "Bedingung erfüllt",
-  "rules.preview.unmatched": "Bedingung nicht erfüllt",
-  "rules.preview.then": "Dann-Zweig aktiv",
-  "rules.preview.else": "Sonst-Zweig aktiv",
-  "rules.preview.none": "Kein Zweig aktiv",
-  "rules.preview.failed": "Regel konnte nicht ausgewertet werden",
-  "rules.preview.errors": "{count} Validierungsfehler",
-  "rules.preview.effective": "Wirksame Eigenschaften",
-  "rules.preview.required": "Pflichtfeld",
-  "rules.preview.forbidden": "Untersagt",
-  "rules.preview.hidden": "Ausgeblendet",
   "rules.attributes.group": "Bedingungen",
   "rules.attributes.empty": "Keine Regeln betreffen dieses Element.",
   "rules.attributes.source": "Quelle",
@@ -381,3 +367,4 @@ export const deMessages = {
 } as const;
 
 export type JseMessageKey = keyof typeof deMessages;
+

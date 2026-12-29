@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useRef, type ReactNode } from "react";
-import { parseScope, type SchemaDocument } from "@jsonschema-editor/json-schema";
+import { type SchemaDocument } from "@jsonschema-editor/json-schema";
 import type { SchemaValidator } from "@jsonschema-editor/ui-schema";
 import {
   createFormRuleState,
@@ -13,7 +13,6 @@ export interface FormRuleContextValue {
   readonly reader: RuleStateReader;
   readonly state: FormRuleState;
   readonly uiRuleValidator: SchemaValidator;
-  readonly highlighted: ReadonlySet<string>;
 }
 
 const FormRuleContext = createContext<FormRuleContextValue | null>(null);
@@ -21,11 +20,10 @@ const FormRuleContext = createContext<FormRuleContextValue | null>(null);
 export interface FormRuleProviderProps {
   schema: SchemaDocument;
   data: Record<string, unknown>;
-  highlighted?: readonly string[];
   children: ReactNode;
 }
 
-export function FormRuleProvider({ schema, data, highlighted, children }: FormRuleProviderProps) {
+export function FormRuleProvider({ schema, data, children }: FormRuleProviderProps) {
   const viewModel = useMemo<FormRuleStateViewModel>(() => createFormRuleState(schema), [schema]);
   const uiRuleValidator = useMemo(() => createUiRuleValidator(schema), [schema]);
   const last = useRef<{ viewModel?: FormRuleStateViewModel; data?: Record<string, unknown> }>({});
@@ -34,19 +32,13 @@ export function FormRuleProvider({ schema, data, highlighted, children }: FormRu
     last.current = { viewModel, data };
   }
   const state = viewModel.state;
-  const highlightSet = useMemo(() => new Set(highlighted ?? []), [highlighted]);
   const value = useMemo(
-    () => ({ reader: viewModel, state, uiRuleValidator, highlighted: highlightSet }),
-    [highlightSet, state, uiRuleValidator, viewModel],
+    () => ({ reader: viewModel, state, uiRuleValidator }),
+    [state, uiRuleValidator, viewModel],
   );
   return <FormRuleContext.Provider value={value}>{children}</FormRuleContext.Provider>;
 }
 
 export function useFormRules(): FormRuleContextValue | null {
   return useContext(FormRuleContext);
-}
-
-export function isRuleHighlighted(context: FormRuleContextValue | null, scope: string | undefined): boolean {
-  if (!context || !scope || context.highlighted.size === 0) return false;
-  return context.highlighted.has(parseScope(scope).join("/"));
 }
