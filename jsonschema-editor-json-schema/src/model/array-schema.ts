@@ -189,6 +189,7 @@ export class ArraySchema extends CompositeSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new ArraySchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     copy._items = this._items?.deepClone();
     copy._prefixItems = this._prefixItems.map((item) => item.deepClone());
     copy._tupleKeyword = this._tupleKeyword;

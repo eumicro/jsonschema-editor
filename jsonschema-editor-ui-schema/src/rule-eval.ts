@@ -1,4 +1,5 @@
-import { getValueAtPath, parseScope } from "@jsonschema-editor/json-schema";
+import { getValueAtPath, parseScope, type SchemaFragment } from "@jsonschema-editor/json-schema";
+import type { SchemaValidationResult, SchemaValidator } from "./validation/validator-contract.js";
 import type { UiRule, UiRuleEffect } from "./model/ui-rule.js";
 
 export interface UiRuleState {
@@ -71,6 +72,11 @@ export function matchesConditionSchema(
     }
   }
 
+  if (Array.isArray(value)) {
+    if (typeof schema.minItems === "number" && value.length < schema.minItems) return false;
+    if (typeof schema.maxItems === "number" && value.length > schema.maxItems) return false;
+  }
+
   if (value && typeof value === "object" && !Array.isArray(value)) {
     const record = value as Record<string, unknown>;
     if (Array.isArray(schema.required)) {
@@ -80,27 +86,46 @@ export function matchesConditionSchema(
     }
     if (schema.properties && typeof schema.properties === "object") {
       for (const [key, child] of Object.entries(schema.properties as Record<string, unknown>)) {
-        if (child && typeof child === "object" && key in record) {
-          if (!matchesConditionSchema(record[key], child as Record<string, unknown>)) {
-            return false;
-          }
-        }
+        if (key in record && !matchesFragment(record[key], child)) return false;
       }
     }
+  }
+
+  if (schema.not !== undefined && matchesFragment(value, schema.not)) return false;
+  if (Array.isArray(schema.allOf) && !schema.allOf.every((entry) => matchesFragment(value, entry))) return false;
+  if (Array.isArray(schema.anyOf) && !schema.anyOf.some((entry) => matchesFragment(value, entry))) return false;
+  if (Array.isArray(schema.oneOf) && schema.oneOf.filter((entry) => matchesFragment(value, entry)).length !== 1) {
+    return false;
   }
 
   return true;
 }
 
+function matchesFragment(value: unknown, fragment: unknown): boolean {
+  if (typeof fragment === "boolean") return fragment;
+  if (!fragment || typeof fragment !== "object") return true;
+  return matchesConditionSchema(value, fragment as Record<string, unknown>);
+}
+
+/** Lightweight {@link SchemaValidator} for UI rule conditions. */
+export class ConditionSchemaValidator implements SchemaValidator {
+  validate(schema: SchemaFragment, value: unknown): SchemaValidationResult {
+    return { valid: matchesFragment(value, schema), errors: [] };
+  }
+}
+
+const defaultConditionValidator: SchemaValidator = new ConditionSchemaValidator();
+
 export function evaluateUiRule(
   rule: UiRule | undefined,
   data: Record<string, unknown>,
+  validator: SchemaValidator = defaultConditionValidator,
 ): UiRuleState {
   if (!rule) return { visible: true, enabled: true };
 
   const path = parseScope(rule.conditionScope);
   const value = path.length === 0 ? data : getValueAtPath(data, path);
-  const matched = matchesConditionSchema(value, rule.conditionSchema);
+  const matched = validator.validate(rule.conditionSchema, value).valid;
   return applyEffect(rule.effect, matched);
 }
 

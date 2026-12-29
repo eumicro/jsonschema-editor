@@ -6,6 +6,9 @@ import { CompositeSchema, SchemaNode } from "./node.js";
 import { SchemaMetadata } from "./metadata.js";
 import { ObjectSchema } from "./object-schema.js";
 import type { SchemaVisitor } from "./visitor.js";
+import { isRuleEntry, type RuleFragment } from "../rules/fragment.js";
+import type { Rule } from "../rules/rule.js";
+import { defaultRuleMapper } from "../rules/rule-mapper.js";
 
 export type CompositionOperator = "allOf" | "anyOf" | "oneOf";
 
@@ -15,6 +18,8 @@ export class CompositionSchema extends CompositeSchema {
   private readonly _allOf: SchemaNode[] = [];
   private readonly _anyOf: SchemaNode[] = [];
   private readonly _oneOf: SchemaNode[] = [];
+  /** Rule entries of `allOf`, each anchored after a number of ordinary branches. */
+  private _rules: { after: number; rule: Rule }[] = [];
 
   constructor(
     registry?: JsonSchemaAttributeRegistry,
@@ -26,6 +31,11 @@ export class CompositionSchema extends CompositeSchema {
 
   get allOf(): readonly SchemaNode[] {
     return this._allOf;
+  }
+
+  /** Conditional rule entries preserved from `allOf`. */
+  get rules(): readonly Rule[] {
+    return this._rules.map((entry) => entry.rule);
   }
 
   get anyOf(): readonly SchemaNode[] {
@@ -101,7 +111,13 @@ export class CompositionSchema extends CompositeSchema {
   static fromJSON(json: JsonSchemaObject, factory: SchemaFactory): CompositionSchema {
     const node = new CompositionSchema(factory.attributeRegistry);
     node.applyMetadata(json);
-    node._allOf.push(...(json.allOf ?? []).map((s) => factory.fromJSON(s)));
+    for (const entry of json.allOf ?? []) {
+      if (isRuleEntry(entry)) {
+        node._rules.push({ after: node._allOf.length, rule: defaultRuleMapper.fromJSON(entry as RuleFragment, "allOf") });
+      } else {
+        node._allOf.push(factory.fromJSON(entry));
+      }
+    }
     node._anyOf.push(...(json.anyOf ?? []).map((s) => factory.fromJSON(s)));
     node._oneOf.push(...(json.oneOf ?? []).map((s) => factory.fromJSON(s)));
     return node;
@@ -115,9 +131,11 @@ export class CompositionSchema extends CompositeSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new CompositionSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     copy._allOf.push(...this._allOf.map((s) => s.deepClone()));
     copy._anyOf.push(...this._anyOf.map((s) => s.deepClone()));
     copy._oneOf.push(...this._oneOf.map((s) => s.deepClone()));
+    copy._rules = this._rules.map((entry) => ({ after: entry.after, rule: entry.rule.clone() }));
     return copy;
   }
 
@@ -127,7 +145,16 @@ export class CompositionSchema extends CompositeSchema {
   }
 
   protected writeTypeDefinition(json: JsonSchemaObject): void {
-    if (this._allOf.length) json.allOf = this._allOf.map((s) => s.toJSON());
+    if (this._allOf.length || this._rules.length) {
+      const entries: JsonSchemaObject[] = [];
+      for (let index = 0; index <= this._allOf.length; index += 1) {
+        for (const entry of this._rules) {
+          if (Math.min(entry.after, this._allOf.length) === index) entries.push(entry.rule.toJSON() as JsonSchemaObject);
+        }
+        if (index < this._allOf.length) entries.push(this._allOf[index].toJSON());
+      }
+      json.allOf = entries;
+    }
     if (this._anyOf.length) json.anyOf = this._anyOf.map((s) => s.toJSON());
     if (this._oneOf.length) json.oneOf = this._oneOf.map((s) => s.toJSON());
   }

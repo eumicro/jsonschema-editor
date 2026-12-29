@@ -40,6 +40,10 @@
       "types": "./dist/bridge/index.d.ts",
       "import": "./dist/bridge/index.js"
     },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "import": "./dist/rules/index.js"
+    },
     "./validation": {
       "types": "./dist/validation/schema-validator.d.ts",
       "import": "./dist/validation/schema-validator.js"

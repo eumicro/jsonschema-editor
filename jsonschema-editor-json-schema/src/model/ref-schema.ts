@@ -40,6 +40,7 @@ export class RefSchema extends LeafSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new RefSchema(this._ref, undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     return copy;
   }
 

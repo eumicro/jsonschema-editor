@@ -6,8 +6,11 @@ import { CompositeSchema, SchemaNode } from "./node.js";
 import { SchemaMetadata } from "./metadata.js";
 import { PropertyCollection } from "./property-collection.js";
 import type { SchemaVisitor } from "./visitor.js";
+import { RuleCollection, type RuleHost } from "../rules/rule-collection.js";
+import { collectConditionalProperties } from "../rules/conditional-properties.js";
+import type { RuleFragmentKey } from "../rules/fragment.js";
 
-export class ObjectSchema extends CompositeSchema {
+export class ObjectSchema extends CompositeSchema implements RuleHost {
   readonly nodeKind = "object" as const;
 
   private readonly propertyCollection = new PropertyCollection();
@@ -15,9 +18,8 @@ export class ObjectSchema extends CompositeSchema {
   private readonly _patternProperties = new Map<string, SchemaNode>();
   private _minProperties?: number;
   private _maxProperties?: number;
-  private _if?: JsonSchemaObject;
-  private _then?: JsonSchemaObject;
-  private _else?: JsonSchemaObject;
+  private _rules = new RuleCollection();
+  private conditionalCache?: { revision: number; size: number; properties: ReadonlyMap<string, SchemaNode> };
 
   constructor(
     registry?: JsonSchemaAttributeRegistry,
@@ -72,28 +74,48 @@ export class ObjectSchema extends CompositeSchema {
     this._maxProperties = value;
   }
 
+  get rules(): RuleCollection {
+    return this._rules;
+  }
+
+  /** Fields that are only defined inside a `then` or `else` branch. */
+  get conditionalProperties(): ReadonlyMap<string, SchemaNode> {
+    if (this._rules.size === 0) return EMPTY_PROPERTIES;
+    const cache = this.conditionalCache;
+    if (cache && cache.revision === this._rules.revision && cache.size === this.propertyCollection.size) {
+      return cache.properties;
+    }
+    const properties = collectConditionalProperties(this._rules.items, (name) => this.propertyCollection.has(name));
+    this.conditionalCache = { revision: this._rules.revision, size: this.propertyCollection.size, properties };
+    return properties;
+  }
+
   get ifSchema(): JsonSchemaObject | undefined {
-    return this._if;
+    return this.readDirect("if");
   }
 
   set ifSchema(value: JsonSchemaObject | undefined) {
-    this._if = value;
+    this._rules.setDirectFragment("if", value);
   }
 
   get thenSchema(): JsonSchemaObject | undefined {
-    return this._then;
+    return this.readDirect("then");
   }
 
   set thenSchema(value: JsonSchemaObject | undefined) {
-    this._then = value;
+    this._rules.setDirectFragment("then", value);
   }
 
   get elseSchema(): JsonSchemaObject | undefined {
-    return this._else;
+    return this.readDirect("else");
   }
 
   set elseSchema(value: JsonSchemaObject | undefined) {
-    this._else = value;
+    this._rules.setDirectFragment("else", value);
+  }
+
+  private readDirect(key: RuleFragmentKey): JsonSchemaObject | undefined {
+    return this._rules.directRule?.fragment(key) as JsonSchemaObject | undefined;
   }
 
   getProperty(name: string): SchemaNode | undefined {
@@ -156,9 +178,8 @@ export class ObjectSchema extends CompositeSchema {
     node._minProperties = json.minProperties;
     node._maxProperties = json.maxProperties;
 
-    if (json.if && typeof json.if === "object") node._if = json.if;
-    if (json.then && typeof json.then === "object") node._then = json.then;
-    if (json.else && typeof json.else === "object") node._else = json.else;
+    node.rawConditional = undefined;
+    node._rules.applyFrom(json);
 
     return node;
   }
@@ -171,6 +192,7 @@ export class ObjectSchema extends CompositeSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new ObjectSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
 
     for (const [name, schema] of this.propertyCollection.entries()) {
       copy.setProperty(name, schema.deepClone(), this.propertyCollection.isRequired(name));
@@ -185,9 +207,7 @@ export class ObjectSchema extends CompositeSchema {
     }
     copy._minProperties = this._minProperties;
     copy._maxProperties = this._maxProperties;
-    copy._if = this._if ? structuredClone(this._if) : undefined;
-    copy._then = this._then ? structuredClone(this._then) : undefined;
-    copy._else = this._else ? structuredClone(this._else) : undefined;
+    copy._rules = this._rules.clone();
     return copy;
   }
 
@@ -228,9 +248,7 @@ export class ObjectSchema extends CompositeSchema {
     if (this._minProperties !== undefined) json.minProperties = this._minProperties;
     if (this._maxProperties !== undefined) json.maxProperties = this._maxProperties;
 
-    if (this._if) json.if = structuredClone(this._if);
-    if (this._then) json.then = structuredClone(this._then);
-    if (this._else) json.else = structuredClone(this._else);
+    this._rules.writeTo(json);
   }
 
   protected resolvePathImpl(segments: readonly string[]): SchemaNode | undefined {
@@ -241,3 +259,5 @@ export class ObjectSchema extends CompositeSchema {
     return tail.length ? child.resolvePath(tail) : child;
   }
 }
+
+const EMPTY_PROPERTIES: ReadonlyMap<string, SchemaNode> = new Map();

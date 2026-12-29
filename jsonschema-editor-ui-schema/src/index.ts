@@ -54,6 +54,7 @@ export {
 export { uiSchemaFromJSON } from "./parse.js";
 export { UiRule, type UiRuleEffect, type UiRuleObject } from "./model/ui-rule.js";
 export {
+  ConditionSchemaValidator,
   evaluateUiRule,
   matchesConditionSchema,
   type UiRuleState,
@@ -69,3 +70,4 @@ export * from "./editor/ui-element-key.js";
 export * from "./editor/control-scope-suggestions.js";
 export * from "./editor/array-item-label.js";
 export * from "./editor/sync-ui-i18n-prefix.js";
+export * from "./validation/validator-contract.js";
