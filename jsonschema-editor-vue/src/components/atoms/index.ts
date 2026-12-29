@@ -8,3 +8,5 @@ export { default as JseSuggestionInput } from "./JseSuggestionInput.vue";
 export { default as JseTabs } from "./JseTabs.vue";
 export { default as JseTextarea } from "./JseTextarea.vue";
 export { default as JseTreeToggle } from "./JseTreeToggle.vue";
+export { default as JseBadge } from "./JseBadge.vue";
+export { default as JseStatusDot } from "./JseStatusDot.vue";

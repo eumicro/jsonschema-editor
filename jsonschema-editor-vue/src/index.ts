@@ -53,3 +53,8 @@ export function install(app: App, options?: JseInstallOptions): void {
 }
 
 export default { install };
+export { default as RuleWorkbench } from "./components/templates/RuleWorkbench.vue";
+export { useFormRules } from "./composables/useFormRules.js";
+export { useViewModel } from "./composables/useViewModel.js";
+export { useConditionInputRegistry, useRuleServices } from "./composables/useRegistries.js";
+export * from "./registry/condition-input-registry.js";

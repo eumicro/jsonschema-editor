@@ -1,0 +1,35 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/customerType",
+      "label": "Customer type",
+      "i18n": "conditional-rules.customerType"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/company",
+      "label": "Company",
+      "i18n": "conditional-rules.company"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/payment",
+      "label": "Payment",
+      "i18n": "conditional-rules.payment"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/quantity",
+      "label": "Quantity",
+      "i18n": "conditional-rules.quantity"
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/note",
+      "label": "Note",
+      "i18n": "conditional-rules.note"
+    }
+  ]
+}

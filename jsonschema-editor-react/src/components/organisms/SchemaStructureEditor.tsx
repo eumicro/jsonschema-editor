@@ -17,6 +17,9 @@ import {
 import { schemaPathKey, type SchemaPath } from "../../utils/schema-editor.js";
 import { useJseI18n } from "../../context/JseI18nContext.js";
 import { onTreeKeydown } from "../../hooks/useTreeKeyboard.js";
+import { useEditorContext } from "../../context/EditorContext.js";
+import { JseButton } from "../atoms/JseButton.js";
+import { RuleNotice } from "../molecules/rules/RuleNotice.js";
 
 export interface SchemaStructureEditorProps {
   document: SchemaDocument;
@@ -38,6 +41,8 @@ export function SchemaStructureEditor({
   onSelectedPathChange,
 }: SchemaStructureEditorProps) {
   const { t } = useJseI18n();
+  const { ruleOverview } = useEditorContext();
+  const [pendingDelete, setPendingDelete] = useState<{ path: SchemaPath; rules: string } | null>(null);
 
   const [expandedKeys, setExpandedKeys] = useState<Set<string>>(
     () => new Set(["root", DEFS_SEGMENT]),
@@ -144,8 +149,37 @@ export function SchemaStructureEditor({
     [addTargetPath, attributesTargetPath, document, patchDocument],
   );
 
+  const requestDelete = useCallback(
+    (path: SchemaPath) => {
+      const affected = ruleOverview?.affectedByRemoval(path) ?? [];
+      if (affected.length > 0) {
+        setPendingDelete({ path, rules: affected.map((rule) => rule.title).join(", ") });
+        return;
+      }
+      deleteAtPath(path);
+    },
+    [deleteAtPath, ruleOverview],
+  );
+
   return (
     <div className="jse-structure-editor">
+      {pendingDelete ? (
+        <div className="jse-rule-confirm">
+          <RuleNotice severity="warning" message={t("rules.delete.warning", { rules: pendingDelete.rules })} />
+          <div className="jse-rule-actions">
+            <JseButton
+              variant="danger"
+              onClick={() => {
+                deleteAtPath(pendingDelete.path);
+                setPendingDelete(null);
+              }}
+            >
+              {t("rules.delete.confirm")}
+            </JseButton>
+            <JseButton onClick={() => setPendingDelete(null)}>{t("rules.delete.cancel")}</JseButton>
+          </div>
+        </div>
+      ) : null}
       <p className="jse-structure-editor__hint jse-structure-editor__hint--top">
         {t("schemaStructure.hint")}
       </p>
@@ -165,7 +199,7 @@ export function SchemaStructureEditor({
           onToggle={togglePath}
           onAdd={openAddDialog}
           onEdit={openAttributesDialog}
-          onDelete={deleteAtPath}
+          onDelete={requestDelete}
         />
         <SchemaDefsTreeNode
           document={document}
@@ -175,7 +209,7 @@ export function SchemaStructureEditor({
           onToggle={togglePath}
           onAdd={openAddDialog}
           onEdit={openAttributesDialog}
-          onDelete={deleteAtPath}
+          onDelete={requestDelete}
         />
       </div>
 

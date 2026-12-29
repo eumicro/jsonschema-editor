@@ -30,6 +30,7 @@ import { useEditorContext } from "../../composables/useEditorContext";
 import { useTreeNodeActionLabels } from "../../composables/useTreeNodeActionLabels";
 import UiLayoutDropZone from "../atoms/UiLayoutDropZone.vue";
 import JseTreeNodeActions from "./JseTreeNodeActions.vue";
+import JseBadge from "../atoms/JseBadge.vue";
 
 defineOptions({ name: "UiLayoutEditorNode" });
 
@@ -53,9 +54,13 @@ const emit = defineEmits<{
 }>();
 
 const activeDropIndex = ref<number | null>(null);
-const { readonly } = useEditorContext();
+const { readonly, ruleOverview } = useEditorContext();
 
 const element = computed(() => getUiElementAt(props.root, props.path));
+const scopeRules = computed(() =>
+  ruleOverview && element.value instanceof Control && !props.path.includes("detail") ? ruleOverview.value.forScope(element.value.scope) : [],
+);
+const scopeRulesTitle = computed(() => scopeRules.value.map((rule) => `${rule.title}: ${rule.summary}`).join("\n"));
 const label = computed(() => getUiElementLabel(element.value));
 const pathKey = computed(() => uiPathKey(props.path));
 const isSelected = computed(() => uiPathKey(props.selectedPath) === pathKey.value);
@@ -254,6 +259,7 @@ function onDropZoneDrop(insertIndex: number, event: DragEvent) {
       <span v-if="scopeHint" class="jse-tree-node__meta">{{ scopeHint }}</span>
       <span v-if="showDetail && !isLayout" class="jse-tree-node__meta">{{ t("layout.detailHint") }}</span>
 
+      <JseBadge v-if="scopeRules.length > 0" tone="muted" :title="scopeRulesTitle" :label="t('rules.badge.affected')">⑂</JseBadge>
       <JseTreeNodeActions
         :show-add="showAdd"
         :show-edit="true"

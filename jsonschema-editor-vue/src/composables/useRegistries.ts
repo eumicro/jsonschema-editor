@@ -11,7 +11,13 @@ import {
 } from "@jsonschema-editor/ui-schema";
 import type { AttributeControlRegistry } from "../registry/attribute-control-registry.js";
 import type { TypeControlRegistry } from "../registry/type-registry.js";
+import type { ConditionInputRegistry } from "../registry/condition-input-registry.js";
+import type { RuleServices } from "@jsonschema-editor/ui-schema/rules";
 import {
+  CONDITION_INPUT_REGISTRY_KEY,
+  RULE_SERVICES_KEY,
+  globalConditionInputRegistry,
+  globalRuleServices,
   JSON_SCHEMA_ATTRIBUTE_REGISTRY_KEY,
   SCHEMA_ATTRIBUTE_CONTROL_REGISTRY_KEY,
   SCHEMA_EDITOR_TYPE_REGISTRY_KEY,
@@ -58,4 +64,12 @@ export function useJsonSchemaAttributeRegistry(): JsonSchemaAttributeRegistry {
 
 export function useUiSchemaAttributeRegistry(): UiSchemaAttributeRegistry {
   return inject(UI_SCHEMA_ATTRIBUTE_REGISTRY_KEY, globalUiSchemaAttributeRegistry);
+}
+
+export function useConditionInputRegistry(): ConditionInputRegistry {
+  return inject(CONDITION_INPUT_REGISTRY_KEY, globalConditionInputRegistry);
+}
+
+export function useRuleServices(): RuleServices {
+  return inject(RULE_SERVICES_KEY, globalRuleServices);
 }

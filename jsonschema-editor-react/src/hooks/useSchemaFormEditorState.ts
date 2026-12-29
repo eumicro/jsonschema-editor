@@ -8,8 +8,10 @@ import type { UiPath } from "../utils/ui-editor.js";
 import { syncUiSchemaWithSchema } from "../utils/ui-schema-sync.js";
 import { useJseI18n } from "../context/JseI18nContext.js";
 import type { EditorContextValue } from "../context/EditorContext.js";
+import { useRuleServices } from "../context/RegistriesContext.js";
+import { RuleOverview, type RuleWorkbenchRequest } from "@jsonschema-editor/ui-schema/rules";
 
-export type EditorTab = "schema" | "ui";
+export type EditorTab = "schema" | "ui" | "rules";
 
 export interface SchemaFormEditorCallbacks {
   onSchemaChange: (schema: SchemaDocument) => void;
@@ -38,6 +40,11 @@ export function useSchemaFormEditorState(
         id: "ui" as const,
         label: t("editor.tabs.ui.label"),
         description: t("editor.tabs.ui.description"),
+      },
+      {
+        id: "rules" as const,
+        label: t("editor.tabs.rules.label"),
+        description: t("editor.tabs.rules.description"),
       },
     ],
     [t],
@@ -149,6 +156,22 @@ export function useSchemaFormEditorState(
     [onUiSchemaChange, readonly],
   );
 
+  const ruleServices = useRuleServices();
+  const ruleOverview = useMemo(
+    () => new RuleOverview(documentRef, t, ruleServices.mapper),
+    [documentRef, ruleServices, t],
+  );
+  const [ruleRequest, setRuleRequest] = useState<RuleWorkbenchRequest | undefined>();
+  const openRules = useCallback((request: RuleWorkbenchRequest) => {
+    setRuleRequest({ ...request });
+    setEditorTab("rules");
+  }, []);
+
+  const selectEditorTab = useCallback((tab: EditorTab) => {
+    setRuleRequest(undefined);
+    setEditorTab(tab);
+  }, []);
+
   const editorContext = useMemo(
     (): EditorContextValue => ({
       document: documentRef,
@@ -158,13 +181,15 @@ export function useSchemaFormEditorState(
       updateSchema: updateDocument,
       updateUiSchema,
       readonly,
+      ruleOverview,
+      openRules,
     }),
-    [documentRef, readonly, uiSchemaRef, updateDocument, updateUiSchema],
+    [documentRef, openRules, readonly, ruleOverview, uiSchemaRef, updateDocument, updateUiSchema],
   );
 
   return {
     editorTab,
-    setEditorTab,
+    setEditorTab: selectEditorTab,
     editorTabs,
     selectedSchemaPath,
     setSelectedSchemaPath,
@@ -184,6 +209,7 @@ export function useSchemaFormEditorState(
     uiSchemaJson,
     setUiSchemaJson,
     editorContext,
+    ruleRequest,
     readonly,
   };
 }

@@ -147,7 +147,7 @@ export class BranchReader {
           continue;
         }
         const kind = this.kinds.get(key);
-        if (!kind || kind.placement !== "field" || !kind.accepts(value)) return false;
+        if (kind?.placement !== "field" || !kind.accepts(value)) return false;
         effects.push(kind.create(path, value));
       }
       if (Object.keys(nested).length > 0 && !this.readObject(nested, path, effects)) return false;

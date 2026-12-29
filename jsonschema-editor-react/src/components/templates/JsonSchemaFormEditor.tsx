@@ -15,7 +15,8 @@ import {
   setupJseReactExtensions,
   type JseReactExtension,
 } from "../../registry/react-extension.js";
-import { useSchemaFormEditorState } from "../../hooks/useSchemaFormEditorState.js";
+import { useSchemaFormEditorState, type EditorTab } from "../../hooks/useSchemaFormEditorState.js";
+import { RuleWorkbench } from "./RuleWorkbench.js";
 import { useJseI18n } from "../../context/JseI18nContext.js";
 
 registerDefaultControls();
@@ -82,6 +83,8 @@ function JsonSchemaFormEditorBody({
     uiSchemaJson,
     setUiSchemaJson,
     editorContext,
+    ruleRequest,
+    uiSchemaRef,
   } = useSchemaFormEditorState(
     schema,
     uiSchema,
@@ -98,7 +101,7 @@ function JsonSchemaFormEditorBody({
         <section className="jse-editor__panel jse-editor__panel--main">
           <JseTabs
             modelValue={editorTab}
-            onModelValueChange={(id) => setEditorTab(id as "schema" | "ui")}
+            onModelValueChange={(id) => setEditorTab(id as EditorTab)}
             panelIdPrefix="jse-editor"
             tabs={editorTabs}
           />
@@ -147,13 +150,31 @@ function JsonSchemaFormEditorBody({
             </div>
           ) : null}
 
+          {editorTab === "rules" ? (
+            <div
+              id="jse-editor-rules"
+              className="jse-editor__tab-panel"
+              role="tabpanel"
+              aria-labelledby="jse-editor-tab-rules"
+            >
+              <RuleWorkbench
+                document={documentRef}
+                uiSchema={uiSchemaRef}
+                readonly={readonly}
+                request={ruleRequest}
+                onDocumentChange={updateDocument}
+                onUiSchemaChange={editorContext.updateUiSchema}
+              />
+            </div>
+          ) : null}
+
           <details
             className="jse-editor__advanced"
             open={showAdvancedJson}
             onToggle={(event) => setShowAdvancedJson(event.currentTarget.open)}
           >
             <summary>{t("editor.advanced.summary")}</summary>
-            {editorTab === "schema" ? (
+            {editorTab !== "ui" ? (
               <label className="jse-editor__json" htmlFor={schemaJsonId}>
                 {t("editor.advanced.schemaJson")}
                 <JseTextarea

@@ -1,0 +1,16 @@
+{
+  "en": {
+    "conditional-rules.customerType.label": "Customer type",
+    "conditional-rules.company.label": "Company",
+    "conditional-rules.payment.label": "Payment",
+    "conditional-rules.quantity.label": "Quantity",
+    "conditional-rules.note.label": "Note"
+  },
+  "de": {
+    "conditional-rules.customerType.label": "Kundentyp",
+    "conditional-rules.company.label": "Firma",
+    "conditional-rules.payment.label": "Zahlungsart",
+    "conditional-rules.quantity.label": "Menge",
+    "conditional-rules.note.label": "Hinweis"
+  }
+}

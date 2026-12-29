@@ -8,6 +8,7 @@ import JseSelect from "../../atoms/JseSelect.vue";
 import ArrayItemsTypeControl from "../ArrayItemsTypeControl.vue";
 import AttributeControlResolver from "../attributes/AttributeControlResolver.vue";
 import SchemaFieldBulkActions from "./SchemaFieldBulkActions.vue";
+import RuleAttributesGroup from "../../organisms/rules/RuleAttributesGroup.vue";
 import { useJseI18n } from "../../../composables/useJseI18n";
 import { useEditorContext } from "../../../composables/useEditorContext";
 import { useSchemaAttributesPanel } from "../../../composables/useSchemaAttributesPanel";
@@ -185,6 +186,8 @@ const showStructureGroup = computed(
         @update:model-value="updateAttribute(field.name, $event)"
       />
     </fieldset>
+
+    <RuleAttributesGroup :path="selectedPath" />
 
     <SchemaFieldBulkActions
       v-if="showBulkFieldActions && !readonly"

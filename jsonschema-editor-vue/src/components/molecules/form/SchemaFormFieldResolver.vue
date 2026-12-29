@@ -4,6 +4,7 @@ import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema"
 import type { UiElement } from "@jsonschema-editor/ui-schema";
 import { resolveCompositionAtScope } from "@jsonschema-editor/ui-schema/bridge";
 import { useScopedField } from "../../../composables/useScopedField";
+import { readFormRules, useFormRules } from "../../../composables/useFormRules";
 import { useSchemaFormTypeRegistry } from "../../../composables/useRegistries";
 import { createFormFieldMatchContext } from "../../../registry/form-field-context";
 import type { ElementLabelProp } from "../../../utils/array-item-label";
@@ -56,7 +57,10 @@ const resolvedComponent = computed(() => {
   return typeRegistry.resolve(node, matchContext.value) ?? DefaultFormField;
 });
 
-const isHidden = computed(() => isSchemaFieldHidden(fieldSchema.value));
+const rules = useFormRules();
+const isHidden = computed(
+  () => isSchemaFieldHidden(fieldSchema.value) || !!readFormRules(rules)?.isHidden(props.scope),
+);
 const effectiveReadonly = computed(() =>
   isSchemaFieldReadOnly(fieldSchema.value, props.readonly),
 );

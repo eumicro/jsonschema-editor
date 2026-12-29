@@ -164,3 +164,5 @@ Controls bind to JSON Schema paths using JSON Pointer–style scopes:
 UI documents can be authored without a JSON Schema document. The published package depends on `@jsonschema-editor/json-schema` because the main entry re-exports scope helpers and clones custom attributes with `cloneJsonCompatible`. Schema-aware helpers live in `src/bridge/`, `src/editor/`, and `src/validation/`.
 
 Form validation is available as `@jsonschema-editor/ui-schema/validation`.
+
+Conditional rule evaluation and the rule editor view models are available as `@jsonschema-editor/ui-schema/rules`.

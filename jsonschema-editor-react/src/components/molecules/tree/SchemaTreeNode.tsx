@@ -13,6 +13,8 @@ import { useEditorContext } from "../../../context/EditorContext.js";
 import { useTreeNodeActionLabels } from "../../../hooks/useTreeNodeActionLabels.js";
 import { JseTreeToggle } from "../../atoms/JseTreeToggle.js";
 import { JseTreeNodeActions } from "../JseTreeNodeActions.js";
+import { JseBadge } from "../../atoms/JseBadge.js";
+import { useJseI18n } from "../../../context/JseI18nContext.js";
 
 export interface SchemaTreeNodeProps {
   document: SchemaDocument;
@@ -39,7 +41,9 @@ export function SchemaTreeNode({
   onEdit,
   onDelete,
 }: SchemaTreeNodeProps) {
-  const { readonly } = useEditorContext();
+  const { readonly, ruleOverview } = useEditorContext();
+  const { t } = useJseI18n();
+  const ruleBadge = ruleOverview?.badge(path);
   const node = tryGetNodeAtPath(document, path);
   const children = useMemo(
     () => listDocumentChildren(document, path),
@@ -95,6 +99,16 @@ export function SchemaTreeNode({
         <span className="jse-tree-node__label">{label}</span>
         {node.title && node.title !== label ? (
           <span className="jse-tree-node__title">{node.title}</span>
+        ) : null}
+        {ruleBadge?.count ? (
+          <JseBadge title={ruleBadge.tooltip} label={t("rules.badge.count", { count: ruleBadge.count })}>
+            ⑂ {ruleBadge.count}
+          </JseBadge>
+        ) : null}
+        {ruleBadge?.affected ? (
+          <JseBadge tone="muted" title={ruleBadge.tooltip} label={t("rules.badge.affected")}>
+            ⑂
+          </JseBadge>
         ) : null}
         <JseTreeNodeActions
           showAdd={showAdd}

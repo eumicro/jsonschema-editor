@@ -6,6 +6,8 @@ import type { UiElement } from "@jsonschema-editor/ui-schema";
 import type { UiSchemaAttributeRegistry } from "@jsonschema-editor/ui-schema";
 import { globalUiSchemaAttributeRegistry } from "@jsonschema-editor/ui-schema";
 import {
+  globalConditionInputRegistry,
+  globalRuleServices,
   globalSchemaAttributeControlRegistry,
   globalSchemaEditorTypeRegistry,
   globalSchemaFormTypeRegistry,
@@ -15,6 +17,8 @@ import {
 } from "../registry/registries.js";
 import type { AttributeControlRegistry } from "../registry/attribute-control-registry.js";
 import type { TypeControlRegistry } from "../registry/type-registry.js";
+import type { ConditionInputRegistry } from "../registry/condition-input-registry.js";
+import type { RuleServices } from "@jsonschema-editor/ui-schema/rules";
 
 export interface RegistriesContextValue {
   schemaFormTypeRegistry: TypeControlRegistry<SchemaNode>;
@@ -25,6 +29,8 @@ export interface RegistriesContextValue {
   uiAttributeControlRegistry: AttributeControlRegistry<UiElement>;
   jsonSchemaAttributeRegistry: JsonSchemaAttributeRegistry;
   uiSchemaAttributeRegistry: UiSchemaAttributeRegistry;
+  conditionInputRegistry: ConditionInputRegistry;
+  ruleServices: RuleServices;
 }
 
 const defaultRegistries: RegistriesContextValue = {
@@ -36,6 +42,8 @@ const defaultRegistries: RegistriesContextValue = {
   uiAttributeControlRegistry: globalUiAttributeControlRegistry,
   jsonSchemaAttributeRegistry: globalJsonSchemaAttributeRegistry,
   uiSchemaAttributeRegistry: globalUiSchemaAttributeRegistry,
+  conditionInputRegistry: globalConditionInputRegistry,
+  ruleServices: globalRuleServices,
 };
 
 const RegistriesContext = createContext<RegistriesContextValue>(defaultRegistries);
@@ -81,4 +89,12 @@ export function useJsonSchemaAttributeRegistry(): JsonSchemaAttributeRegistry {
 
 export function useUiSchemaAttributeRegistry(): UiSchemaAttributeRegistry {
   return useContext(RegistriesContext).uiSchemaAttributeRegistry;
+}
+
+export function useConditionInputRegistry(): ConditionInputRegistry {
+  return useContext(RegistriesContext).conditionInputRegistry;
+}
+
+export function useRuleServices(): RuleServices {
+  return useContext(RegistriesContext).ruleServices;
 }

@@ -6,6 +6,7 @@ import {
   slugifySchemaTitle,
 } from "@jsonschema-editor/ui-schema";
 import { useJseI18n } from "./useJseI18n";
+import { readFormRules, useFormRules } from "./useFormRules";
 
 export function useFormFieldLabel(
   rootSchema: Ref<SchemaNode>,
@@ -27,7 +28,11 @@ export function useFormFieldLabel(
       ),
   );
 
+  const rules = useFormRules();
+  const ruleKeywords = computed(() => readFormRules(rules)?.fieldState(scope)?.keywords);
+
   const displayLabel = computed(() => {
+    if (typeof ruleKeywords.value?.title === "string") return ruleKeywords.value.title;
     const fromI18n = resolveUiI18nString(
       {
         i18n: effectiveI18n.value,
@@ -44,6 +49,7 @@ export function useFormFieldLabel(
   });
 
   const description = computed(() => {
+    if (typeof ruleKeywords.value?.description === "string") return ruleKeywords.value.description;
     const fromI18n = resolveUiI18nString(
       {
         i18n: effectiveI18n.value,

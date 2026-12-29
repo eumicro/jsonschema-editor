@@ -29,6 +29,7 @@ import { useJseI18n } from "../../context/JseI18nContext.js";
 import { useTreeNodeActionLabels } from "../../hooks/useTreeNodeActionLabels.js";
 import { UiLayoutDropZone } from "../atoms/UiLayoutDropZone.js";
 import { JseTreeNodeActions } from "./JseTreeNodeActions.js";
+import { JseBadge } from "../atoms/JseBadge.js";
 
 export interface UiLayoutEditorNodeProps {
   root: UiElement;
@@ -63,7 +64,7 @@ export function UiLayoutEditorNode({
 }: UiLayoutEditorNodeProps) {
   const [activeDropIndex, setActiveDropIndex] = useState<number | null>(null);
   const { t } = useJseI18n();
-  const { readonly } = useEditorContext();
+  const { readonly, ruleOverview } = useEditorContext();
 
   const element = getUiElementAt(root, path);
   const label = getUiElementLabel(element);
@@ -89,6 +90,11 @@ export function UiLayoutEditorNode({
     const segments = element.scope.split("/");
     return segments[segments.length - 1] ?? element.scope;
   }, [element]);
+
+  const scopeRules = useMemo(
+    () => (ruleOverview && element instanceof Control && !path.includes("detail") ? ruleOverview.forScope(element.scope) : []),
+    [element, path, ruleOverview],
+  );
 
   const blockClass = useMemo(() => {
     const kind = element.elementKind;
@@ -273,6 +279,15 @@ export function UiLayoutEditorNode({
         {scopeHint ? <span className="jse-tree-node__meta">{scopeHint}</span> : null}
         {showDetail && !isLayout ? (
           <span className="jse-tree-node__meta">{t("layout.detailHint")}</span>
+        ) : null}
+        {scopeRules.length > 0 ? (
+          <JseBadge
+            tone="muted"
+            title={scopeRules.map((rule) => `${rule.title}: ${rule.summary}`).join("\n")}
+            label={t("rules.badge.affected")}
+          >
+            ⑂
+          </JseBadge>
         ) : null}
         <JseTreeNodeActions
           showAdd={showAdd}

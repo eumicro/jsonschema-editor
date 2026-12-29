@@ -19,7 +19,7 @@ export function ObjectFormField(props: FormFieldProps) {
 
   const properties = useMemo(() => {
     if (!objectSchema) return [];
-    return [...objectSchema.properties.entries()];
+    return [...objectSchema.properties.entries(), ...objectSchema.conditionalProperties.entries()];
   }, [objectSchema]);
 
   if (!objectSchema || isSchemaFieldHidden(fieldSchema)) return null;

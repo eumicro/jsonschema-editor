@@ -12,8 +12,8 @@ import UiStructureEditor from "../organisms/UiStructureEditor.vue";
 import {
   resolveJseI18nOptions,
   setupJseI18n,
-  useJseI18n,
 } from "../../composables/useJseI18n";
+import RuleWorkbench from "./RuleWorkbench.vue";
 import { useSchemaFormEditorState } from "../../composables/useSchemaFormEditorState";
 import { setupJseVueExtensions, type JseVueExtension } from "../../registry/vue-extension";
 
@@ -40,10 +40,9 @@ const emit = defineEmits<{
   "update:messages": [messages: NonNullable<JseI18nOptions["messages"]>];
 }>();
 
-setupJseI18n(() => resolveJseI18nOptions(props));
+const { t } = setupJseI18n(() => resolveJseI18nOptions(props));
 setupJseVueExtensions(props.extensions);
 registerDefaultControls();
-const { t } = useJseI18n();
 
 const {
   editorTab,
@@ -59,8 +58,12 @@ const {
   regenerateUiFromSchema,
   schemaJson,
   uiSchemaJson,
+  uiSchemaRef,
+  updateUiSchema,
+  ruleRequest,
 } = useSchemaFormEditorState(toRef(props, "schema"), toRef(props, "uiSchema"), emit, {
   readonly: toRef(props, "readonly"),
+  translate: t,
 });
 </script>
 
@@ -109,11 +112,28 @@ const {
         />
       </div>
 
+      <div
+        v-if="editorTab === 'rules'"
+        id="jse-editor-rules"
+        class="jse-editor__tab-panel"
+        role="tabpanel"
+        aria-labelledby="jse-editor-tab-rules"
+      >
+        <RuleWorkbench
+          :document="documentRef"
+          :ui-schema="uiSchemaRef"
+          :readonly="readonly"
+          :request="ruleRequest"
+          @update:document="updateDocument"
+          @update:ui-schema="updateUiSchema($event)"
+        />
+      </div>
+
       <details class="jse-editor__advanced" :open="showAdvancedJson">
         <summary @click.prevent="showAdvancedJson = !showAdvancedJson">
           {{ t("editor.advanced.summary") }}
         </summary>
-        <label v-show="editorTab === 'schema'" class="jse-editor__json">
+        <label v-show="editorTab !== 'ui'" class="jse-editor__json">
           {{ t("editor.advanced.schemaJson") }}
           <JseTextarea v-model="schemaJson" :rows="8" :disabled="readonly" />
         </label>

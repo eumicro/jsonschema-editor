@@ -57,6 +57,9 @@ export class PropertyListViewModel extends ViewModel<PropertyListState> {
     this.value = property.kind.defaultValue?.();
     if (property.baseValue !== undefined && property.kind.accepts(property.baseValue) && property.control !== "none") {
       this.value = property.baseValue;
+    } else if (property.id === "const") {
+      if (property.control === "number") this.value = 0;
+      if (property.control === "boolean") this.value = true;
     }
     this.publish();
     this.onSelect(id, this.value);

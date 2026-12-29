@@ -6,12 +6,14 @@ import { createFormFieldMatchContext } from "../../../registry/form-field-contex
 import { isSchemaFieldHidden, isSchemaFieldReadOnly } from "@jsonschema-editor/json-schema-extensions";
 import type { FormFieldProps } from "../../../types/form-field-props.js";
 import { useScopedField } from "../../../hooks/useScopedField.js";
+import { useFormRules } from "../../../context/FormRuleContext.js";
 import { DefaultFormField } from "./DefaultFormField.js";
 import { OneOfFormField } from "./OneOfFormField.js";
 
 export function SchemaFormFieldResolver(props: FormFieldProps) {
   const typeRegistry = useSchemaFormTypeRegistry();
   const { fieldSchema } = useScopedField(props.schema, props.scope, props.document);
+  const rules = useFormRules();
 
   const oneOfComposition = useMemo(() => {
     const resolveRef = props.document
@@ -33,7 +35,7 @@ export function SchemaFormFieldResolver(props: FormFieldProps) {
     [fieldSchema, props.i18nKey, props.label, props.readonly, props.schema, props.scope],
   );
 
-  if (isSchemaFieldHidden(fieldSchema)) {
+  if (isSchemaFieldHidden(fieldSchema) || rules?.reader.isHidden(props.scope)) {
     return null;
   }
 

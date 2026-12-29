@@ -334,3 +334,30 @@ export class ConditionEditorViewModel extends ViewModel<ConditionEditorState> {
     };
   }
 }
+
+/** Parses text entered for a condition value according to the field type. */
+export function parseConditionInput(text: string, fieldType: string, input: ConditionInput): unknown {
+  const scalar = (raw: string): unknown => {
+    if (fieldType === "number" || fieldType === "integer") return raw.trim() === "" ? Number.NaN : Number(raw);
+    if (fieldType === "boolean") return raw === "true";
+    return raw;
+  };
+  if (input === "number" || input === "count") return text.trim() === "" ? Number.NaN : Number(text);
+  if (input === "values") {
+    return text
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map(scalar);
+  }
+  if (input === "text") return text;
+  return scalar(text);
+}
+
+export function formatConditionInput(value: unknown): string {
+  if (value === undefined || value === null) return "";
+  if (Array.isArray(value)) return value.map(formatConditionInput).join(", ");
+  if (typeof value === "number" && Number.isNaN(value)) return "";
+  if (typeof value === "object") return JSON.stringify(value);
+  return String(value);
+}

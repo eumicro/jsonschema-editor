@@ -44,7 +44,7 @@ export class KeywordPropertyCatalog implements PropertyCatalog {
         id: kind.id,
         labelKey: strategy?.labelKey ?? kind.labelKey,
         group: strategy?.group === "presentation" ? "presentation" : kind.group,
-        control: kind.control === "none" ? "none" : (strategy?.control ?? kind.control),
+        control: controlFor(kind, strategy?.control, field),
         baseValue,
         kind,
       });
@@ -55,4 +55,14 @@ export class KeywordPropertyCatalog implements PropertyCatalog {
   getProperty(field: RuleFieldInfo, id: string): RulePropertyInfo | undefined {
     return this.listProperties(field).find((property) => property.id === id);
   }
+}
+
+function controlFor(kind: EffectKind, strategyControl: string | undefined, field: RuleFieldInfo): string {
+  if (kind.control === "none") return "none";
+  if (kind.id === "const") {
+    if (field.type === "string") return "string";
+    if (field.type === "number" || field.type === "integer") return "number";
+    if (field.type === "boolean") return "boolean";
+  }
+  return strategyControl ?? kind.control;
 }

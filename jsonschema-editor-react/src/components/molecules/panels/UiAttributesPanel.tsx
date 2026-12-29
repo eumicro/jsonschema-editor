@@ -14,6 +14,7 @@ import { JseFormField } from "../JseFormField.js";
 import { JseSuggestionInput } from "../../atoms/JseSuggestionInput.js";
 import { AttributeControlResolver } from "../attributes/AttributeControlResolver.js";
 import { ControlScopeField } from "../ControlScopeField.js";
+import { RuleAttributesGroup } from "../../organisms/rules/RuleAttributesGroup.js";
 import { useEditorContext } from "../../../context/EditorContext.js";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 import { useUiAttributesPanel } from "../../../hooks/useUiAttributesPanel.js";
@@ -267,6 +268,10 @@ export function UiAttributesPanel({
             </JseFormField>
           ))
         : null}
+
+      {selectedElement instanceof Control && !detailPath ? (
+        <RuleAttributesGroup scope={selectedElement.scope} uiRule={selectedElement.rule} />
+      ) : null}
     </div>
   );
 }

@@ -18,6 +18,9 @@ import {
 import { schemaPathKey, type SchemaPath } from "../../utils/schema-editor";
 import { useJseI18n } from "../../composables/useJseI18n";
 import { onTreeKeydown } from "../../composables/useTreeKeyboard";
+import { useEditorContext } from "../../composables/useEditorContext";
+import JseButton from "../atoms/JseButton.vue";
+import RuleNotice from "../molecules/rules/RuleNotice.vue";
 
 const props = defineProps<{
   document: SchemaDocument;
@@ -129,6 +132,23 @@ function deleteAtPath(path: SchemaPath) {
   patchDocument(removeNodeAtPath(props.document, path), []);
 }
 
+const { ruleOverview } = useEditorContext();
+const pendingDelete = ref<{ path: SchemaPath; rules: string } | null>(null);
+
+function requestDelete(path: SchemaPath) {
+  const affected = ruleOverview?.value.affectedByRemoval(path) ?? [];
+  if (affected.length > 0) {
+    pendingDelete.value = { path, rules: affected.map((rule) => rule.title).join(", ") };
+    return;
+  }
+  deleteAtPath(path);
+}
+
+function confirmDelete() {
+  if (pendingDelete.value) deleteAtPath(pendingDelete.value.path);
+  pendingDelete.value = null;
+}
+
 function onDocumentUpdated(next: SchemaDocument) {
   patchDocument(next);
   expandPath(addTargetPath.value);
@@ -147,6 +167,13 @@ function onAttributesPathChange(path: SchemaPath) {
 
 <template>
   <div class="jse-structure-editor">
+    <div v-if="pendingDelete" class="jse-rule-confirm">
+      <RuleNotice severity="warning" :message="t('rules.delete.warning', { rules: pendingDelete.rules })" />
+      <div class="jse-rule-actions">
+        <JseButton variant="danger" @click="confirmDelete">{{ t("rules.delete.confirm") }}</JseButton>
+        <JseButton @click="pendingDelete = null">{{ t("rules.delete.cancel") }}</JseButton>
+      </div>
+    </div>
     <p class="jse-structure-editor__hint jse-structure-editor__hint--top">
       {{ t("schemaStructure.hint") }}
     </p>
@@ -166,7 +193,7 @@ function onAttributesPathChange(path: SchemaPath) {
         @toggle="togglePath"
         @add="openAddDialog"
         @edit="openAttributesDialog"
-        @delete="deleteAtPath"
+        @delete="requestDelete"
       />
 
       <SchemaDefsTreeNode
@@ -177,7 +204,7 @@ function onAttributesPathChange(path: SchemaPath) {
         @toggle="togglePath"
         @add="openAddDialog"
         @edit="openAttributesDialog"
-        @delete="deleteAtPath"
+        @delete="requestDelete"
       />
     </div>
 

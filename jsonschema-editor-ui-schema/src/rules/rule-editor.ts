@@ -270,14 +270,14 @@ export class RuleEditorViewModel extends ViewModel<RuleEditorState> {
     const effect = this.findEffect(id);
     if (!effect || this.readonlyMode) return;
     effect.property = property;
-    effect.value = cloneJsonCompatible(value);
+    effect.value = this.coerce(effect.path, property, value);
     this.changed();
   }
 
   setEffectValue(id: string, value: unknown): void {
     const effect = this.findEffect(id);
     if (!effect || this.readonlyMode) return;
-    effect.value = cloneJsonCompatible(value);
+    effect.value = this.coerce(effect.path, effect.property, value);
     this.changed();
     if (this.editingEffect === id) this.loadPropertyList(effect);
   }
@@ -496,7 +496,7 @@ export class RuleEditorViewModel extends ViewModel<RuleEditorState> {
 
   private buildEffect(draft: EffectDraft): Effect {
     const kind = this.deps.effectKinds.get(draft.property);
-    if (!kind || !kind.accepts(draft.value)) throw new Error("Invalid effect.");
+    if (!kind?.accepts(draft.value)) throw new Error("Invalid effect.");
     return kind.create(draft.path, draft.value);
   }
 
@@ -509,6 +509,14 @@ export class RuleEditorViewModel extends ViewModel<RuleEditorState> {
       property: property?.id ?? "required",
       value: property?.kind.defaultValue?.() ?? true,
     };
+  }
+
+  private coerce(path: FieldPath, property: string, value: unknown): unknown {
+    const type = this.deps.fields.getField(this.hostId, path)?.type;
+    if (property === "enum" && Array.isArray(value) && (type === "number" || type === "integer")) {
+      return value.map((entry) => (typeof entry === "string" && entry.trim() !== "" && Number.isFinite(Number(entry)) ? Number(entry) : entry));
+    }
+    return cloneJsonCompatible(value);
   }
 
   private findEffect(id: string): EffectDraft | undefined {
@@ -645,7 +653,7 @@ export class RuleEditorViewModel extends ViewModel<RuleEditorState> {
       else: this.branches.else.map((effect) => this.effectState(effect)),
       hasElse: this.hasElse,
       editingEffect: this.editingEffect,
-      notices: this.ruleId ? this.notices() : [],
+      notices: this.ruleId ? [...new Map(this.notices().map((notice) => [notice.message, notice])).values()] : [],
       presentation: this.presentationOptions(),
       pendingPresentation: this.pending,
       conditionalFields,
