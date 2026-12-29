@@ -1,5 +1,16 @@
 # @jsonschema-editor/ui-schema
 
+## 0.4.0
+
+### Minor Changes
+
+- Add conditional field properties with JSON Schema if/then/else, including a Rules tab and runtime evaluation in forms.
+
+### Patch Changes
+
+- Updated dependencies
+  - @jsonschema-editor/json-schema@0.4.0
+
 ## 0.3.1
 
 ### Patch Changes

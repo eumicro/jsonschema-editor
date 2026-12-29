@@ -1,5 +1,15 @@
 # @jsonschema-editor/vue-extensions
 
+## 0.4.0
+
+### Patch Changes
+
+- Updated dependencies
+  - @jsonschema-editor/json-schema@0.4.0
+  - @jsonschema-editor/ui-schema@0.4.0
+  - @jsonschema-editor/vue@0.4.0
+  - @jsonschema-editor/json-schema-extensions@0.4.0
+
 ## 0.3.1
 
 ### Patch Changes
