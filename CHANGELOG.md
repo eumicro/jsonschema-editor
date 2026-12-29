@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
 ### Added
 
 - Conditional field properties with JSON Schema `if`/`then`/`else`: rule model, mapping of existing schemas and a Rules tab with rule list and rule editor in the Vue and React editors
@@ -499,7 +501,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
-[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.4.0...HEAD
+
+[0.4.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.4.0
+
+[0.3.1]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.3.1
 
 [0.3.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.3.0
 
