@@ -95,7 +95,7 @@ function descendForScope(
   }
 
   if (!isObjectSchemaNode(current)) return undefined;
-  const child = current.getProperty(segment);
+  const child = current.getProperty(segment) ?? current.conditionalProperties.get(segment);
   if (!child) return undefined;
   return child;
 }

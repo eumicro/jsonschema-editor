@@ -1,4 +1,4 @@
-import { computed, provide, ref, shallowRef, watch, type Ref } from "vue";
+import { computed, provide, ref, shallowRef, toRaw, watch, type Ref } from "vue";
 import type { JsonSchemaObject, SchemaDocument } from "@jsonschema-editor/json-schema";
 import { documentFromJSON } from "@jsonschema-editor/json-schema";
 import { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
@@ -8,8 +8,11 @@ import type { UiPath } from "../utils/ui-editor";
 import { syncUiSchemaWithSchema } from "../utils/ui-schema-sync.js";
 import { EDITOR_CONTEXT_KEY } from "../registry/renderer-registry";
 import { useJseI18n } from "./useJseI18n";
+import { useRuleServices } from "./useRegistries";
+import type { TranslateFn } from "../i18n/types";
+import { RuleOverview, type RuleWorkbenchRequest } from "@jsonschema-editor/ui-schema/rules";
 
-export type EditorTab = "schema" | "ui";
+export type EditorTab = "schema" | "ui" | "rules";
 
 export interface SchemaFormEditorEmits {
   (event: "update:schema", schema: SchemaDocument): void;
@@ -20,9 +23,9 @@ export function useSchemaFormEditorState(
   schema: Ref<SchemaDocument>,
   uiSchema: Ref<UiSchema>,
   emit: SchemaFormEditorEmits,
-  options: { readonly?: Ref<boolean> } = {},
+  options: { readonly?: Ref<boolean>; translate?: TranslateFn } = {},
 ) {
-  const { t } = useJseI18n();
+  const t = options.translate ?? useJseI18n().t;
   const readonlyRef = options.readonly ?? ref(false);
 
   const editorTabs = computed(() => [
@@ -35,6 +38,11 @@ export function useSchemaFormEditorState(
       id: "ui" as const,
       label: t("editor.tabs.ui.label"),
       description: t("editor.tabs.ui.description"),
+    },
+    {
+      id: "rules" as const,
+      label: t("editor.tabs.rules.label"),
+      description: t("editor.tabs.rules.description"),
     },
   ]);
 
@@ -128,6 +136,17 @@ export function useSchemaFormEditorState(
     },
   });
 
+  const ruleServices = useRuleServices();
+  const ruleOverview = computed(() => new RuleOverview(toRaw(documentRef.value), t, ruleServices.mapper));
+  const ruleRequest = shallowRef<RuleWorkbenchRequest | undefined>();
+  function openRules(request: RuleWorkbenchRequest) {
+    ruleRequest.value = { ...request };
+    editorTab.value = "rules";
+  }
+  watch(editorTab, (tab) => {
+    if (tab !== "rules") ruleRequest.value = undefined;
+  });
+
   provide(EDITOR_CONTEXT_KEY, {
     document: documentRef,
     schema: computed(() => documentRef.value.root),
@@ -136,6 +155,8 @@ export function useSchemaFormEditorState(
     updateSchema: updateDocument,
     updateUiSchema,
     readonly: readonlyRef,
+    ruleOverview,
+    openRules,
   });
 
   return {
@@ -153,5 +174,7 @@ export function useSchemaFormEditorState(
     regenerateUiFromSchema,
     schemaJson,
     uiSchemaJson,
+    updateUiSchema,
+    ruleRequest,
   };
 }

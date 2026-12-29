@@ -4,6 +4,8 @@ import { CustomAttributeCollection } from "./custom-attributes.js";
 import { SchemaMetadata } from "./metadata.js";
 import { TypeVariants } from "./type-variants.js";
 import type { SchemaVisitor } from "./visitor.js";
+import { cloneJsonCompatible } from "../clone-value.js";
+import { readDirectRuleFragment, writeDirectRuleFragment, type RuleFragment } from "../rules/fragment.js";
 
 export type SchemaNodeKind =
   | "ref"
@@ -19,6 +21,7 @@ export type SchemaNodeKind =
 
 export abstract class SchemaNode {
   protected typeVariants = new TypeVariants();
+  protected rawConditional?: RuleFragment;
 
   protected constructor(
     protected readonly metadata: SchemaMetadata,
@@ -41,6 +44,7 @@ export abstract class SchemaNode {
   toJSON(): JsonSchemaObject {
     const json: JsonSchemaObject = {};
     this.writeTypeDefinition(json);
+    if (this.rawConditional) writeDirectRuleFragment(json, this.rawConditional);
     this.metadata.writeTo(json);
     this.customAttributes.writeTo(json);
     return json;
@@ -48,6 +52,11 @@ export abstract class SchemaNode {
 
   resolveAtScope(scope: string): SchemaNode | undefined {
     return this.resolvePath(parseScope(scope));
+  }
+
+  /** Raw `if`/`then`/`else` fragments kept on nodes that are not rule hosts. */
+  get conditionalFragment(): RuleFragment | undefined {
+    return this.rawConditional ? cloneJsonCompatible(this.rawConditional) : undefined;
   }
 
   clone(): SchemaNode {
@@ -142,7 +151,12 @@ export abstract class SchemaNode {
     };
   }
 
+  protected copyConditionalTo(copy: SchemaNode): void {
+    copy.rawConditional = this.rawConditional ? cloneJsonCompatible(this.rawConditional) : undefined;
+  }
+
   protected applyMetadata(json: JsonSchemaObject): void {
+    this.rawConditional = readDirectRuleFragment(json);
     this.metadata.applyFrom(json);
     this.customAttributes.applyFrom(json);
   }

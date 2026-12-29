@@ -38,7 +38,7 @@ const objectSchema = computed((): ObjectSchema | undefined => {
 
 const properties = computed(() => {
   if (!objectSchema.value) return [];
-  return [...objectSchema.value.properties.entries()];
+  return [...objectSchema.value.properties.entries(), ...objectSchema.value.conditionalProperties.entries()];
 });
 
 const isHidden = computed(() => isSchemaFieldHidden(fieldSchema.value));

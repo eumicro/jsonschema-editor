@@ -15,6 +15,7 @@ import JseInput from "../../atoms/JseInput.vue";
 import JseSuggestionInput from "../../atoms/JseSuggestionInput.vue";
 import AttributeControlResolver from "../attributes/AttributeControlResolver.vue";
 import ControlScopeField from "../ControlScopeField.vue";
+import RuleAttributesGroup from "../../organisms/rules/RuleAttributesGroup.vue";
 import { useJseI18n } from "../../../composables/useJseI18n";
 import { useEditorContext } from "../../../composables/useEditorContext";
 import { useUiAttributesPanel } from "../../../composables/useUiAttributesPanel";
@@ -117,6 +118,7 @@ watch(
 );
 
 const detailPath = computed(() => findEnclosingDetailPath(props.selectedPath));
+const ruleControl = computed(() => (selectedElement.value instanceof Control && !detailPath.value ? selectedElement.value : undefined));
 
 const suggestionSchema = computed(() => {
   const path = detailPath.value;
@@ -273,5 +275,7 @@ function updateLocaleTranslation(locale: JseLocale, value: string | number): voi
         />
       </JseFormField>
     </template>
+
+    <RuleAttributesGroup v-if="ruleControl" :scope="ruleControl.scope" :ui-rule="ruleControl.rule" />
   </div>
 </template>

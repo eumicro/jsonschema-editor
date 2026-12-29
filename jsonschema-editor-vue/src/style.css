@@ -1449,3 +1449,140 @@ label.jse-field__checkbox {
   color: transparent;
 }
 
+/* Conditional rules */
+.jse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--jse-accent);
+  border-radius: 999px;
+  color: var(--jse-accent);
+  background: var(--jse-surface);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.jse-badge--muted { border-color: var(--jse-border); color: var(--jse-text-muted); }
+.jse-badge--success { border-color: var(--jse-accent); }
+.jse-badge--warning { border-color: var(--jse-danger); color: var(--jse-danger); }
+
+.jse-rule-workbench {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.5fr);
+  gap: 1rem;
+  align-items: start;
+}
+#jse-editor-rules { container-type: inline-size; }
+@media (max-width: 1100px) {
+  .jse-rule-workbench { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 760px) {
+  .jse-rule-workbench { grid-template-columns: minmax(0, 1fr); }
+}
+.jse-rule-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--jse-border);
+  border-radius: 0.5rem;
+  background: var(--jse-surface);
+}
+.jse-rule-panel__title { margin: 0; font-size: 1rem; }
+.jse-rule-items, .jse-property-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jse-rule-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.4rem;
+  border: 1px solid var(--jse-border);
+  border-radius: 0.4rem;
+}
+.jse-rule-item--selected { border-color: var(--jse-accent); background: var(--jse-bg); }
+.jse-rule-item__select, .jse-property-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--jse-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.jse-rule-item__title { font-weight: 600; }
+.jse-rule-item__summary { color: var(--jse-text-muted); font-size: 0.85rem; }
+.jse-rule-item__actions, .jse-rule-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.jse-rule-editor__header { display: flex; flex-wrap: wrap; align-items: end; gap: 0.5rem; }
+.jse-rule-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--jse-border);
+  border-radius: 0.4rem;
+}
+.jse-rule-section > legend { padding: 0 0.3rem; font-weight: 600; }
+.jse-condition-group, .jse-branch-editor, .jse-condition-row, .jse-effect-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.jse-condition-group--nested {
+  padding: 0.5rem;
+  border-left: 3px solid var(--jse-border);
+  background: var(--jse-bg);
+}
+.jse-effect-row { padding-bottom: 0.5rem; border-bottom: 1px solid var(--jse-border); }
+.jse-rule-row { display: flex; flex-wrap: wrap; align-items: end; gap: 0.4rem; }
+.jse-rule-control { display: flex; flex: 1 1 8rem; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.jse-rule-control__label { color: var(--jse-text-muted); font-size: 0.75rem; }
+.jse-rule-control .jse-input, .jse-rule-control .jse-select { width: 100%; min-width: 0; }
+.jse-rule-check { display: flex; align-items: center; gap: 0.4rem; }
+.jse-rule-hint { margin: 0; color: var(--jse-text-muted); font-size: 0.85rem; }
+.jse-rule-notice {
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--jse-muted);
+  background: var(--jse-surface-muted);
+  font-size: 0.85rem;
+}
+.jse-rule-notice--error { border-left-color: var(--jse-danger); }
+.jse-rule-notice--warning { border-left-color: var(--jse-accent); }
+.jse-rule-confirm { display: flex; flex-direction: column; gap: 0.4rem; }
+.jse-property-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--jse-border);
+  border-radius: 0.4rem;
+  background: var(--jse-bg);
+}
+.jse-property-list__group { margin: 0 0 0.25rem; font-size: 0.8rem; color: var(--jse-text-muted); }
+.jse-property-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.4rem;
+  border: 1px solid var(--jse-border);
+  border-radius: 0.3rem;
+  background: var(--jse-surface);
+}
+.jse-property-item--selected { border-color: var(--jse-accent); }
+.jse-property-item:disabled { opacity: 0.6; cursor: default; }
+.jse-property-item__meta { overflow: hidden; color: var(--jse-text-muted); font-size: 0.75rem; text-overflow: ellipsis; }

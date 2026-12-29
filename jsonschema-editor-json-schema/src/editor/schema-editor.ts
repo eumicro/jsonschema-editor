@@ -10,6 +10,7 @@ import {
   SchemaNode,
   StringSchema,
 } from "../model/index.js";
+import { renameRuleReferences } from "../rules/rename.js";
 import {
   FORMAT_BY_STRING_KIND,
   formatToSchemaKind,
@@ -402,7 +403,9 @@ export function renameObjectProperty(
   const next = object.clone() as ObjectSchema;
   next.setProperty(trimmed, prop.clone(), object.isPropertyRequired(oldName));
   next.removeProperty(oldName);
-  return replaceNodeAtPath(root, objectPath, next);
+  const result = replaceNodeAtPath(root, objectPath, next);
+  renameRuleReferences(result, objectPath, oldName, trimmed, (path) => getSchemaAtPath(result, path));
+  return result;
 }
 
 export function setPropertyKind(

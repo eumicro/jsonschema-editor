@@ -32,6 +32,7 @@ export class NullSchema extends LeafSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new NullSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     return copy;
   }
 

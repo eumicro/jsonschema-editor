@@ -1,0 +1,35 @@
+{
+  "antragsteller": {
+    "kundentyp": "Gewerbekunde",
+    "ansprechpartner": "Miriam Keller",
+    "email": "miriam.keller@keller-haustechnik.de",
+    "firma": "Keller Haustechnik GmbH",
+    "ustIdNr": "DE123456789"
+  },
+  "fahrzeug": {
+    "kategorie": "Transporter",
+    "modell": "Ford Transit Custom",
+    "zustand": "Neuwagen",
+    "antrieb": "Diesel",
+    "listenpreis": 48500
+  },
+  "vertrag": {
+    "laufzeitMonate": 48,
+    "jahresfahrleistung": 25000,
+    "sonderzahlung": 3000,
+    "servicepaket": "Wartung & Verschleiß",
+    "zahlungsweise": "SEPA-Lastschrift"
+  },
+  "sicherheiten": {
+    "bonitaetsnachweis": "Jahresabschluss",
+    "buergschaft": false,
+    "verwendungszweck": "Montagefahrzeug für den Kundendienst im Raum Stuttgart"
+  },
+  "fahrer": [
+    {
+      "name": "Miriam Keller",
+      "alter": 41,
+      "fuehrerscheinklasse": "B"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ export default defineConfig({
         "@jsonschema-editor/ui-schema",
         "@jsonschema-editor/ui-schema/bridge",
         "@jsonschema-editor/ui-schema/validation",
+        "@jsonschema-editor/ui-schema/rules",
       ],
     },
   },

@@ -73,6 +73,7 @@ export class StringSchema extends LeafSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new StringSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     copy._minLength = this._minLength;
     copy._maxLength = this._maxLength;
     copy._pattern = this._pattern;

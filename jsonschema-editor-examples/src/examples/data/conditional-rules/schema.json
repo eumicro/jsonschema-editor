@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "title": "Conditional rules",
+  "required": [
+    "customerType"
+  ],
+  "properties": {
+    "customerType": {
+      "type": "string",
+      "title": "Customer type",
+      "enum": [
+        "private",
+        "business"
+      ]
+    },
+    "company": {
+      "type": "string",
+      "title": "Company"
+    },
+    "payment": {
+      "type": "string",
+      "title": "Payment",
+      "enum": [
+        "card",
+        "paypal",
+        "invoice"
+      ]
+    },
+    "quantity": {
+      "type": "integer",
+      "title": "Quantity",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "note": {
+      "type": "string",
+      "title": "Note"
+    }
+  },
+  "allOf": [
+    {
+      "title": "Business customer",
+      "if": {
+        "properties": {
+          "customerType": {
+            "const": "business"
+          }
+        },
+        "required": [
+          "customerType"
+        ]
+      },
+      "then": {
+        "required": [
+          "company"
+        ],
+        "properties": {
+          "quantity": {
+            "minimum": 10
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "payment": {
+            "enum": [
+              "card",
+              "paypal"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Large order",
+      "if": {
+        "properties": {
+          "quantity": {
+            "minimum": 50
+          }
+        },
+        "required": [
+          "quantity"
+        ]
+      },
+      "then": {
+        "required": [
+          "note"
+        ]
+      }
+    }
+  ]
+}

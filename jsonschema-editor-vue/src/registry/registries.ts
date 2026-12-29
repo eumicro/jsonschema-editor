@@ -5,6 +5,8 @@ import type { UiElement } from "@jsonschema-editor/ui-schema";
 import type { UiSchemaAttributeRegistry } from "@jsonschema-editor/ui-schema";
 import { TypeControlRegistry } from "./type-registry.js";
 import { AttributeControlRegistry } from "./attribute-control-registry.js";
+import { ConditionInputRegistry } from "./condition-input-registry.js";
+import { createRuleServices, type RuleServices } from "@jsonschema-editor/ui-schema/rules";
 
 /** Formularfeld pro JSON-Schema-Knoten (Ausfüll-Modus). */
 export const globalSchemaFormTypeRegistry = new TypeControlRegistry<SchemaNode>();
@@ -42,3 +44,9 @@ export const JSON_SCHEMA_ATTRIBUTE_REGISTRY_KEY: InjectionKey<JsonSchemaAttribut
   Symbol("jsonSchemaAttributeRegistry");
 export const UI_SCHEMA_ATTRIBUTE_REGISTRY_KEY: InjectionKey<UiSchemaAttributeRegistry> =
   Symbol("uiSchemaAttributeRegistry");
+
+export const globalConditionInputRegistry = new ConditionInputRegistry();
+export const globalRuleServices = createRuleServices();
+
+export const CONDITION_INPUT_REGISTRY_KEY: InjectionKey<ConditionInputRegistry> = Symbol("conditionInputRegistry");
+export const RULE_SERVICES_KEY: InjectionKey<RuleServices> = Symbol("ruleServices");

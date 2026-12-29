@@ -17,6 +17,7 @@ import { useJseI18n } from "../../../context/JseI18nContext.js";
 import { useTreeNodeActionLabels } from "../../../hooks/useTreeNodeActionLabels.js";
 import { JseTreeToggle } from "../../atoms/JseTreeToggle.js";
 import { JseTreeNodeActions } from "../JseTreeNodeActions.js";
+import { JseBadge } from "../../atoms/JseBadge.js";
 
 export interface UiTreeNodeProps {
   root: UiElement;
@@ -53,7 +54,7 @@ export function UiTreeNode({
 }: UiTreeNodeProps) {
   const [isDragOver, setIsDragOver] = useState(false);
   const { t } = useJseI18n();
-  const { readonly } = useEditorContext();
+  const { readonly, ruleOverview } = useEditorContext();
 
   const element = getUiElementAt(root, path);
   const children = useMemo(() => listUiChildren(element, path), [element, path]);
@@ -67,6 +68,10 @@ export function UiTreeNode({
   const showAdd = !readonly && canAcceptUiChildren(element, document);
   const showDelete = !readonly && canDeleteUiElement(path);
   const { addLabel, editLabel, deleteLabel } = useTreeNodeActionLabels(label, "ui");
+  const scopeRules = useMemo(
+    () => (ruleOverview && element instanceof Control && !path.includes("detail") ? ruleOverview.forScope(element.scope) : []),
+    [element, path, ruleOverview],
+  );
 
   function handleDragStart(event: React.DragEvent) {
     event.stopPropagation();
@@ -142,6 +147,15 @@ export function UiTreeNode({
         ) : null}
         {hasDetail && !isLayout ? (
           <span className="jse-tree-node__meta">{t("layout.detailHint")}</span>
+        ) : null}
+        {scopeRules.length > 0 ? (
+          <JseBadge
+            tone="muted"
+            title={scopeRules.map((rule) => `${rule.title}: ${rule.summary}`).join("\n")}
+            label={t("rules.badge.affected")}
+          >
+            ⑂
+          </JseBadge>
         ) : null}
         <JseTreeNodeActions
           showAdd={showAdd}

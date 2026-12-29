@@ -31,8 +31,12 @@ JSON Schema draft: documents may carry `$schema`. The model does not enforce a s
 | `items`, `prefixItems`, `minItems`, `maxItems`, `uniqueItems` | `ArraySchema` | min/max/uniqueItems |
 | `minLength`, `maxLength`, `pattern`, `format` | `StringSchema` | yes |
 | `minimum`, `maximum`, `exclusiveMinimum`, `exclusiveMaximum`, `multipleOf` | `NumericSchema` | yes |
-| `allOf`, `anyOf`, `oneOf` | `CompositionSchema` | composition |
-| `if`, `then`, `else` | `ObjectSchema` (JSON fragments, roundtrip-safe) | no dedicated control. AJV evaluates them during form validation. |
+| `allOf`, `anyOf`, `oneOf` | `CompositionSchema`; an object whose `allOf` only holds rules loads as `ObjectSchema` | composition |
+| `if`, `then`, `else` | `RuleCollection` on `ObjectSchema`; raw fragments on other nodes (roundtrip-safe, boolean fragments allowed) | Rules tab. Forms show the effective field properties; AJV validates the full schema. |
+
+### Conditional rules
+
+A single rule is stored directly as `if`/`then`/`else`; several rules are stored as `allOf` entries. Unchanged rules are written back as loaded. Rules that the editor cannot decompose stay available as raw JSON rules and are still evaluated. Rules inside `oneOf`/`anyOf` branches are validated but not applied to the form display. `default` inside a branch is not written into the data.
 
 ### Not modeled as first-class fields
 
@@ -58,13 +62,14 @@ Element kinds: `Control`, `VerticalLayout`, `HorizontalLayout`, `Group`, `Label`
 | `options.detail`, `options.elementLabelProp` | yes | yes |
 | `rule` (`SHOW` / `HIDE` / `ENABLE` / `DISABLE`) | yes | yes |
 
-Rule conditions use the same scope syntax as controls. The condition schema is evaluated against the instance value at `condition.scope`.
+Rule conditions use the same scope syntax as controls. The condition schema is evaluated against the instance value at `condition.scope` and supports `not`, `allOf`, `anyOf`, `oneOf`, `minItems` and `maxItems`.
 
 ## Vue / React parity
 
 | Feature | Vue | React |
 | --- | --- | --- |
 | Fillable form + visual editor | yes | yes |
+| Conditional rules workbench and runtime | yes | yes |
 | Format, values-source, computed, file, geometry, rating, progress bar, switch | yes | yes |
 | `x-relation-reference` / `x-relation-snapshot` | yes | yes |
 | Extension stylesheet `./style.css` | yes | yes |

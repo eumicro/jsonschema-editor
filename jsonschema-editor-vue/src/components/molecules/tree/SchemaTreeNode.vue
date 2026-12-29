@@ -16,6 +16,8 @@ import { useEditorContext } from "../../../composables/useEditorContext";
 import { useTreeNodeActionLabels } from "../../../composables/useTreeNodeActionLabels";
 import JseTreeToggle from "../../atoms/JseTreeToggle.vue";
 import JseTreeNodeActions from "../JseTreeNodeActions.vue";
+import JseBadge from "../../atoms/JseBadge.vue";
+import { useJseI18n } from "../../../composables/useJseI18n";
 
 defineOptions({ name: "SchemaTreeNode" });
 
@@ -35,7 +37,9 @@ const emit = defineEmits<{
   delete: [path: SchemaPath];
 }>();
 
-const { readonly } = useEditorContext();
+const { readonly, ruleOverview } = useEditorContext();
+const { t } = useJseI18n();
+const ruleBadge = computed(() => ruleOverview?.value.badge(props.path));
 const node = computed(() => tryGetNodeAtPath(props.document, props.path));
 const children = computed(() => listDocumentChildren(props.document, props.path));
 const label = computed(() =>
@@ -83,6 +87,10 @@ const { addLabel, editLabel, deleteLabel } = useTreeNodeActionLabels(label, "sch
         {{ node.title }}
       </span>
 
+      <JseBadge v-if="ruleBadge?.count" :title="ruleBadge.tooltip" :label="t('rules.badge.count', { count: ruleBadge.count })">
+        ⑂ {{ ruleBadge.count }}
+      </JseBadge>
+      <JseBadge v-if="ruleBadge?.affected" tone="muted" :title="ruleBadge.tooltip" :label="t('rules.badge.affected')">⑂</JseBadge>
       <JseTreeNodeActions
         :show-add="showAdd"
         :show-edit="true"

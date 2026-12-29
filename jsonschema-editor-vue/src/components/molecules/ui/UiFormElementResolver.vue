@@ -4,6 +4,7 @@ import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema"
 import { evaluateUiRule, type UiElement } from "@jsonschema-editor/ui-schema";
 import { useUiFormTypeRegistry } from "../../../composables/useRegistries";
 import ControlUiElement from "./ControlUiElement.vue";
+import { useFormRules } from "../../../composables/useFormRules";
 
 const props = defineProps<{
   element: UiElement;
@@ -16,7 +17,8 @@ const props = defineProps<{
 const data = defineModel<Record<string, unknown>>({ required: true });
 const typeRegistry = useUiFormTypeRegistry();
 
-const ruleState = computed(() => evaluateUiRule(props.element.rule, data.value));
+const rules = useFormRules();
+const ruleState = computed(() => evaluateUiRule(props.element.rule, data.value, rules?.uiRuleValidator.value));
 
 const resolvedComponent = computed(
   () => typeRegistry.resolve(props.element) ?? ControlUiElement,

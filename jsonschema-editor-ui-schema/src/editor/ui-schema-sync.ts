@@ -74,7 +74,7 @@ export function collectRequiredControlScopes(
 
   if (schema instanceof ObjectSchema) {
     const scopes: RequiredControlScope[] = [];
-    for (const [name, propSchema] of schema.properties) {
+    for (const [name, propSchema] of [...schema.properties, ...schema.conditionalProperties]) {
       const propScope = buildPropertyScope(scope, name);
       scopes.push(...collectRequiredControlScopes(propSchema, propScope, resolveRef));
     }

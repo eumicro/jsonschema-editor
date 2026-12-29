@@ -1,6 +1,7 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
+import type { RuleOverview, RuleWorkbenchRequest } from "@jsonschema-editor/ui-schema/rules";
 
 export interface EditorContextValue {
   document: SchemaDocument;
@@ -11,6 +12,8 @@ export interface EditorContextValue {
   updateUiSchema: (next: UiSchema, manual?: boolean) => void;
   /** When true, schema/UI structure and attributes are visible but not editable. */
   readonly: boolean;
+  ruleOverview?: RuleOverview;
+  openRules?: (request: RuleWorkbenchRequest) => void;
 }
 
 const EditorContext = createContext<EditorContextValue | null>(null);

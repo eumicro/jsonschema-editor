@@ -18,6 +18,7 @@ import { useTreeNodeActionLabels } from "../../../composables/useTreeNodeActionL
 import { useJseI18n } from "../../../composables/useJseI18n";
 import JseTreeToggle from "../../atoms/JseTreeToggle.vue";
 import JseTreeNodeActions from "../JseTreeNodeActions.vue";
+import JseBadge from "../../atoms/JseBadge.vue";
 
 defineOptions({ name: "UiTreeNode" });
 
@@ -42,8 +43,12 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useJseI18n();
-const { readonly } = useEditorContext();
+const { readonly, ruleOverview } = useEditorContext();
 const element = computed(() => getUiElementAt(props.root, props.path));
+const scopeRules = computed(() =>
+  ruleOverview && element.value instanceof Control && !props.path.includes("detail") ? ruleOverview.value.forScope(element.value.scope) : [],
+);
+const scopeRulesTitle = computed(() => scopeRules.value.map((rule) => `${rule.title}: ${rule.summary}`).join("\n"));
 const children = computed(() => listUiChildren(element.value, props.path));
 const label = computed(() => getUiElementLabel(element.value));
 const pathKey = computed(() => uiPathKey(props.path));
@@ -126,6 +131,7 @@ function onDrop(event: DragEvent) {
       <span v-if="element instanceof Control" class="jse-tree-node__meta">{{ element.scope }}</span>
       <span v-if="hasDetail && !isLayout" class="jse-tree-node__meta">{{ t("layout.detailHint") }}</span>
 
+      <JseBadge v-if="scopeRules.length > 0" tone="muted" :title="scopeRulesTitle" :label="t('rules.badge.affected')">⑂</JseBadge>
       <JseTreeNodeActions
         :show-add="showAdd"
         :show-edit="true"

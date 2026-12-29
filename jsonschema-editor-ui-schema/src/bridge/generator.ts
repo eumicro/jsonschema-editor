@@ -42,7 +42,7 @@ export class UiSchemaGenerator {
       const objectSchema = schema as ObjectSchema;
       const elements: UiElement[] = [];
 
-      for (const [name, propSchema] of objectSchema.properties) {
+      for (const [name, propSchema] of [...objectSchema.properties, ...objectSchema.conditionalProperties]) {
         const propScope = buildPropertyScope(scope, name);
         elements.push(...this.buildPropertyUi(propSchema, propScope, name, resolveRef));
       }

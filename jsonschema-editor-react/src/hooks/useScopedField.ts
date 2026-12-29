@@ -4,6 +4,7 @@ import { getValueAtPath, setValueAtPath } from "@jsonschema-editor/json-schema";
 import { resolveSchemaAtScope } from "@jsonschema-editor/ui-schema/bridge";
 import { scopeToPath } from "@jsonschema-editor/ui-schema";
 import { useFormData } from "../context/FormDataContext.js";
+import { useFormRules } from "../context/FormRuleContext.js";
 
 export function useScopedField(
   rootSchema: SchemaNode,
@@ -13,10 +14,12 @@ export function useScopedField(
   const { data, onDataChange } = useFormData();
   const path = useMemo(() => scopeToPath(scope), [scope]);
 
-  const fieldSchema = useMemo(() => {
+  const rules = useFormRules();
+  const baseSchema = useMemo(() => {
     const resolveRef = document ? (ref: string) => document.resolveRef(ref) : undefined;
     return resolveSchemaAtScope(rootSchema, scope, resolveRef);
   }, [document, rootSchema, scope]);
+  const fieldSchema = baseSchema && rules ? rules.reader.effectiveSchema(scope, baseSchema) : baseSchema;
 
   const value = getValueAtPath(data, path);
 

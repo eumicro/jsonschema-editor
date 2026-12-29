@@ -27,6 +27,7 @@ import {
   suggestPropertyName,
 } from "./schema-editor.js";
 import { patchSchemaAttribute } from "./schema-attributes.js";
+import { renameRuleReferences } from "../rules/rename.js";
 
 type CompositionOperator = "allOf" | "anyOf" | "oneOf";
 
@@ -362,7 +363,18 @@ export function renamePropertyInDocument(
   const next = object.clone() as ObjectSchema;
   next.setProperty(trimmed, prop.clone(), object.isPropertyRequired(oldName));
   next.removeProperty(oldName);
-  return replaceInDocument(document, objectPath, next);
+  const result = replaceInDocument(document, objectPath, next);
+  if (objectPath.length >= 2 && objectPath[0] === DEFS_SEGMENT) {
+    const def = result.getDef(objectPath[1]);
+    if (def) {
+      renameRuleReferences(def, objectPath.slice(2), oldName, trimmed, (path) =>
+        tryGetNodeAtPath(result, [...objectPath.slice(0, 2), ...path]),
+      );
+    }
+  } else {
+    renameRuleReferences(result.root, objectPath, oldName, trimmed, (path) => tryGetNodeAtPath(result, path));
+  }
+  return result;
 }
 
 export function setPropertyRequiredInDocument(

@@ -7,6 +7,7 @@ import { JseFormField } from "../JseFormField.js";
 import { ArrayItemsTypeControl } from "../ArrayItemsTypeControl.js";
 import { AttributeControlResolver } from "../attributes/AttributeControlResolver.js";
 import { SchemaFieldBulkActions } from "./SchemaFieldBulkActions.js";
+import { RuleAttributesGroup } from "../../organisms/rules/RuleAttributesGroup.js";
 import { useEditorContext } from "../../../context/EditorContext.js";
 import { useJseI18n } from "../../../context/JseI18nContext.js";
 import { useSchemaAttributesPanel } from "../../../hooks/useSchemaAttributesPanel.js";
@@ -222,6 +223,8 @@ export function SchemaAttributesPanel({
           ))}
         </fieldset>
       ) : null}
+
+      <RuleAttributesGroup path={selectedPath} />
 
       {showBulkFieldActions && !readonly ? (
         <SchemaFieldBulkActions onApply={applyBulkFieldAttribute} />

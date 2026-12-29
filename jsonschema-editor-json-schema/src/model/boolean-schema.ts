@@ -32,6 +32,7 @@ export class BooleanSchema extends LeafSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new BooleanSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     return copy;
   }
 

@@ -32,6 +32,7 @@ export class UntypedSchema extends LeafSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new UntypedSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     return copy;
   }
 

@@ -1,0 +1,254 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Group",
+      "label": "Applicant",
+      "i18n": "leasing-application.antragsteller",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/kundentyp",
+              "label": "Customer type",
+              "i18n": "leasing-application.antragsteller.kundentyp"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/ansprechpartner",
+              "label": "Contact person",
+              "i18n": "leasing-application.antragsteller.ansprechpartner"
+            }
+          ]
+        },
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/email",
+              "label": "Email",
+              "i18n": "leasing-application.antragsteller.email"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/firma",
+              "label": "Company",
+              "i18n": "leasing-application.antragsteller.firma"
+            }
+          ]
+        },
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/ustIdNr",
+              "label": "VAT ID",
+              "i18n": "leasing-application.antragsteller.ustIdNr"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/antragsteller/properties/geburtsdatum",
+              "label": "Date of birth",
+              "i18n": "leasing-application.antragsteller.geburtsdatum"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/antragsteller/properties/nettoeinkommen",
+          "label": "Monthly net income (EUR)",
+          "i18n": "leasing-application.antragsteller.nettoeinkommen"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Vehicle",
+      "i18n": "leasing-application.fahrzeug",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/fahrzeug/properties/kategorie",
+              "label": "Vehicle category",
+              "i18n": "leasing-application.fahrzeug.kategorie"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/fahrzeug/properties/modell",
+              "label": "Model",
+              "i18n": "leasing-application.fahrzeug.modell"
+            }
+          ]
+        },
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/fahrzeug/properties/zustand",
+              "label": "Condition",
+              "i18n": "leasing-application.fahrzeug.zustand"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/fahrzeug/properties/antrieb",
+              "label": "Drive type",
+              "i18n": "leasing-application.fahrzeug.antrieb"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/fahrzeug/properties/listenpreis",
+          "label": "List price (EUR)",
+          "i18n": "leasing-application.fahrzeug.listenpreis"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Contract",
+      "i18n": "leasing-application.vertrag",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/vertrag/properties/laufzeitMonate",
+              "label": "Term (months)",
+              "i18n": "leasing-application.vertrag.laufzeitMonate"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/vertrag/properties/jahresfahrleistung",
+              "label": "Annual mileage (km)",
+              "i18n": "leasing-application.vertrag.jahresfahrleistung"
+            }
+          ]
+        },
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/vertrag/properties/sonderzahlung",
+              "label": "Down payment (EUR)",
+              "i18n": "leasing-application.vertrag.sonderzahlung"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/vertrag/properties/servicepaket",
+              "label": "Service package",
+              "i18n": "leasing-application.vertrag.servicepaket"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/vertrag/properties/zahlungsweise",
+          "label": "Payment method",
+          "i18n": "leasing-application.vertrag.zahlungsweise"
+        }
+      ]
+    },
+    {
+      "type": "Group",
+      "label": "Collateral",
+      "i18n": "leasing-application.sicherheiten",
+      "elements": [
+        {
+          "type": "HorizontalLayout",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/sicherheiten/properties/bonitaetsnachweis",
+              "label": "Proof of creditworthiness",
+              "i18n": "leasing-application.sicherheiten.bonitaetsnachweis"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/sicherheiten/properties/buergschaft",
+              "label": "Personal guarantee",
+              "i18n": "leasing-application.sicherheiten.buergschaft"
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/sicherheiten/properties/buerge",
+          "label": "Guarantor",
+          "i18n": "leasing-application.sicherheiten.buerge",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "sicherheiten": {
+                    "properties": {
+                      "buergschaft": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "buergschaft"
+                    ]
+                  }
+                },
+                "required": [
+                  "sicherheiten"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/sicherheiten/properties/verwendungszweck",
+          "label": "Intended use",
+          "i18n": "leasing-application.sicherheiten.verwendungszweck",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "fahrzeug": {
+                    "properties": {
+                      "kategorie": {
+                        "enum": [
+                          "Transporter",
+                          "Lkw bis 7,5 t"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kategorie"
+                    ]
+                  }
+                },
+                "required": [
+                  "fahrzeug"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/fahrer",
+      "label": "Authorised drivers",
+      "i18n": "leasing-application.fahrer"
+    }
+  ]
+}

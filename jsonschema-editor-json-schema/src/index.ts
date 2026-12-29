@@ -96,3 +96,4 @@ export {
 export * from "./editor/schema-tree-actions.js";
 export * from "./editor/schema-editor-types.js";
 
+export * from "./rules/index.js";

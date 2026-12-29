@@ -1,3 +1,4 @@
+import type { RuleOverview, RuleWorkbenchRequest } from "@jsonschema-editor/ui-schema/rules";
 import type { Component, InjectionKey, Ref } from "vue";
 import type { SchemaDocument, SchemaNode } from "@jsonschema-editor/json-schema";
 import type { UiElement } from "@jsonschema-editor/ui-schema";
@@ -175,6 +176,8 @@ export interface EditorContext {
   updateUiSchema: (next: UiSchema, manual?: boolean) => void;
   /** When true, schema/UI structure and attributes are visible but not editable. */
   readonly: Ref<boolean>;
+  ruleOverview?: Ref<RuleOverview>;
+  openRules?: (request: RuleWorkbenchRequest) => void;
 }
 
 export type { TypeControlRegistry, TypeMatcher, TypeControlRegistration } from "./type-registry.js";

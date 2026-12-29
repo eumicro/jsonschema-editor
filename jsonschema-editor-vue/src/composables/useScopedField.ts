@@ -12,6 +12,7 @@ import {
   VerticalLayout,
 } from "@jsonschema-editor/ui-schema";
 import { useFormData } from "./useFormData";
+import { readFormRules, useFormRules } from "./useFormRules";
 
 export function useScopedField(
   rootSchema: Ref<SchemaNode>,
@@ -22,11 +23,17 @@ export function useScopedField(
   const formData = useFormData(rootData);
   const scopeValue = computed(() => (typeof scope === "string" ? scope : scope.value));
   const path = computed(() => scopeToPath(scopeValue.value));
-  const fieldSchema = computed(() => {
+  const rules = useFormRules();
+  const baseSchema = computed(() => {
     const resolveRef = document?.value
       ? (ref: string) => document.value!.resolveRef(ref)
       : undefined;
     return resolveSchemaAtScope(rootSchema.value, scopeValue.value, resolveRef);
+  });
+  const fieldSchema = computed(() => {
+    const base = baseSchema.value;
+    const reader = readFormRules(rules);
+    return base && reader ? reader.effectiveSchema(scopeValue.value, base) : base;
   });
 
   const value = computed({

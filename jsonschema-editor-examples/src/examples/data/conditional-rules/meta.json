@@ -1,0 +1,14 @@
+{
+  "label": "Conditional Rules",
+  "tagline": "if/then/else rules for field properties",
+  "description": "Demo of conditional field properties: rules stored as JSON Schema if/then/else make fields required, restrict choices and change limits while the form is filled in.",
+  "category": "Vertrieb & Konfiguration",
+  "visibility": "public",
+  "locales": {
+    "de": {
+      "label": "Bedingte Regeln",
+      "tagline": "if/then/else-Regeln für Feldeigenschaften",
+      "description": "Demo bedingter Feldeigenschaften: Als JSON Schema if/then/else gespeicherte Regeln machen Felder beim Ausfüllen zu Pflichtfeldern, schränken Auswahlwerte ein und ändern Grenzwerte."
+    }
+  }
+}

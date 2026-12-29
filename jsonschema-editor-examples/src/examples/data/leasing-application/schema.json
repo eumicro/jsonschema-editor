@@ -1,0 +1,720 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "title": "Leasing application",
+  "description": "Antrag auf Fahrzeugleasing mit bedingten Vertragsregeln",
+  "required": [
+    "antragsteller",
+    "fahrzeug",
+    "vertrag",
+    "fahrer"
+  ],
+  "properties": {
+    "antragsteller": {
+      "type": "object",
+      "title": "Antragsteller",
+      "properties": {
+        "kundentyp": {
+          "type": "string",
+          "title": "Kundentyp",
+          "description": "Bestimmt Nachweise und Vertragsoptionen",
+          "enum": [
+            "Privatkunde",
+            "Gewerbekunde",
+            "Freiberufler"
+          ]
+        },
+        "ansprechpartner": {
+          "type": "string",
+          "title": "Ansprechpartner",
+          "minLength": 2
+        },
+        "email": {
+          "type": "string",
+          "title": "E-Mail",
+          "format": "email"
+        },
+        "firma": {
+          "type": "string",
+          "title": "Firma"
+        },
+        "ustIdNr": {
+          "type": "string",
+          "title": "USt-IdNr."
+        },
+        "geburtsdatum": {
+          "type": "string",
+          "title": "Geburtsdatum",
+          "format": "date"
+        },
+        "nettoeinkommen": {
+          "type": "number",
+          "title": "Monatliches Nettoeinkommen (EUR)",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kundentyp",
+        "ansprechpartner",
+        "email"
+      ]
+    },
+    "fahrzeug": {
+      "type": "object",
+      "title": "Fahrzeug",
+      "properties": {
+        "kategorie": {
+          "type": "string",
+          "title": "Fahrzeugkategorie",
+          "enum": [
+            "Pkw",
+            "Kombi",
+            "SUV",
+            "Transporter",
+            "Lkw bis 7,5 t"
+          ]
+        },
+        "modell": {
+          "type": "string",
+          "title": "Modell"
+        },
+        "zustand": {
+          "type": "string",
+          "title": "Zustand",
+          "enum": [
+            "Neuwagen",
+            "Jahreswagen",
+            "Gebrauchtwagen"
+          ]
+        },
+        "antrieb": {
+          "type": "string",
+          "title": "Antrieb",
+          "enum": [
+            "Benzin",
+            "Diesel",
+            "Hybrid",
+            "Elektro"
+          ]
+        },
+        "listenpreis": {
+          "type": "number",
+          "title": "Listenpreis (EUR)",
+          "minimum": 8000,
+          "maximum": 250000
+        }
+      },
+      "required": [
+        "kategorie",
+        "modell",
+        "zustand",
+        "antrieb",
+        "listenpreis"
+      ]
+    },
+    "vertrag": {
+      "type": "object",
+      "title": "Vertrag",
+      "properties": {
+        "laufzeitMonate": {
+          "type": "integer",
+          "title": "Laufzeit (Monate)",
+          "enum": [
+            12,
+            24,
+            36,
+            48,
+            60
+          ]
+        },
+        "jahresfahrleistung": {
+          "type": "integer",
+          "title": "Jahresfahrleistung (km)",
+          "minimum": 5000,
+          "maximum": 80000,
+          "multipleOf": 5000
+        },
+        "sonderzahlung": {
+          "type": "number",
+          "title": "Sonderzahlung (EUR)",
+          "minimum": 0,
+          "maximum": 50000
+        },
+        "servicepaket": {
+          "type": "string",
+          "title": "Servicepaket",
+          "enum": [
+            "Basis",
+            "Wartung & Verschleiß",
+            "Full Service",
+            "E-Mobilität"
+          ]
+        },
+        "zahlungsweise": {
+          "type": "string",
+          "title": "Zahlungsweise",
+          "enum": [
+            "SEPA-Lastschrift",
+            "Kreditkarte",
+            "Überweisung auf Rechnung"
+          ]
+        }
+      },
+      "required": [
+        "laufzeitMonate",
+        "jahresfahrleistung",
+        "zahlungsweise"
+      ]
+    },
+    "sicherheiten": {
+      "type": "object",
+      "title": "Sicherheiten",
+      "properties": {
+        "bonitaetsnachweis": {
+          "type": "string",
+          "title": "Bonitätsnachweis",
+          "enum": [
+            "Gehaltsnachweise",
+            "Betriebswirtschaftliche Auswertung",
+            "Jahresabschluss",
+            "Einkommensteuerbescheid"
+          ]
+        },
+        "buergschaft": {
+          "type": "boolean",
+          "title": "Persönliche Bürgschaft"
+        },
+        "buerge": {
+          "type": "string",
+          "title": "Bürge"
+        },
+        "verwendungszweck": {
+          "type": "string",
+          "title": "Verwendungszweck"
+        }
+      }
+    },
+    "fahrer": {
+      "type": "array",
+      "title": "Berechtigte Fahrer",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "title": "Fahrer",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name des Fahrers"
+          },
+          "alter": {
+            "type": "integer",
+            "title": "Alter",
+            "minimum": 18,
+            "maximum": 99
+          },
+          "fuehrerscheinklasse": {
+            "type": "string",
+            "title": "Führerscheinklasse",
+            "enum": [
+              "B",
+              "BE",
+              "C1",
+              "C"
+            ]
+          },
+          "begleitperson": {
+            "type": "string",
+            "title": "Erfahrene Begleitperson",
+            "description": "Pflicht für Fahrer unter 21 Jahren"
+          }
+        },
+        "required": [
+          "name",
+          "alter",
+          "fuehrerscheinklasse"
+        ],
+        "if": {
+          "properties": {
+            "alter": {
+              "exclusiveMaximum": 21
+            }
+          },
+          "required": [
+            "alter"
+          ]
+        },
+        "then": {
+          "required": [
+            "begleitperson"
+          ],
+          "properties": {
+            "fuehrerscheinklasse": {
+              "enum": [
+                "B"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "title": "Gewerblicher Antragsteller",
+      "description": "Gewerbekunden und Freiberufler weisen ihr Unternehmen nach. Privatkunden geben persönliche Einkommensdaten an und können keine Nutzfahrzeuge leasen.",
+      "if": {
+        "properties": {
+          "antragsteller": {
+            "properties": {
+              "kundentyp": {
+                "enum": [
+                  "Gewerbekunde",
+                  "Freiberufler"
+                ]
+              }
+            },
+            "required": [
+              "kundentyp"
+            ]
+          }
+        },
+        "required": [
+          "antragsteller"
+        ]
+      },
+      "then": {
+        "properties": {
+          "antragsteller": {
+            "required": [
+              "firma",
+              "ustIdNr"
+            ],
+            "properties": {
+              "ustIdNr": {
+                "pattern": "^DE[0-9]{9}$"
+              }
+            }
+          },
+          "vertrag": {
+            "properties": {
+              "zahlungsweise": {
+                "enum": [
+                  "SEPA-Lastschrift",
+                  "Überweisung auf Rechnung"
+                ]
+              }
+            }
+          },
+          "sicherheiten": {
+            "properties": {
+              "bonitaetsnachweis": {
+                "enum": [
+                  "Betriebswirtschaftliche Auswertung",
+                  "Jahresabschluss",
+                  "Einkommensteuerbescheid"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "antragsteller": {
+            "required": [
+              "geburtsdatum",
+              "nettoeinkommen"
+            ]
+          },
+          "fahrzeug": {
+            "properties": {
+              "kategorie": {
+                "enum": [
+                  "Pkw",
+                  "Kombi",
+                  "SUV"
+                ]
+              }
+            }
+          },
+          "vertrag": {
+            "properties": {
+              "zahlungsweise": {
+                "enum": [
+                  "SEPA-Lastschrift",
+                  "Kreditkarte"
+                ]
+              },
+              "jahresfahrleistung": {
+                "maximum": 40000
+              }
+            }
+          },
+          "sicherheiten": {
+            "properties": {
+              "bonitaetsnachweis": {
+                "enum": [
+                  "Gehaltsnachweise",
+                  "Einkommensteuerbescheid"
+                ]
+              }
+            }
+          },
+          "fahrer": {
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "title": "Hochwertiges Fahrzeug",
+      "description": "Ab einem Listenpreis von 60.000 EUR verlangt die Leasinggesellschaft eine Sonderzahlung und einen Bonitätsnachweis.",
+      "if": {
+        "properties": {
+          "fahrzeug": {
+            "properties": {
+              "listenpreis": {
+                "minimum": 60000
+              }
+            },
+            "required": [
+              "listenpreis"
+            ]
+          }
+        },
+        "required": [
+          "fahrzeug"
+        ]
+      },
+      "then": {
+        "properties": {
+          "vertrag": {
+            "required": [
+              "sonderzahlung"
+            ],
+            "properties": {
+              "sonderzahlung": {
+                "minimum": 5000
+              }
+            }
+          },
+          "sicherheiten": {
+            "required": [
+              "bonitaetsnachweis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Gebrauchtwagen",
+      "description": "Für Gebrauchtwagen ist die Laufzeit auf höchstens 36 Monate begrenzt.",
+      "if": {
+        "properties": {
+          "fahrzeug": {
+            "properties": {
+              "zustand": {
+                "const": "Gebrauchtwagen"
+              }
+            },
+            "required": [
+              "zustand"
+            ]
+          }
+        },
+        "required": [
+          "fahrzeug"
+        ]
+      },
+      "then": {
+        "properties": {
+          "vertrag": {
+            "properties": {
+              "laufzeitMonate": {
+                "enum": [
+                  12,
+                  24,
+                  36
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Elektrofahrzeug",
+      "description": "Für Elektrofahrzeuge stehen nur passende Servicepakete zur Wahl. Das Paket E-Mobilität gibt es nur für Elektrofahrzeuge.",
+      "if": {
+        "properties": {
+          "fahrzeug": {
+            "properties": {
+              "antrieb": {
+                "const": "Elektro"
+              }
+            },
+            "required": [
+              "antrieb"
+            ]
+          }
+        },
+        "required": [
+          "fahrzeug"
+        ]
+      },
+      "then": {
+        "properties": {
+          "vertrag": {
+            "properties": {
+              "servicepaket": {
+                "enum": [
+                  "Basis",
+                  "E-Mobilität",
+                  "Full Service"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "vertrag": {
+            "properties": {
+              "servicepaket": {
+                "enum": [
+                  "Basis",
+                  "Wartung & Verschleiß",
+                  "Full Service"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Hohe Fahrleistung",
+      "description": "Über 30.000 km im Jahr ist ein Servicepaket Pflicht und die Laufzeit auf 48 Monate begrenzt.",
+      "if": {
+        "properties": {
+          "vertrag": {
+            "properties": {
+              "jahresfahrleistung": {
+                "exclusiveMinimum": 30000
+              }
+            },
+            "required": [
+              "jahresfahrleistung"
+            ]
+          }
+        },
+        "required": [
+          "vertrag"
+        ]
+      },
+      "then": {
+        "properties": {
+          "vertrag": {
+            "required": [
+              "servicepaket"
+            ],
+            "properties": {
+              "laufzeitMonate": {
+                "enum": [
+                  12,
+                  24,
+                  36,
+                  48
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Nutzfahrzeug",
+      "description": "Für Transporter und Lkw muss der Verwendungszweck beschrieben werden.",
+      "if": {
+        "properties": {
+          "fahrzeug": {
+            "properties": {
+              "kategorie": {
+                "enum": [
+                  "Transporter",
+                  "Lkw bis 7,5 t"
+                ]
+              }
+            },
+            "required": [
+              "kategorie"
+            ]
+          }
+        },
+        "required": [
+          "fahrzeug"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sicherheiten": {
+            "required": [
+              "verwendungszweck"
+            ],
+            "properties": {
+              "verwendungszweck": {
+                "minLength": 20
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Erhöhtes Ausfallrisiko",
+      "description": "Privatkunden mit geringem Einkommen oder ohne nennenswerte Sonderzahlung müssen einen Bonitätsnachweis vorlegen.",
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "antragsteller": {
+                "properties": {
+                  "kundentyp": {
+                    "const": "Privatkunde"
+                  }
+                },
+                "required": [
+                  "kundentyp"
+                ]
+              }
+            },
+            "required": [
+              "antragsteller"
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "properties": {
+                  "antragsteller": {
+                    "properties": {
+                      "nettoeinkommen": {
+                        "exclusiveMaximum": 2500
+                      }
+                    },
+                    "required": [
+                      "nettoeinkommen"
+                    ]
+                  }
+                },
+                "required": [
+                  "antragsteller"
+                ]
+              },
+              {
+                "properties": {
+                  "vertrag": {
+                    "properties": {
+                      "sonderzahlung": {
+                        "exclusiveMaximum": 1000
+                      }
+                    },
+                    "required": [
+                      "sonderzahlung"
+                    ]
+                  }
+                },
+                "required": [
+                  "vertrag"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "sicherheiten": {
+            "required": [
+              "bonitaetsnachweis"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Persönliche Bürgschaft",
+      "description": "Wird eine Bürgschaft gestellt, ist der Bürge anzugeben.",
+      "if": {
+        "properties": {
+          "sicherheiten": {
+            "properties": {
+              "buergschaft": {
+                "const": true
+              }
+            },
+            "required": [
+              "buergschaft"
+            ]
+          }
+        },
+        "required": [
+          "sicherheiten"
+        ]
+      },
+      "then": {
+        "properties": {
+          "sicherheiten": {
+            "required": [
+              "buerge"
+            ],
+            "properties": {
+              "buerge": {
+                "minLength": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "antragsteller": {
+        "kundentyp": "Gewerbekunde",
+        "ansprechpartner": "Miriam Keller",
+        "email": "miriam.keller@keller-haustechnik.de",
+        "firma": "Keller Haustechnik GmbH",
+        "ustIdNr": "DE123456789"
+      },
+      "fahrzeug": {
+        "kategorie": "Transporter",
+        "modell": "Ford Transit Custom",
+        "zustand": "Neuwagen",
+        "antrieb": "Diesel",
+        "listenpreis": 48500
+      },
+      "vertrag": {
+        "laufzeitMonate": 48,
+        "jahresfahrleistung": 25000,
+        "sonderzahlung": 3000,
+        "servicepaket": "Wartung & Verschleiß",
+        "zahlungsweise": "SEPA-Lastschrift"
+      },
+      "sicherheiten": {
+        "bonitaetsnachweis": "Jahresabschluss",
+        "buergschaft": false,
+        "verwendungszweck": "Montagefahrzeug für den Kundendienst im Raum Stuttgart"
+      },
+      "fahrer": [
+        {
+          "name": "Miriam Keller",
+          "alter": 41,
+          "fuehrerscheinklasse": "B"
+        }
+      ]
+    }
+  ]
+}

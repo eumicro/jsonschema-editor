@@ -82,6 +82,16 @@ import formatExamplesMeta from "./data/format-examples/meta.json";
 import formatExamplesMessages from "./data/format-examples/messages.json";
 import formatExamplesSchema from "./data/format-examples/schema.json";
 import formatExamplesUi from "./data/format-examples/ui.schema.json";
+import conditionalRulesDefaults from "./data/conditional-rules/defaults.json";
+import conditionalRulesMeta from "./data/conditional-rules/meta.json";
+import conditionalRulesMessages from "./data/conditional-rules/messages.json";
+import conditionalRulesSchema from "./data/conditional-rules/schema.json";
+import conditionalRulesUi from "./data/conditional-rules/ui.schema.json";
+import leasingApplicationDefaults from "./data/leasing-application/defaults.json";
+import leasingApplicationMeta from "./data/leasing-application/meta.json";
+import leasingApplicationMessages from "./data/leasing-application/messages.json";
+import leasingApplicationSchema from "./data/leasing-application/schema.json";
+import leasingApplicationUi from "./data/leasing-application/ui.schema.json";
 
 export type ExampleId =
   | "person-one-of"
@@ -99,7 +109,9 @@ export type ExampleId =
   | "computed-status-qa"
   | "array-list-qa"
   | "file-qa"
-  | "format-examples";
+  | "format-examples"
+  | "conditional-rules"
+  | "leasing-application";
 
 export type ExampleVisibility = "public" | "internal";
 
@@ -303,6 +315,22 @@ export const exampleManifests: ExampleManifest[] = [
     formatExamplesUi as unknown as UiSchemaObject,
     formatExamplesDefaults,
     formatExamplesMessages as ExampleUiMessages,
+  ),
+  manifest(
+    "conditional-rules",
+    conditionalRulesMeta as ExampleMetaSource,
+    conditionalRulesSchema as unknown as JsonSchemaObject,
+    conditionalRulesUi as unknown as UiSchemaObject,
+    conditionalRulesDefaults,
+    conditionalRulesMessages as ExampleUiMessages,
+  ),
+  manifest(
+    "leasing-application",
+    leasingApplicationMeta as ExampleMetaSource,
+    leasingApplicationSchema as unknown as JsonSchemaObject,
+    leasingApplicationUi as unknown as UiSchemaObject,
+    leasingApplicationDefaults,
+    leasingApplicationMessages as ExampleUiMessages,
   ),
 ];
 

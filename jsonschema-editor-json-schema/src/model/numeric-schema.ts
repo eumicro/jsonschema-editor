@@ -105,6 +105,7 @@ export class NumberSchema extends NumericSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new NumberSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     copy._minimum = this._minimum;
     copy._maximum = this._maximum;
     copy._exclusiveMinimum = this._exclusiveMinimum;
@@ -150,6 +151,7 @@ export class IntegerSchema extends NumericSchema {
     const { metadata, customAttributes, typeVariants } = this.cloneBase();
     const copy = new IntegerSchema(undefined, metadata, customAttributes);
     copy.typeVariants = typeVariants;
+    this.copyConditionalTo(copy);
     copy._minimum = this._minimum;
     copy._maximum = this._maximum;
     copy._exclusiveMinimum = this._exclusiveMinimum;

@@ -1,0 +1,14 @@
+{
+  "label": "Vehicle leasing application",
+  "tagline": "Conditional contract rules for private and business customers",
+  "description": "A leasing application whose requirements follow the applicant and the vehicle: customer type decides which documents, payment methods and vehicle categories are allowed, while price, condition, drive type and mileage change down payments, terms and service packages. Each rule is stored as JSON Schema if/then/else and can be edited in the Rules tab.",
+  "category": "Vertrieb & Konfiguration",
+  "visibility": "public",
+  "locales": {
+    "de": {
+      "label": "Fahrzeugleasing-Antrag",
+      "tagline": "Bedingte Vertragsregeln für Privat- und Gewerbekunden",
+      "description": "Ein Leasingantrag, dessen Anforderungen sich nach Antragsteller und Fahrzeug richten: Der Kundentyp bestimmt Nachweise, Zahlungsweisen und zulässige Fahrzeugkategorien, während Preis, Zustand, Antrieb und Fahrleistung Sonderzahlung, Laufzeit und Servicepakete verändern. Jede Regel ist als JSON Schema if/then/else gespeichert und im Reiter Regeln bearbeitbar."
+    }
+  }
+}

@@ -10,6 +10,8 @@ import {
 import type { UiSchema } from "@jsonschema-editor/ui-schema/bridge";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
 import { FormDataProvider } from "../../context/FormDataContext.js";
+import { FormRuleProvider } from "../../context/FormRuleContext.js";
+import { createFormRuleState } from "@jsonschema-editor/ui-schema/rules";
 import {
   FormValidationProvider,
   useFormValidation,
@@ -54,6 +56,8 @@ export interface JsonSchemaFormProps {
   extensions?: JseReactExtension[];
   validation?: boolean;
   validationMode?: FormValidationMode;
+  /** Removes values of fields that are forbidden or only defined in an inactive rule branch. */
+  pruneInactiveRuleValues?: boolean;
   onSubmit?: (payload: { valid: boolean }) => void;
   onValidated?: (payload: { valid: boolean }) => void;
 }
@@ -89,7 +93,9 @@ export const JsonSchemaForm = forwardRef<JsonSchemaFormHandle, JsonSchemaFormPro
               enabled={props.validation !== false}
               mode={props.validationMode ?? "blur"}
             >
-              <JsonSchemaFormBody {...props} ref={ref} />
+              <FormRuleProvider schema={props.schema} data={props.data}>
+                <JsonSchemaFormBody {...props} ref={ref} />
+              </FormRuleProvider>
             </FormValidationProvider>
           </FormDataProvider>
         </RegistriesProvider>
@@ -103,12 +109,18 @@ const JsonSchemaFormBody = forwardRef<JsonSchemaFormHandle, JsonSchemaFormProps>
     const validation = useFormValidation();
     const rootElement = props.uiSchema.root;
 
+    const pruner = useMemo(
+      () => (props.pruneInactiveRuleValues ? createFormRuleState(props.schema) : undefined),
+      [props.pruneInactiveRuleValues, props.schema],
+    );
+
     useEffect(() => {
-      const synced = applyRegisteredFormDataSync(props.schema, props.data);
+      let synced = applyRegisteredFormDataSync(props.schema, props.data);
+      if (pruner) synced = pruner.pruneInactiveValues(synced);
       if (synced !== props.data) {
         props.onDataChange(synced);
       }
-    }, [props.data, props.onDataChange, props.schema]);
+    }, [props.data, props.onDataChange, props.schema, pruner]);
 
     useImperativeHandle(ref, () => ({
       validate: () => validation?.validateAll() ?? true,

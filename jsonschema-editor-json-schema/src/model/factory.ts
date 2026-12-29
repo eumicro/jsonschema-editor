@@ -12,11 +12,15 @@ import { RefSchema } from "./ref-schema.js";
 import { StringSchema } from "./string-schema.js";
 import { UntypedSchema } from "./untyped-schema.js";
 import type { SchemaNode } from "./node.js";
+import { bindConditionalPropertyFactory } from "../rules/conditional-properties.js";
+import { isRuleEntry } from "../rules/fragment.js";
 
 export class SchemaFactory {
   constructor(
     public readonly attributeRegistry: JsonSchemaAttributeRegistry = globalJsonSchemaAttributeRegistry,
-  ) {}
+  ) {
+    bindConditionalPropertyFactory((json) => defaultSchemaFactory.fromJSON(json));
+  }
 
   fromJSON(json: JsonSchemaObject): SchemaNode {
     if (json.$ref) {
@@ -24,6 +28,9 @@ export class SchemaFactory {
     }
 
     if (json.allOf?.length || json.anyOf?.length || json.oneOf?.length) {
+      if (isObjectWithRules(json)) {
+        return ObjectSchema.fromJSON(json.type === undefined ? { ...json, type: "object" } : json, this);
+      }
       return CompositionSchema.fromJSON(json, this);
     }
 
@@ -104,4 +111,10 @@ function resolvePrimaryType(
     return type.find((t) => t !== "null") ?? type[0];
   }
   return type;
+}
+
+function isObjectWithRules(json: JsonSchemaObject): boolean {
+  if (json.anyOf?.length || json.oneOf?.length || !json.allOf?.every(isRuleEntry)) return false;
+  const type = resolvePrimaryType(json.type);
+  return type === "object" || (type === undefined && json.properties !== undefined);
 }
