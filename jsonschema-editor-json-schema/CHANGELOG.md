@@ -1,5 +1,11 @@
 # @jsonschema-editor/json-schema
 
+## 0.4.1
+
+### Patch Changes
+
+- Register built-in schema keyword strategies explicitly so production bundles keep the attribute dialog fields such as enum, default, minimum and maximum.
+
 ## 0.4.0
 
 ### Minor Changes

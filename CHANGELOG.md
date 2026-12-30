@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-30
+
 ### Fixed
 
 - Restore the attribute dialog fields (enum, default, minimum, maximum and others) in production builds by registering the built-in schema keyword strategies explicitly
@@ -505,7 +507,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
-[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.4.1...HEAD
+
+[0.4.1]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.4.1
 
 [0.4.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.4.0
 
