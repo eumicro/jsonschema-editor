@@ -6,7 +6,6 @@ import { updateNodeAtPath } from "./schema-document.js";
 import type { SchemaPath } from "./schema-editor.js";
 import { loadBuiltInFormatPlugins } from "./format-registry.js";
 import { loadBuiltInFormatPreviewStrategies } from "./format-preview-strategy.js";
-import { loadBuiltInSchemaKeywordStrategies } from "./keyword-strategies/builtins.js";
 import {
   globalSchemaKeywordStrategyRegistry,
   type SchemaKeywordStrategyRegistry,
@@ -16,7 +15,6 @@ import type {
   SchemaKeywordContext,
 } from "./keyword-strategies/schema-keyword-strategy.js";
 
-loadBuiltInSchemaKeywordStrategies();
 loadBuiltInFormatPlugins();
 loadBuiltInFormatPreviewStrategies();
 
@@ -33,7 +31,6 @@ export function resolveSchemaKeywordStrategies(
   context: SchemaKeywordContext,
   registry: SchemaKeywordStrategyRegistry = globalSchemaKeywordStrategyRegistry,
 ): ResolvedSchemaKeyword[] {
-  loadBuiltInSchemaKeywordStrategies();
   return registry.resolve(context);
 }
 

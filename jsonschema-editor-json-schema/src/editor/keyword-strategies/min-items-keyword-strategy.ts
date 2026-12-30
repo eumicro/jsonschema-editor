@@ -3,7 +3,6 @@ import {
   readOptionalNumber,
   writeOptionalNumber,
 } from "./keyword-strategy-helpers.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -32,5 +31,3 @@ export class MinItemsKeywordStrategy extends SchemaKeywordStrategyBase {
     }
   }
 }
-
-registerSchemaKeywordStrategy(new MinItemsKeywordStrategy());

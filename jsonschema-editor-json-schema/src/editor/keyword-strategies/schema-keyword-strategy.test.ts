@@ -7,9 +7,11 @@ import {
   resolveSchemaKeywordStrategies,
   setSchemaAttributeValue,
 } from "../schema-attributes.js";
+import { BUILT_IN_SCHEMA_KEYWORD_STRATEGIES } from "./builtins.js";
 import {
   globalSchemaKeywordStrategyRegistry,
   registerSchemaKeywordStrategy,
+  SchemaKeywordStrategyRegistry,
 } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
@@ -39,6 +41,15 @@ class UnitKeywordStrategy extends SchemaKeywordStrategyBase {
 }
 
 describe("schema keyword strategies", () => {
+  it("registers every built-in strategy once on the global registry", () => {
+    const keywords = globalSchemaKeywordStrategyRegistry.list().map((strategy) => strategy.keyword);
+    expect(keywords).toHaveLength(BUILT_IN_SCHEMA_KEYWORD_STRATEGIES.length);
+    expect(new Set(keywords).size).toBe(keywords.length);
+    expect(keywords).toEqual(expect.arrayContaining(["enum", "default", "minimum", "maximum"]));
+    expect(new SchemaKeywordStrategyRegistry().list()).toEqual([]);
+  });
+
+
   it("lists string keywords through strategies", () => {
     const text = new StringSchema();
     const names = listSchemaAttributeFields(text).map((field) => field.name);

@@ -1,5 +1,6 @@
 import { applyCustomAttributeWithComposition } from "../../attribute-composition.js";
 import { globalJsonSchemaAttributeRegistry } from "../../attribute-registry.js";
+import { BUILT_IN_SCHEMA_KEYWORD_STRATEGIES } from "./builtins.js";
 import {
   SCHEMA_KEYWORD_GROUP_ORDER,
   type ResolvedSchemaKeyword,
@@ -8,7 +9,15 @@ import {
 } from "./schema-keyword-strategy.js";
 
 export class SchemaKeywordStrategyRegistry {
-  private strategies: SchemaKeywordStrategy[] = [];
+  private entries: SchemaKeywordStrategy[] = [];
+
+  private get strategies(): SchemaKeywordStrategy[] {
+    if (this === globalSchemaKeywordStrategyRegistry && !builtInsLoaded) {
+      builtInsLoaded = true;
+      this.entries = BUILT_IN_SCHEMA_KEYWORD_STRATEGIES.map((Strategy) => new Strategy());
+    }
+    return this.entries;
+  }
 
   register(strategy: SchemaKeywordStrategy): this {
     this.strategies.push(strategy);
@@ -17,12 +26,12 @@ export class SchemaKeywordStrategyRegistry {
 
   unregister(keyword: string, priority?: number): boolean {
     const before = this.strategies.length;
-    this.strategies = this.strategies.filter((strategy) => {
+    this.entries = this.strategies.filter((strategy) => {
       if (strategy.keyword !== keyword) return true;
       if (priority !== undefined && strategy.priority !== priority) return true;
       return false;
     });
-    return this.strategies.length < before;
+    return this.entries.length < before;
   }
 
   list(): readonly SchemaKeywordStrategy[] {
@@ -150,6 +159,8 @@ function compareResolvedKeywords(a: ResolvedSchemaKeyword, b: ResolvedSchemaKeyw
   if (a.priority !== b.priority) return b.priority - a.priority;
   return a.order - b.order;
 }
+
+let builtInsLoaded = false;
 
 export const globalSchemaKeywordStrategyRegistry = new SchemaKeywordStrategyRegistry();
 

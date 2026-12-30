@@ -3,7 +3,6 @@ import {
   parentObjectFromContext,
   propertyNameFromContext,
 } from "./keyword-strategy-helpers.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -30,5 +29,3 @@ export class PropertyNameKeywordStrategy extends SchemaKeywordStrategyBase {
     // Renaming stays in the dialog because it updates document paths.
   }
 }
-
-registerSchemaKeywordStrategy(new PropertyNameKeywordStrategy());

@@ -1,4 +1,3 @@
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -23,5 +22,3 @@ export class ConstKeywordStrategy extends SchemaKeywordStrategyBase {
     context.node.constValue = value === "" ? undefined : value;
   }
 }
-
-registerSchemaKeywordStrategy(new ConstKeywordStrategy());

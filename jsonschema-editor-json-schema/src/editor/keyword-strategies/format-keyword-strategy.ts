@@ -2,7 +2,6 @@ import {
   isStringNode,
   writeOptionalString,
 } from "./keyword-strategy-helpers.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -43,5 +42,3 @@ export class FormatKeywordStrategy extends SchemaKeywordStrategyBase {
     }
   }
 }
-
-registerSchemaKeywordStrategy(new FormatKeywordStrategy());

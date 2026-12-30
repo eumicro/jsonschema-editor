@@ -3,7 +3,6 @@ import {
   parentObjectFromContext,
   propertyNameFromContext,
 } from "./keyword-strategy-helpers.js";
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -32,5 +31,3 @@ export class RequiredKeywordStrategy extends SchemaKeywordStrategyBase {
     // Required lives on the parent object and is written by the dialog.
   }
 }
-
-registerSchemaKeywordStrategy(new RequiredKeywordStrategy());

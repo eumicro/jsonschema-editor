@@ -1,4 +1,3 @@
-import { registerSchemaKeywordStrategy } from "./schema-keyword-registry.js";
 import {
   SchemaKeywordStrategyBase,
   type SchemaKeywordContext,
@@ -23,5 +22,3 @@ export class EnumKeywordStrategy extends SchemaKeywordStrategyBase {
     context.node.enumValues = Array.isArray(value) ? value : undefined;
   }
 }
-
-registerSchemaKeywordStrategy(new EnumKeywordStrategy());
