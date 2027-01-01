@@ -1,6 +1,6 @@
 {
   "name": "@jsonschema-editor/vue",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "JSON Schema form editor and fillable form for Vue 3",
   "type": "module",
   "license": "MIT",

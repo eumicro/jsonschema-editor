@@ -14,6 +14,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2027-01-01
+
+### Added
+
+- Array item types can be chosen from existing `$defs` in the Vue and React schema editors
+- Each reuse of an object definition gets its own layout; arrays with object items get `options.detail` from the resolved item schema
+- `setArrayItemsRefInDocument` sets array `items` to a `$ref`
+- Optional `$ref` resolver on `createDefaultItemValue`
+
+### Changed
+
+- Array entry titles stay numbered unless `options.elementLabelProp` is set
+
+### Removed
+
+- Built-in `relation-reference` type and `x-relation-reference` / `x-relation-snapshot` APIs from the published packages; hosts that need them must register the type themselves
+
+### Fixed
+
+- UI sync keeps reused `$ref` definitions editable and renders their form fields
+- New array entries with `$ref` object items start from the resolved object default instead of `null`
+
 ## [0.4.1] - 2026-12-30
 
 ### Fixed
@@ -507,7 +529,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 
 
-[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/eumicro/jsonschema-editor/compare/v0.5.0...HEAD
+
+[0.5.0]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.5.0
 
 [0.4.1]: https://github.com/eumicro/jsonschema-editor/releases/tag/v0.4.1
 
