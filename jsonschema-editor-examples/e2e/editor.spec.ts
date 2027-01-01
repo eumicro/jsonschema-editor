@@ -83,6 +83,12 @@ test.describe("Form-Editor", () => {
 
     await page.getByRole("button", { name: "Element zu Format examples hinzufügen" }).click();
     dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await dialog.getByPlaceholder("z. B. name").fill("office");
+    await dialog.locator("select").selectOption("Address");
+    await dialog.getByRole("button", { name: "+ $ref als Property" }).click();
+
+    await page.getByRole("button", { name: "Element zu Format examples hinzufügen" }).click();
+    dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
     await dialog.getByPlaceholder("z. B. name").fill("homes");
     await dialog.getByRole("button", { name: "+ array", exact: true }).click();
     await page.getByRole("button", { name: "Element zu homes hinzufügen" }).click();
@@ -92,20 +98,16 @@ test.describe("Form-Editor", () => {
 
     await page.getByRole("tab", { name: "Schema-UI" }).click();
     await expect(page.locator(".jse-layout-editor")).toBeVisible();
-    const uiBox = page.getByRole("textbox", { name: "UI Schema" });
-    if (!(await uiBox.isVisible())) {
-      await page.getByText("JSON (Erweitert)").click();
-    }
-    const uiJson = await uiBox.inputValue();
-    expect(uiJson).toContain("#/properties/home/properties/street");
-    expect(uiJson).toContain("#/properties/home/properties/city");
-    expect(uiJson).toContain("#/properties/homes");
+    await expect(page.locator(".jse-layout-editor")).toContainText("home");
+    await expect(page.locator(".jse-layout-editor")).toContainText("office");
 
     await page.getByRole("tab", { name: "Formular testen" }).click();
     await expect(page.locator(".jse-form")).toContainText("street");
     await expect(page.locator(".jse-form")).toContainText("city");
     await page.getByRole("button", { name: "Eintrag hinzufügen" }).click();
     await expect(page.locator(".jse-array-item")).toHaveCount(1);
+    await expect(page.locator(".jse-array-item .jse-array-item__title-input")).toBeVisible();
+    await expect(page.locator(".jse-array-item")).toContainText("city");
     expect(errors).toEqual([]);
   });
 

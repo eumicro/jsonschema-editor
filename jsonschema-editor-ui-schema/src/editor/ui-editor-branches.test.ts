@@ -107,7 +107,8 @@ describe("ui editor remaining branches", () => {
     expect(ensureControlDetailLayout(root, [0])).toBe(root);
 
     root = insertUiElement(root, [2, "detail"], new Control("#/properties/label", "Label")) as VerticalLayout;
-    expect(listUiChildren(getUiElementAt(root, [2]), [2])).toEqual([
+    expect(listUiChildren(getUiElementAt(root, [2]), [2])).toEqual([[2, "detail"]]);
+    expect(listUiChildren(getUiElementAt(root, [2, "detail"]), [2, "detail"])).toEqual([
       [2, "detail", 0],
       [2, "detail", 1],
     ]);

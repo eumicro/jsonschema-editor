@@ -7,6 +7,7 @@ import {
   JsonSchemaAttributeRegistry,
   ObjectSchema,
   NumberSchema,
+  RefSchema,
   StringSchema,
   UntypedSchema,
   schemaFromJSON,
@@ -162,6 +163,13 @@ describe("SchemaNode", () => {
     expect(list.canRemoveItem(0)).toBe(false);
     expect(list.canAddItem(5)).toBe(false);
     expect(list.createDefaultItemValue()).toEqual({ bezeichnung: "", betrag: 0 });
+
+    const referenced = new ArraySchema();
+    referenced.setItems(new RefSchema("#/$defs/Position"));
+    expect(referenced.createDefaultItemValue()).toBeNull();
+    expect(
+      referenced.createDefaultItemValue(0, (ref) => (ref === "#/$defs/Position" ? position : undefined)),
+    ).toEqual({ bezeichnung: "", betrag: 0 });
     expect(list.createDefaultValue()).toHaveLength(1);
     expect(list.resolvePath(["0"])?.nodeKind).toBe("object");
     expect(list.resolvePath(["0", "betrag"])?.nodeKind).toBe("number");

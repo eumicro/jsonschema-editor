@@ -69,10 +69,24 @@ export function ArrayFormField(props: ArrayFormFieldProps) {
   }, [detail, labelProp]);
 
   useEffect(() => {
-    if (arraySchema && !Array.isArray(items)) {
+    if (!arraySchema) return;
+    if (!Array.isArray(items)) {
       setItems([]);
+      return;
     }
-  }, [arraySchema, items, setItems]);
+    const resolveRef = (ref: string) => document?.resolveRef(ref);
+    let changed = false;
+    const next = items.map((item, index) => {
+      if (item !== null && item !== undefined) return item;
+      const itemSchema = arraySchema.resolveItemSchema(index);
+      if (!itemSchema || !document || document.resolveNode(itemSchema).nodeKind !== "object") {
+        return item;
+      }
+      changed = true;
+      return arraySchema.createDefaultItemValue(index, resolveRef);
+    });
+    if (changed) setItems(next);
+  }, [arraySchema, document, items, setItems]);
 
   if (!arraySchema?.supportsDynamicItems() || isSchemaFieldHidden(fieldSchema)) return null;
 
@@ -95,7 +109,10 @@ export function ArrayFormField(props: ArrayFormFieldProps) {
 
   function addItem() {
     if (!arraySchema || !canAdd) return;
-    setItems([...items, arraySchema.createDefaultItemValue(items.length)]);
+    setItems([
+      ...items,
+      arraySchema.createDefaultItemValue(items.length, (ref) => document?.resolveRef(ref)),
+    ]);
   }
 
   function removeItem(index: number) {

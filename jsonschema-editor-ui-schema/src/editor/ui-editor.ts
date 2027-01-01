@@ -523,7 +523,8 @@ export function listUiChildren(element: UiElement, path: UiPath): UiPath[] {
     return element.elements.map((_, index) => [...path, index]);
   }
   if (element instanceof Control && element.detail && isLayoutElement(element.detail)) {
-    return element.detail.elements.map((_, index) => [...path, "detail", index]);
+    // Show the detail layout itself so its kind can be changed in the layout editor.
+    return [[...path, "detail"]];
   }
   return [];
 }

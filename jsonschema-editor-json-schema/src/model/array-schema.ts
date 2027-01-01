@@ -5,6 +5,25 @@ import type { SchemaFactory } from "./factory.js";
 import { CompositeSchema, SchemaNode } from "./node.js";
 import { SchemaMetadata } from "./metadata.js";
 import type { SchemaVisitor } from "./visitor.js";
+import { RefSchema } from "./ref-schema.js";
+
+/** Resolves a local `$ref` while creating default instance values. */
+export type ArrayItemRefResolver = (ref: string) => SchemaNode | undefined;
+
+function resolveItemSchemaNode(
+  node: SchemaNode,
+  resolveRef?: ArrayItemRefResolver,
+): SchemaNode {
+  let current = node;
+  const seen = new Set<SchemaNode>();
+  while (current instanceof RefSchema && resolveRef && !seen.has(current)) {
+    seen.add(current);
+    const next = resolveRef(current.ref);
+    if (!next || next === current) break;
+    current = next;
+  }
+  return current;
+}
 
 export type ArrayTupleKeyword = "prefixItems" | "items";
 export type ArrayItemsMode = "none" | "homogeneous" | "tuple";
@@ -137,11 +156,12 @@ export class ArraySchema extends CompositeSchema {
   }
 
   /** Default JSON value for a newly appended list entry. */
-  createDefaultItemValue(index = 0): unknown {
-    const itemSchema = this.resolveItemSchema(index);
-    if (!itemSchema) {
+  createDefaultItemValue(index = 0, resolveRef?: ArrayItemRefResolver): unknown {
+    const unresolved = this.resolveItemSchema(index);
+    if (!unresolved) {
       throw new Error("Array has no item schema.");
     }
+    const itemSchema = resolveItemSchemaNode(unresolved, resolveRef);
     if (itemSchema.defaultValue !== undefined) return itemSchema.defaultValue;
     if (itemSchema.constValue !== undefined) return itemSchema.constValue;
     return itemSchema.createDefaultValue();
