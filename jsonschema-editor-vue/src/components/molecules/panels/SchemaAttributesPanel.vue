@@ -41,6 +41,7 @@ const {
   isRequired,
   showItemsTypeControl,
   itemsTypeKind,
+  itemsDefName,
   showBulkFieldActions,
   commitPropertyRename,
   readAttribute,
@@ -48,6 +49,7 @@ const {
   setRequired,
   commitRefChange,
   setItemsType,
+  setItemsDef,
   applyBulkFieldAttribute,
 } = useSchemaAttributesPanel(toRef(props, "document"), toRef(props, "selectedPath"), emit);
 
@@ -166,7 +168,14 @@ const showStructureGroup = computed(
     <fieldset v-if="showStructureGroup" class="jse-attributes-group">
       <legend>{{ t("schemaAttributes.group.structure") }}</legend>
       <JseFormField v-if="showItemsTypeControl && !readonly" :label="t('schemaAttributes.itemsType')">
-        <ArrayItemsTypeControl compact :current-kind="itemsTypeKind" @select="setItemsType" />
+        <ArrayItemsTypeControl
+          compact
+          :current-kind="itemsTypeKind"
+          :current-def-name="itemsDefName"
+          :available-defs="availableDefs"
+          @select="setItemsType"
+          @select-def="setItemsDef"
+        />
       </JseFormField>
     </fieldset>
 

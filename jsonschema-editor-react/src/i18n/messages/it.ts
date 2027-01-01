@@ -141,6 +141,8 @@ export const itMessages = {
   "arrayItems.primitive": "Primitivo:",
   "arrayItems.stringFormat": "Stringa (format):",
   "arrayItems.structure": "Struttura:",
+  "arrayItems.definitions": "Definizioni:",
+  "arrayItems.refAsItems": "+ $ref come items",
   "arrayItems.note": "Per object o array continuare la modifica sotto «items» nell’albero.",
   "arrayList.empty": "Nessuna voce ancora.",
   "arrayList.itemTitle": "Voce {index}",

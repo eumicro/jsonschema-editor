@@ -135,6 +135,8 @@ export const jaMessages = {
   "arrayItems.primitive": "プリミティブ:",
   "arrayItems.stringFormat": "文字列 (format):",
   "arrayItems.structure": "構造:",
+  "arrayItems.definitions": "定義:",
+  "arrayItems.refAsItems": "+ items として $ref",
   "arrayItems.note": "object または array の場合は、ツリーの「items」で編集を続けます。",
   "arrayList.empty": "まだエントリがありません。",
   "arrayList.itemTitle": "エントリ {index}",

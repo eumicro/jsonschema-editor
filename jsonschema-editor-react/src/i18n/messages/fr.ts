@@ -141,6 +141,8 @@ export const frMessages = {
   "arrayItems.primitive": "Primitif :",
   "arrayItems.stringFormat": "Chaîne (format) :",
   "arrayItems.structure": "Structure :",
+  "arrayItems.definitions": "Définitions :",
+  "arrayItems.refAsItems": "+ $ref comme items",
   "arrayItems.note": "Pour object ou array, continuez l’édition sous « items » dans l’arbre.",
   "arrayList.empty": "Aucune entrée pour le moment.",
   "arrayList.itemTitle": "Entrée {index}",

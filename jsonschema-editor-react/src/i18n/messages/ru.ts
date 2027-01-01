@@ -140,6 +140,8 @@ export const ruMessages = {
   "arrayItems.primitive": "Примитив:",
   "arrayItems.stringFormat": "Строка (format):",
   "arrayItems.structure": "Структура:",
+  "arrayItems.definitions": "Определения:",
+  "arrayItems.refAsItems": "+ $ref как items",
   "arrayItems.note": "Для object или array продолжайте редактирование под «items» в дереве.",
   "arrayList.empty": "Пока нет записей.",
   "arrayList.itemTitle": "Запись {index}",

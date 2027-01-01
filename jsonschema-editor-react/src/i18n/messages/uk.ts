@@ -139,6 +139,8 @@ export const ukMessages = {
   "arrayItems.primitive": "Примітив:",
   "arrayItems.stringFormat": "Рядок (format):",
   "arrayItems.structure": "Структура:",
+  "arrayItems.definitions": "Визначення:",
+  "arrayItems.refAsItems": "+ $ref як items",
   "arrayItems.note": "Для object або array продовжуйте редагування під «items» у дереві.",
   "arrayList.empty": "Ще немає записів.",
   "arrayList.itemTitle": "Запис {index}",

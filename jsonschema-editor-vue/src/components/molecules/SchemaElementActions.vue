@@ -5,6 +5,8 @@ import {
   ArraySchema,
   CompositionSchema,
   ObjectSchema,
+  RefSchema,
+  parseDefRef,
 } from "@jsonschema-editor/json-schema";
 import ArrayItemsTypeControl from "./ArrayItemsTypeControl.vue";
 import JseButton from "../atoms/JseButton.vue";
@@ -22,6 +24,7 @@ import {
   getDocumentNodeLabel,
   tryGetNodeAtPath,
   setArrayItemsInDocument,
+  setArrayItemsRefInDocument,
   setPropertyKindInDocument,
   suggestDefName,
 } from "../../utils/schema-document";
@@ -78,6 +81,12 @@ const isArray = computed(() => targetNode.value instanceof ArraySchema);
 const arrayItemsKind = computed(() =>
   isArray.value ? getArrayItemsKind(targetNode.value as ArraySchema) : undefined,
 );
+const arrayItemsDefName = computed(() => {
+  if (!isArray.value) return undefined;
+  const items = (targetNode.value as ArraySchema).items;
+  if (!(items instanceof RefSchema)) return undefined;
+  return parseDefRef(items.ref)?.name;
+});
 const canChangeKind = computed(
   () =>
     props.targetPath.length > 0 &&
@@ -191,6 +200,14 @@ function setItems(kind: string) {
   if (close) emit("done");
 }
 
+function setItemsFromDef(defName: string) {
+  const next = setArrayItemsRefInDocument(props.document, props.targetPath, defName);
+  if (next === props.document) return;
+  emit("update:document", next);
+  emit("items-set", props.targetPath, "$ref");
+  emit("done");
+}
+
 function changeKind(kind: string) {
   patch(setPropertyKindInDocument(props.document, props.targetPath, kind));
 }
@@ -284,7 +301,13 @@ function changeKind(kind: string) {
 
     <div v-if="isArray" class="jse-element-actions__section">
       <span class="jse-structure-editor__hint">{{ t("elementActions.setItemsType") }}</span>
-      <ArrayItemsTypeControl :current-kind="arrayItemsKind" @select="setItems" />
+      <ArrayItemsTypeControl
+        :current-kind="arrayItemsKind"
+        :current-def-name="arrayItemsDefName"
+        :available-defs="availableDefs"
+        @select="setItems"
+        @select-def="setItemsFromDef"
+      />
     </div>
 
     <div v-if="canChangeKind" class="jse-element-actions__section">

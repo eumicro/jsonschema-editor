@@ -445,6 +445,14 @@ describe("Field flag extensions", () => {
   });
 });
 
+describe("relation attributes", () => {
+  it("does not register domain-specific x-relation attributes", () => {
+    const registry = createExtensionsRegistry();
+    expect(registry.isRegistered("x-relation-reference")).toBe(false);
+    expect(registry.isRegistered("x-relation-snapshot")).toBe(false);
+  });
+});
+
 describe("AJV integration", () => {
   it("validates format fragments with registerAjvFormats", async () => {
     const ajv = await registerAjvFormats(new Ajv({ allErrors: true, strict: false }));

@@ -34,6 +34,11 @@ function pathsOverlap(deletedPath: SchemaPath, targetPath: SchemaPath): boolean 
   return deletedPath.every((segment, index) => segment === targetPath[index]);
 }
 
+/** `$defs` is an editor container, not a schema node, but it is a valid add target. */
+function isAddDialogPath(document: SchemaDocument, path: SchemaPath): boolean {
+  return isDefsContainerPath(path) || isValidDocumentPath(document, path);
+}
+
 export function SchemaStructureEditor({
   document,
   selectedPath,
@@ -63,7 +68,7 @@ export function SchemaStructureEditor({
       setAttributesDialogOpen(false);
       setAttributesTargetPath([]);
     }
-    if (!isValidDocumentPath(document, addTargetPath)) {
+    if (!isAddDialogPath(document, addTargetPath)) {
       setAddDialogOpen(false);
       setAddTargetPath([]);
     }

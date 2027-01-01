@@ -135,6 +135,8 @@ export const zhMessages = {
   "arrayItems.primitive": "基本类型：",
   "arrayItems.stringFormat": "字符串（format）：",
   "arrayItems.structure": "结构：",
+  "arrayItems.definitions": "定义：",
+  "arrayItems.refAsItems": "+ 作为 items 的 $ref",
   "arrayItems.note": "对于 object 或 array，请在树中的“items”下继续编辑。",
   "arrayList.empty": "暂无条目。",
   "arrayList.itemTitle": "条目 {index}",

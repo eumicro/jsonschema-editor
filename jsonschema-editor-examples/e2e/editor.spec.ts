@@ -32,6 +32,83 @@ test.describe("Form-Editor", () => {
     await expect(panel).toHaveCount(0);
   });
 
+  test("Array-Items-Typ aus vorhandener Definition wählen", async ({ page }) => {
+    await page.getByRole("button", { name: "Ausklappen", exact: true }).first().click();
+    const menschDef = page.getByRole("treeitem", { name: /object Mensch/ });
+    await menschDef.getByRole("button", { name: "Element zu Mensch hinzufügen" }).click();
+
+    const addDialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await addDialog.getByPlaceholder("z. B. name").fill("freunde");
+    await addDialog.getByRole("button", { name: "+ array", exact: true }).click();
+    await expect(addDialog).toHaveCount(0);
+
+    await menschDef.getByRole("button", { name: "Element zu freunde hinzufügen" }).click();
+    const itemsDialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await expect(itemsDialog).toBeVisible();
+    await expect(itemsDialog.getByText("Definitionen:")).toBeVisible();
+    await itemsDialog.locator("select").selectOption("Mensch");
+    await itemsDialog.getByRole("button", { name: "+ $ref als Items" }).click();
+    await expect(itemsDialog).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Attribute von items bearbeiten" }).click();
+    const attrs = page.getByRole("dialog", { name: /Attribute – items/ });
+    await expect(attrs).toBeVisible();
+    await expect(attrs.getByLabel("Referenz ($ref)")).toHaveValue("Mensch");
+    await page.getByRole("button", { name: "Schließen" }).click();
+  });
+
+  test("mehrfach verwendete Definition: UI-Schema und Formular bleiben nutzbar", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+
+    await selectExample(page, "format-examples");
+    await openEditorMode(page);
+
+    await page.getByRole("button", { name: "Definition hinzufügen" }).click();
+    let dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await dialog.getByPlaceholder("z. B. Person").fill("Address");
+    await dialog.getByRole("button", { name: "+ object", exact: true }).click();
+    for (const field of ["street", "city"]) {
+      await page.getByRole("button", { name: "Element zu Address hinzufügen" }).click();
+      dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+      await dialog.getByPlaceholder("z. B. name").fill(field);
+      await dialog.getByRole("button", { name: "+ string", exact: true }).click();
+    }
+
+    await page.getByRole("button", { name: "Element zu Format examples hinzufügen" }).click();
+    dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await dialog.getByPlaceholder("z. B. name").fill("home");
+    await dialog.locator("select").selectOption("Address");
+    await dialog.getByRole("button", { name: "+ $ref als Property" }).click();
+
+    await page.getByRole("button", { name: "Element zu Format examples hinzufügen" }).click();
+    dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await dialog.getByPlaceholder("z. B. name").fill("homes");
+    await dialog.getByRole("button", { name: "+ array", exact: true }).click();
+    await page.getByRole("button", { name: "Element zu homes hinzufügen" }).click();
+    dialog = page.getByRole("dialog", { name: "Element hinzufügen" });
+    await dialog.locator("select").selectOption("Address");
+    await dialog.getByRole("button", { name: "+ $ref als Items" }).click();
+
+    await page.getByRole("tab", { name: "Schema-UI" }).click();
+    await expect(page.locator(".jse-layout-editor")).toBeVisible();
+    const uiBox = page.getByRole("textbox", { name: "UI Schema" });
+    if (!(await uiBox.isVisible())) {
+      await page.getByText("JSON (Erweitert)").click();
+    }
+    const uiJson = await uiBox.inputValue();
+    expect(uiJson).toContain("#/properties/home/properties/street");
+    expect(uiJson).toContain("#/properties/home/properties/city");
+    expect(uiJson).toContain("#/properties/homes");
+
+    await page.getByRole("tab", { name: "Formular testen" }).click();
+    await expect(page.locator(".jse-form")).toContainText("street");
+    await expect(page.locator(".jse-form")).toContainText("city");
+    await page.getByRole("button", { name: "Eintrag hinzufügen" }).click();
+    await expect(page.locator(".jse-array-item")).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
   test("oneOf-$ref-Knoten auswählbar ohne Fehler", async ({ page }) => {
     await page.getByRole("button", { name: "Attribute von oneOf[0] bearbeiten" }).click();
     await expect(page.locator(".jse-floating-panel")).toBeVisible();

@@ -334,6 +334,20 @@ export function setArrayItemsInDocument(
   return replaceInDocument(document, arrayPath, next);
 }
 
+/** Sets homogeneous array items to a `$ref` of an existing definition. */
+export function setArrayItemsRefInDocument(
+  document: SchemaDocument,
+  arrayPath: SchemaPath,
+  defName: string,
+): SchemaDocument {
+  if (!document.hasDef(defName)) return document;
+  const array = getNodeAtPath(document, arrayPath);
+  if (!(array instanceof ArraySchema)) throw new Error("Kein Array");
+  const next = array.clone() as ArraySchema;
+  next.setItems(new RefSchema(buildDefRef(defName, document.defsKey)));
+  return replaceInDocument(document, arrayPath, next);
+}
+
 export function updateNodeAtPath(
   document: SchemaDocument,
   path: SchemaPath,

@@ -53,15 +53,19 @@ export function collectControlScopesFromUi(root: UiElement): string[] {
   return scopes;
 }
 
-function walkUi(element: UiElement, visit: (element: UiElement) => void): void {
+function walkUi(
+  element: UiElement,
+  visit: (element: UiElement) => void,
+  includeDetail = true,
+): void {
   visit(element);
-  if (element.elementKind === "Control") {
+  if (includeDetail && element.elementKind === "Control") {
     const detail = (element as Control).detail;
-    if (detail) walkUi(detail, visit);
+    if (detail) walkUi(detail, visit, includeDetail);
   }
   if (!isLayoutElement(element)) return;
   for (const child of element.elements) {
-    walkUi(child, visit);
+    walkUi(child, visit, includeDetail);
   }
 }
 
@@ -122,14 +126,40 @@ function findControlPathByScope(root: UiElement, scope: string, path: UiPath = [
 
 function findControlsWithParentScope(root: UiElement, parentScope: string): Control[] {
   const controls: Control[] = [];
+  // Detail scopes are relative to an array item / object and must not steer root insertions.
   walkUi(root, (element) => {
     if (element.elementKind !== "Control") return;
     const control = element as Control;
     if (parentScopeOf(control.scope) === parentScope) {
       controls.push(control);
     }
-  });
+  }, false);
   return controls.sort((a, b) => a.scope.localeCompare(b.scope));
+}
+
+/** Categorization accepts only Category children; Controls belong in the last Category. */
+function insertIntoCategorization(
+  root: UiElement,
+  categorizationPath: UiPath,
+  control: Control,
+  label: string,
+  createSection: boolean,
+): UiElement {
+  const categorization = getUiElementAt(root, categorizationPath);
+  if (!(categorization instanceof Categorization)) return root;
+  if (createSection || categorization.elements.length === 0) {
+    const category = new Category(label);
+    category.addChild(control);
+    return insertUiElement(root, categorizationPath, category);
+  }
+  const categoryPath = [...categorizationPath, categorization.elements.length - 1];
+  const category = getUiElementAt(root, categoryPath);
+  if (category instanceof Category) {
+    return insertUiElement(root, categoryPath, control);
+  }
+  const fallback = new Category(label);
+  fallback.addChild(control);
+  return insertUiElement(root, categorizationPath, fallback);
 }
 
 function insertControlIntoContainer(
@@ -151,19 +181,25 @@ function insertControlIntoContainer(
     }
     const stepPath = [...containerPath, container.elements.length - 1];
     const step = getUiElementAt(root, stepPath);
-    if (isLayoutElement(step) && step.elements.length > 0 && isLayoutElement(step.elements[step.elements.length - 1])) {
-      return insertUiElement(root, [...stepPath, step.elements.length - 1], control);
+    if (isLayoutElement(step) && step.elements.length > 0) {
+      const lastIndex = step.elements.length - 1;
+      const last = step.elements[lastIndex];
+      const lastPath = [...stepPath, lastIndex];
+      if (last instanceof Categorization) {
+        return insertIntoCategorization(root, lastPath, control, label, false);
+      }
+      if (isLayoutElement(last) && !(last instanceof Category)) {
+        return insertUiElement(root, lastPath, control);
+      }
+      if (last instanceof Category) {
+        return insertUiElement(root, lastPath, control);
+      }
     }
     return insertUiElement(root, stepPath, control);
   }
 
   if (container instanceof Categorization) {
-    if (createSection || container.elements.length === 0) {
-      const category = new Category(label);
-      category.addChild(control);
-      return insertUiElement(root, containerPath, category);
-    }
-    return insertUiElement(root, [...containerPath, container.elements.length - 1], control);
+    return insertIntoCategorization(root, containerPath, control, label, createSection);
   }
 
   if (isLayoutElement(container)) {
@@ -221,7 +257,14 @@ export function insertControlForScope(
 export function syncUiSchemaWithSchema(document: SchemaDocument, uiRoot: UiElement): UiElement {
   const resolveRef = (ref: string) => document.resolveRef(ref);
   const required = collectRequiredControlScopes(document.root, "#", resolveRef);
-  const existing = new Set(collectControlScopesFromUi(uiRoot));
+  const existing = new Set<string>();
+  walkUi(
+    uiRoot,
+    (element) => {
+      if (element.elementKind === "Control") existing.add((element as Control).scope);
+    },
+    false,
+  );
 
   let next = uiRoot;
   for (const entry of required) {

@@ -53,7 +53,7 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "prepublishOnly": "pnpm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@geoman-io/leaflet-geoman-free": "^2.18.3",

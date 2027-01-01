@@ -139,6 +139,8 @@ export const plMessages = {
   "arrayItems.primitive": "Prymityw:",
   "arrayItems.stringFormat": "Łańcuch (format):",
   "arrayItems.structure": "Struktura:",
+  "arrayItems.definitions": "Definicje:",
+  "arrayItems.refAsItems": "+ $ref jako items",
   "arrayItems.note": "Dla object lub array kontynuuj edycję pod „items” w drzewie.",
   "arrayList.empty": "Brak wpisów.",
   "arrayList.itemTitle": "Wpis {index}",

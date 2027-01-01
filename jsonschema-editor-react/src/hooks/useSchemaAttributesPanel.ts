@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
-import { ArraySchema, ObjectSchema, RefSchema } from "@jsonschema-editor/json-schema";
+import { ArraySchema, ObjectSchema, RefSchema, parseDefRef } from "@jsonschema-editor/json-schema";
 import {
   getNodeAtPath,
   getPropertyParentPathInDocument,
@@ -9,6 +9,7 @@ import {
   renameDefinition,
   renamePropertyInDocument,
   setArrayItemsInDocument,
+  setArrayItemsRefInDocument,
   setPropertyKindInDocument,
   setPropertyRefInDocument,
   setPropertyRequiredInDocument,
@@ -117,6 +118,13 @@ export function useSchemaAttributesPanel(
     }
     if (isItemsNode) return resolveSchemaDisplayKind(selectedNode);
     return undefined;
+  }, [isItemsNode, selectedNode]);
+
+  const itemsDefName = useMemo(() => {
+    const items =
+      selectedNode instanceof ArraySchema ? selectedNode.items : isItemsNode ? selectedNode : undefined;
+    if (!(items instanceof RefSchema)) return undefined;
+    return parseDefRef(items.ref)?.name;
   }, [isItemsNode, selectedNode]);
 
   useEffect(() => {
@@ -243,6 +251,23 @@ export function useSchemaAttributesPanel(
     [callbacks, document, isItemsNode, selectedNode, selectedPath],
   );
 
+  const setItemsDef = useCallback(
+    (defName: string) => {
+      if (selectedNode instanceof ArraySchema) {
+        callbacks.onDocumentChange(
+          setArrayItemsRefInDocument(document, selectedPath, defName),
+        );
+        return;
+      }
+      if (isItemsNode) {
+        callbacks.onDocumentChange(
+          setPropertyRefInDocument(document, selectedPath, defName),
+        );
+      }
+    },
+    [callbacks, document, isItemsNode, selectedNode, selectedPath],
+  );
+
   const applyBulkFieldAttribute = useCallback(
     (attributeName: string, value: boolean) => {
       if (!isValidDocumentPath(document, selectedPath)) return;
@@ -273,6 +298,7 @@ export function useSchemaAttributesPanel(
     showItemsTypeControl,
     showTypeControl,
     itemsTypeKind,
+    itemsDefName,
     showBulkFieldActions,
     commitPropertyRename,
     readAttribute,
@@ -280,6 +306,7 @@ export function useSchemaAttributesPanel(
     setRequired,
     commitRefChange,
     setItemsType,
+    setItemsDef,
     applyBulkFieldAttribute,
   };
 }
