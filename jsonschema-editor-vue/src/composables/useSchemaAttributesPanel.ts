@@ -1,6 +1,6 @@
 import { computed, ref, watch, type Ref } from "vue";
 import type { SchemaDocument } from "@jsonschema-editor/json-schema";
-import { ArraySchema, ObjectSchema, RefSchema } from "@jsonschema-editor/json-schema";
+import { ArraySchema, ObjectSchema, RefSchema, parseDefRef } from "@jsonschema-editor/json-schema";
 import {
   getNodeAtPath,
   getPropertyParentPathInDocument,
@@ -9,6 +9,7 @@ import {
   renameDefinition,
   renamePropertyInDocument,
   setArrayItemsInDocument,
+  setArrayItemsRefInDocument,
   setPropertyKindInDocument,
   setPropertyRefInDocument,
   setPropertyRequiredInDocument,
@@ -124,6 +125,13 @@ export function useSchemaAttributesPanel(
     }
     if (isItemsNode.value) return resolveSchemaDisplayKind(selectedNode.value);
     return undefined;
+  });
+
+  const itemsDefName = computed(() => {
+    const node = selectedNode.value;
+    const items = node instanceof ArraySchema ? node.items : isItemsNode.value ? node : undefined;
+    if (!(items instanceof RefSchema)) return undefined;
+    return parseDefRef(items.ref)?.name;
   });
 
   watch(
@@ -244,6 +252,22 @@ export function useSchemaAttributesPanel(
     }
   }
 
+  function setItemsDef(defName: string) {
+    if (selectedNode.value instanceof ArraySchema) {
+      emit(
+        "update:document",
+        setArrayItemsRefInDocument(document.value, selectedPath.value, defName),
+      );
+      return;
+    }
+    if (isItemsNode.value) {
+      emit(
+        "update:document",
+        setPropertyRefInDocument(document.value, selectedPath.value, defName),
+      );
+    }
+  }
+
   function applyBulkFieldAttribute(attributeName: string, value: boolean) {
     if (!isValidDocumentPath(document.value, selectedPath.value)) return;
     emit(
@@ -269,6 +293,7 @@ export function useSchemaAttributesPanel(
     showItemsTypeControl,
     showTypeControl,
     itemsTypeKind,
+    itemsDefName,
     showBulkFieldActions,
     commitPropertyRename,
     readAttribute,
@@ -276,6 +301,7 @@ export function useSchemaAttributesPanel(
     setRequired,
     commitRefChange,
     setItemsType,
+    setItemsDef,
     applyBulkFieldAttribute,
   };
 }

@@ -31,10 +31,14 @@ test.describe("UI-Schema Layout-Editor", () => {
   test("fügt VerticalLayout per Palette-Drag hinzu", async ({ page }) => {
     const panel = page.locator("#jse-editor-ui");
     const before = await panel.locator(".jse-layout-block--vertical").count();
+    const detailBefore = await panel.locator('[data-ui-path="0.detail"]').count();
     const chip = panel.getByTestId("ui-add-toolbar").getByRole("button", { name: "+ VerticalLayout" });
     const dropTarget = panel.locator(".jse-layout-editor__stack").first();
     await chip.dragTo(dropTarget);
-    await expect(panel.locator(".jse-layout-block--vertical")).toHaveCount(before + 1);
+    // The drop lands on the Person control. Its detail layout becomes visible and counts as a vertical block.
+    const detailCreated = (await panel.locator('[data-ui-path="0.detail"]').count()) - detailBefore;
+    await expect(panel.locator('[data-ui-path="0.detail.0"].jse-layout-block--vertical')).toHaveCount(1);
+    await expect(panel.locator(".jse-layout-block--vertical")).toHaveCount(before + 1 + detailCreated);
   });
 
   test("fügt VerticalLayout per Palette-Klick hinzu", async ({ page }) => {

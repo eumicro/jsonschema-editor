@@ -63,8 +63,6 @@ Core form and visual editor match `@jsonschema-editor/vue`:
 - `JsonSchemaFormEditor` — schema/UI structure editor (tree, layout drag & drop, attribute panels)
 - Extensions via `@jsonschema-editor/react-extensions` (format, values-source, computed, file, geometry, rating, progress bar, switch)
 
-Relation fields (`x-relation-reference` / `x-relation-snapshot`) are included. See [COMPATIBILITY.md](../COMPATIBILITY.md).
-
 Playwright E2E: `pnpm --filter jsonschema-editor-examples-react run test:e2e`
 
 ## Development

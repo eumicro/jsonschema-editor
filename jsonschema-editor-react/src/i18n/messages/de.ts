@@ -127,12 +127,6 @@ export const deMessages = {
   "schemaAttributes.x-rating.customSymbolPlaceholder": "beliebiges Unicode-Symbol",
   "schemaAttributes.x-switch": "Switch (x-switch)",
   "schemaAttributes.x-switch.hint": "Boolean-Feld als Schalter statt Checkbox darstellen.",
-  "schemaAttributes.x-relation-reference": "Relations-Referenz (x-relation-reference)",
-  "schemaAttributes.x-relation-snapshot": "Relations-Snapshot (x-relation-snapshot)",
-  "schemaAttributes.x-relation.contextId": "Context-ID",
-  "schemaAttributes.x-relation.schemaIds": "Schema-IDs (kommagetrennt, * = alle)",
-  "schemaAttributes.x-relation.addTarget": "Ziel hinzufügen",
-  "schemaAttributes.x-relation.removeTarget": "Ziel entfernen",
   "schemaAttributes.extensionEnabled": "Aktiv",
   "schemaAttributes.x-file.multiple": "Mehrere Dateien",
   "schemaAttributes.x-file.acceptTypes": "Erlaubte Typen",
@@ -168,9 +162,9 @@ export const deMessages = {
     "Automatisch aus Schema-Titel (Slug) und Scope bzw. UI-Pfad. Übersetzungen: «prefix».label / «prefix».text.",
   "uiAttributes.translatedLabel": "Übersetzung ({locale})",
   "uiAttributes.translatedLabelNeedsI18n": "Prefix wird automatisch gesetzt",
-  "uiAttributes.elementLabelProp": "elementLabelProp (Item-Bezeichnung)",
+  "uiAttributes.elementLabelProp": "Eintragstitel",
   "uiAttributes.elementLabelPropHint":
-    "JSON-Forms-Option: Property der Array-Items als editierbare Bezeichnung.",
+    "Feld, das als Titel des Array-Eintrags dient (options.elementLabelProp). Leer lassen, damit der Eintrag nummeriert bleibt und alle Felder beschriftet sind.",
   "uiAttributes.elementLabelPropPlaceholder": "z. B. bezeichnung",
   "uiAttributes.text": "Text",
 
@@ -179,6 +173,8 @@ export const deMessages = {
   "arrayItems.primitive": "Primitiv:",
   "arrayItems.stringFormat": "String (format):",
   "arrayItems.structure": "Struktur:",
+  "arrayItems.definitions": "Definitionen:",
+  "arrayItems.refAsItems": "+ $ref als Items",
   "arrayItems.note":
     "Bei object oder array im Baum unter „items“ weiter bearbeiten.",
 
@@ -197,11 +193,6 @@ export const deMessages = {
   "layout.detailHint": "options.detail",
   "layout.detailTarget": "{label} · detail",
 
-  "form.relation.searchPlaceholder": "Verwandte Entity suchen…",
-  "form.relation.searching": "Suche…",
-  "form.relation.clear": "Leeren",
-  "form.relation.empty": "Keine Relation gewählt.",
-  "form.relation.needConcreteSchema": "Konkrete Schema-ID konfigurieren (nicht nur *).",
   "form.fallbackLabel": "Feld",
   "form.oneOf.type": "Typ",
   "form.validation.required": "Pflichtfeld.",

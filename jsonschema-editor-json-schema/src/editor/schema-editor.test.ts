@@ -37,6 +37,7 @@ import {
   renameDefinition,
   renamePropertyInDocument,
   setArrayItemsInDocument,
+  setArrayItemsRefInDocument,
   setPropertyKindInDocument,
   setPropertyRefInDocument,
   setPropertyRequiredInDocument,
@@ -196,6 +197,10 @@ describe("schema editor helpers", () => {
     document = setPropertyKindInDocument(document, ["age"], "integer");
     document = setPropertyRefInDocument(document, ["age"], "Person");
     document = setArrayItemsInDocument(document, ["tags"], "number");
+    document = setArrayItemsRefInDocument(document, ["tags"], "Person");
+    expect(getNodeAtPath(document, ["tags", "items"]).kind).toBe("ref");
+    expect(getDocumentKindLabel(getNodeAtPath(document, ["tags", "items"]))).toContain("Person");
+    expect(setArrayItemsRefInDocument(document, ["tags"], "Missing")).toBe(document);
     document = setPropertyRequiredInDocument(document, ["name"], true);
     document = renamePropertyInDocument(document, [], "name", "fullName");
     document = updateNodeAtPath(document, ["fullName"], (node) => {

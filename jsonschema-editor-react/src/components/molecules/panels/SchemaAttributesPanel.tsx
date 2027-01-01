@@ -46,6 +46,7 @@ export function SchemaAttributesPanel({
     isRequired,
     showItemsTypeControl,
     itemsTypeKind,
+    itemsDefName,
     showBulkFieldActions,
     commitPropertyRename,
     readAttribute,
@@ -53,6 +54,7 @@ export function SchemaAttributesPanel({
     setRequired,
     commitRefChange,
     setItemsType,
+    setItemsDef,
     applyBulkFieldAttribute,
   } = useSchemaAttributesPanel(document, selectedPath, {
     onDocumentChange,
@@ -197,7 +199,10 @@ export function SchemaAttributesPanel({
               <ArrayItemsTypeControl
                 compact
                 currentKind={itemsTypeKind}
+                currentDefName={itemsDefName}
+                availableDefs={availableDefs}
                 onSelect={setItemsType}
+                onSelectDef={setItemsDef}
               />
             </JseFormField>
           ) : null}

@@ -182,6 +182,14 @@ export function UiLayoutEditorNode({
     setActiveDropIndex(insertIndex);
   }
 
+  function detailDropIndex(insertIndex: number): number {
+    if (!(showDetail && !isLayout)) return insertIndex;
+    if (!(element instanceof Control) || !element.detail || !isLayoutElement(element.detail)) {
+      return insertIndex;
+    }
+    return insertIndex <= 0 ? 0 : element.detail.elements.length;
+  }
+
   function onLayoutDrop(event: React.DragEvent) {
     if (!showStack) return;
     event.stopPropagation();
@@ -193,7 +201,7 @@ export function UiLayoutEditorNode({
     const insertIndex = resolveStackInsertIndex(stack, event.clientY);
     setActiveDropIndex(null);
     if (!canDropAt(insertIndex, event)) return;
-    onDropAt(stackParentPath, insertIndex, event);
+    onDropAt(stackParentPath, detailDropIndex(insertIndex), event);
   }
 
   function onStackDragOver(event: React.DragEvent) {
@@ -216,7 +224,7 @@ export function UiLayoutEditorNode({
     const insertIndex = resolveStackInsertIndex(stack, event.clientY);
     setActiveDropIndex(null);
     if (!canDropAt(insertIndex, event)) return;
-    onDropAt(stackParentPath, insertIndex, event);
+    onDropAt(stackParentPath, detailDropIndex(insertIndex), event);
   }
 
   function onDropZoneDragOver(insertIndex: number, event: React.DragEvent) {
@@ -230,7 +238,7 @@ export function UiLayoutEditorNode({
     event.stopPropagation();
     setActiveDropIndex(null);
     if (!canDropAt(insertIndex, event)) return;
-    onDropAt(stackParentPath, insertIndex, event);
+    onDropAt(stackParentPath, detailDropIndex(insertIndex), event);
   }
 
   return (

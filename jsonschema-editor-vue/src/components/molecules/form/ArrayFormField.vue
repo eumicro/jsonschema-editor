@@ -75,12 +75,37 @@ const visibleDetail = computed(() => {
   return omitElementLabelPropFromUi(props.detail, propertyName);
 });
 
+function resolveItemRef(ref: string) {
+  return props.document?.resolveRef(ref);
+}
+
+function defaultItemValue(index: number): unknown {
+  const array = arraySchema.value;
+  if (!array) return null;
+  return array.createDefaultItemValue(index, resolveItemRef);
+}
+
+function itemNeedsObjectDefault(item: unknown, index: number): boolean {
+  if (item !== null && item !== undefined) return false;
+  const array = arraySchema.value;
+  if (!array || !props.document) return false;
+  const itemSchema = array.resolveItemSchema(index);
+  if (!itemSchema) return false;
+  return props.document.resolveNode(itemSchema).nodeKind === "object";
+}
+
 watch(
   [items, arraySchema],
   () => {
-    if (arraySchema.value && !Array.isArray(items.value)) {
+    if (!arraySchema.value) return;
+    if (!Array.isArray(items.value)) {
       items.value = [];
+      return;
     }
+    if (!items.value.some((item, index) => itemNeedsObjectDefault(item, index))) return;
+    items.value = items.value.map((item, index) =>
+      itemNeedsObjectDefault(item, index) ? defaultItemValue(index) : item,
+    );
   },
   { immediate: true },
 );
@@ -120,7 +145,7 @@ function onItemLabelInput(index: number, event: Event): void {
 function addItem(): void {
   const array = arraySchema.value;
   if (!array || !canAdd.value) return;
-  items.value = [...items.value, array.createDefaultItemValue(items.value.length)];
+  items.value = [...items.value, defaultItemValue(items.value.length)];
 }
 
 function removeItem(index: number): void {

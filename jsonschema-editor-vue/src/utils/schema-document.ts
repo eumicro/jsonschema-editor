@@ -33,6 +33,7 @@ export {
   removeNodeAtPath,
   renameDefinition,
   renamePropertyInDocument,
+  setArrayItemsRefInDocument,
   setPropertyRefInDocument,
   setPropertyRequiredInDocument,
   suggestDefName,

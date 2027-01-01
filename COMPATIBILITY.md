@@ -71,7 +71,6 @@ Rule conditions use the same scope syntax as controls. The condition schema is e
 | Fillable form + visual editor | yes | yes |
 | Conditional rules workbench and runtime | yes | yes |
 | Format, values-source, computed, file, geometry, rating, progress bar, switch | yes | yes |
-| `x-relation-reference` / `x-relation-snapshot` | yes | yes |
 | Extension stylesheet `./style.css` | yes | yes |
 | Plugin `install(app)` | Vue only | React uses providers / explicit registration |
 

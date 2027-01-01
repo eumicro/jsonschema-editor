@@ -49,7 +49,7 @@ watch(
       attributesDialogOpen.value = false;
       attributesTargetPath.value = [];
     }
-    if (!isValidDocumentPath(document, addTargetPath.value)) {
+    if (!isDefsContainerPath(addTargetPath.value) && !isValidDocumentPath(document, addTargetPath.value)) {
       addDialogOpen.value = false;
       addTargetPath.value = [];
     }

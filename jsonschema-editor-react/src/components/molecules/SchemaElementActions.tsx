@@ -4,6 +4,8 @@ import {
   ArraySchema,
   CompositionSchema,
   ObjectSchema,
+  RefSchema,
+  parseDefRef,
 } from "@jsonschema-editor/json-schema";
 import { ArrayItemsTypeControl } from "./ArrayItemsTypeControl.js";
 import { JseButton } from "../atoms/JseButton.js";
@@ -21,6 +23,7 @@ import {
   getDocumentNodeLabel,
   tryGetNodeAtPath,
   setArrayItemsInDocument,
+  setArrayItemsRefInDocument,
   setPropertyKindInDocument,
   suggestDefName,
 } from "../../utils/schema-document.js";
@@ -72,6 +75,10 @@ export function SchemaElementActions({
     (targetPath.length === 0 && targetNode && !(targetNode instanceof ArraySchema));
   const isArray = targetNode instanceof ArraySchema;
   const arrayItemsKind = isArray ? getArrayItemsKind(targetNode) : undefined;
+  const arrayItemsDefName =
+    isArray && targetNode.items instanceof RefSchema
+      ? parseDefRef(targetNode.items.ref)?.name
+      : undefined;
   const canChangeKind =
     targetPath.length > 0 &&
     !isArray &&
@@ -170,6 +177,14 @@ export function SchemaElementActions({
     onItemsSet?.(targetPath, kind);
     const close = kind !== "object" && kind !== "array";
     if (close) onDone();
+  }
+
+  function setItemsFromDef(defName: string) {
+    const next = setArrayItemsRefInDocument(document, targetPath, defName);
+    if (next === document) return;
+    onDocumentChange(next);
+    onItemsSet?.(targetPath, "$ref");
+    onDone();
   }
 
   function changeKind(kind: string) {
@@ -288,7 +303,13 @@ export function SchemaElementActions({
       {isArray ? (
         <div className="jse-element-actions__section">
           <span className="jse-structure-editor__hint">{t("elementActions.setItemsType")}</span>
-          <ArrayItemsTypeControl currentKind={arrayItemsKind} onSelect={setItems} />
+          <ArrayItemsTypeControl
+            currentKind={arrayItemsKind}
+            currentDefName={arrayItemsDefName}
+            availableDefs={availableDefs}
+            onSelect={setItems}
+            onSelectDef={setItemsFromDef}
+          />
         </div>
       ) : null}
 

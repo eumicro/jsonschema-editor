@@ -183,7 +183,7 @@ function onLayoutDrop(event: DragEvent) {
   const insertIndex = resolveStackInsertIndex(stack, event.clientY);
   activeDropIndex.value = null;
   if (!canDropAt(insertIndex, event)) return;
-  emit("dropAt", stackParentPath.value, insertIndex, event);
+  emit("dropAt", stackParentPath.value, detailDropIndex(insertIndex), event);
 }
 
 function onStackDragOver(event: DragEvent) {
@@ -206,7 +206,7 @@ function onStackDrop(event: DragEvent) {
   const insertIndex = resolveStackInsertIndex(stack, event.clientY);
   activeDropIndex.value = null;
   if (!canDropAt(insertIndex, event)) return;
-  emit("dropAt", stackParentPath.value, insertIndex, event);
+  emit("dropAt", stackParentPath.value, detailDropIndex(insertIndex), event);
 }
 
 function onDropZoneDragOver(insertIndex: number, event: DragEvent) {
@@ -219,12 +219,20 @@ function onDropZoneDragLeave() {
   activeDropIndex.value = null;
 }
 
+function detailDropIndex(insertIndex: number): number {
+  if (!(showDetail.value && !isLayout.value)) return insertIndex;
+  const control = element.value as Control;
+  if (!control.detail || !isLayoutElement(control.detail)) return insertIndex;
+  // The control stack shows the detail layout node; drops append into that layout.
+  return insertIndex <= 0 ? 0 : control.detail.elements.length;
+}
+
 function onDropZoneDrop(insertIndex: number, event: DragEvent) {
   event.preventDefault();
   event.stopPropagation();
   activeDropIndex.value = null;
   if (!canDropAt(insertIndex, event)) return;
-  emit("dropAt", stackParentPath.value, insertIndex, event);
+  emit("dropAt", stackParentPath.value, detailDropIndex(insertIndex), event);
 }
 </script>
 

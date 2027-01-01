@@ -69,9 +69,9 @@ export function firstPrimitivePropertyName(schema: SchemaNode | undefined): stri
 
 export function resolveItemLabelProp(
   options: Readonly<Record<string, unknown>> | undefined,
-  itemSchema: SchemaNode | undefined,
+  _itemSchema?: SchemaNode | undefined,
 ): ElementLabelProp | undefined {
-  return readElementLabelProp(options) ?? firstPrimitivePropertyName(itemSchema);
+  return readElementLabelProp(options);
 }
 
 export function getArrayItemLabelValue(

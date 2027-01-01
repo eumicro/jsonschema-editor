@@ -107,7 +107,8 @@ describe("ui editor remaining branches", () => {
     expect(ensureControlDetailLayout(root, [0])).toBe(root);
 
     root = insertUiElement(root, [2, "detail"], new Control("#/properties/label", "Label")) as VerticalLayout;
-    expect(listUiChildren(getUiElementAt(root, [2]), [2])).toEqual([
+    expect(listUiChildren(getUiElementAt(root, [2]), [2])).toEqual([[2, "detail"]]);
+    expect(listUiChildren(getUiElementAt(root, [2, "detail"]), [2, "detail"])).toEqual([
       [2, "detail", 0],
       [2, "detail", 1],
     ]);
@@ -270,6 +271,47 @@ describe("ui editor remaining branches", () => {
     expect(categorization.elementKind).toBe("Categorization");
     expect(categorization.elements.length).toBe(1);
     expect(collectControlScopesFromUi(categorization)).toContain("#/properties/address/properties/city");
+
+    const nestedStepper = new Stepper();
+    const nestedStep = new Step("Auftrag");
+    const nestedTabs = new Categorization();
+    const nestedCategory = new Category("Finanzierung");
+    nestedCategory.addChild(new Control("#/properties/name", "Name"));
+    nestedTabs.addChild(nestedCategory);
+    nestedStep.addChild(nestedTabs);
+    nestedStepper.addChild(nestedStep);
+    const reused = documentFromJSON({
+      type: "object",
+      properties: {
+        name: { type: "string", title: "Name" },
+        home: { $ref: "#/$defs/Address" },
+        homes: { type: "array", items: { $ref: "#/$defs/Address" } },
+      },
+      $defs: {
+        Address: {
+          type: "object",
+          title: "Address",
+          properties: {
+            street: { type: "string", title: "Street" },
+            city: { type: "string", title: "City" },
+          },
+        },
+      },
+    });
+    const syncedReused = syncUiSchemaWithSchema(reused, nestedStepper) as Stepper;
+    const reusedScopes = collectControlScopesFromUi(syncedReused);
+    expect(reusedScopes).toEqual(
+      expect.arrayContaining([
+        "#/properties/home/properties/street",
+        "#/properties/home/properties/city",
+        "#/properties/homes",
+      ]),
+    );
+    const lastStep = syncedReused.elements[0] as Step;
+    expect(lastStep.elements[0]?.elementKind).toBe("Categorization");
+    expect((lastStep.elements[0] as Categorization).elements.every((child) => child.elementKind === "Category")).toBe(
+      true,
+    );
     const inserted = insertControlForScope(new VerticalLayout(), "#/properties/address/properties/city", "Ort");
     expect(inserted.elementKind).toBe("VerticalLayout");
     const withParent = new VerticalLayout();
