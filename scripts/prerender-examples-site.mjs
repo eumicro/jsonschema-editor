@@ -73,6 +73,7 @@ function startServer() {
 function waitSelectorForPath(path) {
   if (path === "/" || path.includes("/get-started/")) return ".get-started__title";
   if (path.includes("/imprint")) return ".legal-page__title";
+  if (path.includes("/builder/")) return ".jsb-workspace";
   return "h1.app__scenario-title, .app__scenario-title, .app__workspace h1";
 }
 

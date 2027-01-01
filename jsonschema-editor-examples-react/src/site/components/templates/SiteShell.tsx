@@ -16,12 +16,15 @@ interface SiteShellProps {
   locale: AppLocale;
   examplesHref: string;
   getStartedHref: string;
+  builderHref: string;
   imprintHref: string;
+  showHero?: boolean;
   vueHref: string;
   reactHref: string;
   onLocaleChange: (locale: AppLocale) => void;
   onOpenExamples: () => void;
   onOpenGetStarted: () => void;
+  onOpenBuilder: () => void;
   onOpenImprint: () => void;
   onSelectStack: (stack: AppStack) => void;
   children: ReactNode;
@@ -34,12 +37,15 @@ export function SiteShell({
   locale,
   examplesHref,
   getStartedHref,
+  builderHref,
   imprintHref,
+  showHero = true,
   vueHref,
   reactHref,
   onLocaleChange,
   onOpenExamples,
   onOpenGetStarted,
+  onOpenBuilder,
   onOpenImprint,
   onSelectStack,
   children,
@@ -53,16 +59,18 @@ export function SiteShell({
         locale={locale}
         examplesHref={examplesHref}
         getStartedHref={getStartedHref}
+        builderHref={builderHref}
         imprintHref={imprintHref}
         vueHref={vueHref}
         reactHref={reactHref}
         onLocaleChange={onLocaleChange}
         onOpenExamples={onOpenExamples}
         onOpenGetStarted={onOpenGetStarted}
+        onOpenBuilder={onOpenBuilder}
         onOpenImprint={onOpenImprint}
         onSelectStack={onSelectStack}
       />
-      <SiteHero tagline={ui.tagline} subtitle={ui.subtitle} />
+      {showHero ? <SiteHero tagline={ui.tagline} subtitle={ui.subtitle} /> : null}
       {children}
       <SiteFooter
         copyright={ui.footerCopyright}

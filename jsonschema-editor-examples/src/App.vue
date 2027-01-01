@@ -20,6 +20,7 @@ import { loadExampleFromJson } from "./examples/load-example";
 import { appUiFor, fallbackLocaleFor } from "./site/i18n/app-ui";
 import { getStartedFor } from "./site/i18n/get-started";
 import { imprintFor } from "./site/i18n/imprint";
+import { builderPageCopy } from "./builder/i18n";
 import { applyDocumentMeta, buildPageMeta } from "./site/seo";
 import {
   hrefForStackExample,
@@ -36,6 +37,7 @@ import SiteShell from "./site/components/templates/SiteShell.vue";
 import ExamplesWorkspace from "./site/components/organisms/ExamplesWorkspace.vue";
 import GetStartedPage from "./site/pages/GetStartedPage.vue";
 import ImprintPage from "./site/pages/ImprintPage.vue";
+import BuilderPage from "./site/pages/BuilderPage.vue";
 
 type WorkspaceMode = "form" | "editor" | "json" | "code";
 type JsonPane = "schema" | "ui" | "data";
@@ -120,6 +122,15 @@ const imprintHref = computed(() =>
     ownedStack: OWNED_STACK,
   }),
 );
+const builderHref = computed(() =>
+  pathFor({
+    locale: locale.value,
+    page: "builder",
+    stack: OWNED_STACK,
+    defaultExampleId,
+    ownedStack: OWNED_STACK,
+  }),
+);
 
 async function applyLocationFromUrl() {
   const loc = readLocation();
@@ -174,6 +185,11 @@ function openExamples() {
   pushCurrentUrl();
 }
 
+function openBuilder() {
+  activePage.value = "builder";
+  pushCurrentUrl();
+}
+
 async function loadExample(id: ExampleId) {
   const manifest = exampleCatalog[id];
   const loaded = loadExampleFromJson(manifest);
@@ -223,6 +239,7 @@ watch(locale, () => {
 function syncDocumentMeta() {
   const getStarted = getStartedFor(locale.value, OWNED_STACK);
   const imprint = imprintFor(locale.value);
+  const builder = builderPageCopy(locale.value);
   applyDocumentMeta(
     buildPageMeta({
       locale: locale.value,
@@ -236,6 +253,8 @@ function syncDocumentMeta() {
       getStartedTitle: getStarted.title,
       getStartedLead: getStarted.lead,
       imprintTitle: imprint.pageTitle,
+      builderTitle: builder.title,
+      builderLead: builder.lead,
       fallbackDescription: ui.value.subtitle,
     }),
   );
@@ -270,11 +289,14 @@ onUnmounted(() => {
     :owned-stack="OWNED_STACK"
     :examples-href="examplesHref"
     :get-started-href="getStartedHref"
+    :builder-href="builderHref"
     :imprint-href="imprintHref"
+    :show-hero="activePage !== 'builder'"
     :vue-href="stackHref('vue')"
     :react-href="stackHref('react')"
     @open-examples="openExamples"
     @open-get-started="openGetStarted"
+    @open-builder="openBuilder"
     @open-imprint="openImprint"
     @select-stack="onSelectStack"
   >
@@ -286,6 +308,7 @@ onUnmounted(() => {
       @open-example="selectExample($event as ExampleId)"
     />
     <ImprintPage v-else-if="activePage === 'imprint'" :locale="locale" />
+    <BuilderPage v-else-if="activePage === 'builder'" :locale="locale" />
     <ExamplesWorkspace
       v-else
       v-model:active-example-id="activeExampleId"

@@ -14,6 +14,7 @@ defineProps<{
     topNavAria: string;
     navGetStarted: string;
     navExamples: string;
+    navBuilder: string;
     navImprint: string;
     stackAria: string;
     localeLabel: string;
@@ -22,6 +23,7 @@ defineProps<{
   ownedStack: AppStack;
   examplesHref: string;
   getStartedHref: string;
+  builderHref: string;
   imprintHref: string;
   vueHref: string;
   reactHref: string;
@@ -30,6 +32,7 @@ defineProps<{
 const emit = defineEmits<{
   openExamples: [];
   openGetStarted: [];
+  openBuilder: [];
   openImprint: [];
   selectStack: [stack: AppStack];
 }>();
@@ -56,6 +59,12 @@ const emit = defineEmits<{
           :active="activePage === 'examples'"
           :label="ui.navExamples"
           @navigate="emit('openExamples')"
+        />
+        <NavLink
+          :href="builderHref"
+          :active="activePage === 'builder'"
+          :label="ui.navBuilder"
+          @navigate="emit('openBuilder')"
         />
         <NavLink
           :href="imprintHref"

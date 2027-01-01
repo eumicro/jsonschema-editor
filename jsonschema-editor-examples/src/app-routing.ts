@@ -1,4 +1,4 @@
-export type AppPage = "examples" | "get-started" | "imprint";
+export type AppPage = "examples" | "get-started" | "imprint" | "builder";
 export type AppLocale =
   | "de"
   | "en"
@@ -14,7 +14,7 @@ export type AppStack = "vue" | "react";
 export interface AppLocation {
   locale: AppLocale;
   page: AppPage;
-  /** Stack segment for `examples` and `get-started` (imprint falls back to owned stack). */
+  /** Stack segment for `examples`, `get-started` and `builder` (imprint falls back to owned stack). */
   stack: AppStack;
   /** Present when `page === "examples"`; otherwise the default example id. */
   exampleId: string;
@@ -98,6 +98,14 @@ export function parseAppLocation(
       exampleId: options.defaultExampleId,
     };
   }
+  if (segments[1] === "builder") {
+    return {
+      locale,
+      page: "builder",
+      stack: isAppStack(segments[2] ?? "") ? (segments[2] as AppStack) : options.ownedStack,
+      exampleId: options.defaultExampleId,
+    };
+  }
 
   const stack =
     segments[1] === "examples" && isAppStack(segments[2] ?? "")
@@ -134,6 +142,7 @@ export function pathFor(location: {
     return withTrailingSlash(`/${locale}/get-started/${stack}`);
   }
   if (location.page === "imprint") return withTrailingSlash(`/${locale}/imprint`);
+  if (location.page === "builder") return withTrailingSlash(`/${locale}/builder/${stack}`);
   const exampleId = location.exampleId ?? location.defaultExampleId;
   return withTrailingSlash(`/${locale}/examples/${stack}/${exampleId}`);
 }
@@ -164,7 +173,7 @@ export function hrefForStackExample(
   });
 }
 
-/** Stack-switch target: keep get-started on get-started; otherwise open examples. */
+/** Stack-switch target: keep get-started, builder and imprint; otherwise open examples. */
 export function hrefForStackSwitch(target: {
   locale: AppLocale;
   page: AppPage;
@@ -173,7 +182,10 @@ export function hrefForStackSwitch(target: {
 }): string {
   return pathFor({
     locale: target.locale,
-    page: target.page === "get-started" ? "get-started" : "examples",
+    page:
+      target.page === "get-started" || target.page === "builder" || target.page === "imprint"
+        ? target.page
+        : "examples",
     stack: target.stack,
     exampleId: target.exampleId,
     defaultExampleId: target.exampleId,

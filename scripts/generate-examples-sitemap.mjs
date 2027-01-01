@@ -66,6 +66,15 @@ export function generateExamplesSitemap({ dataRoot, outDir, origin, cnamePath })
 
   for (const locale of LOCALES) {
     pages.push({
+      path: canonicalSitePath(`/${locale}/builder/${SEO_STACK}`),
+      priority: "0.7",
+      changefreq: "weekly",
+      alternateTemplate: `/builder/${SEO_STACK}`,
+    });
+  }
+
+  for (const locale of LOCALES) {
+    pages.push({
       path: canonicalSitePath(`/${locale}/imprint`),
       priority: "0.3",
       changefreq: "yearly",
@@ -123,6 +132,7 @@ export function listPrerenderPaths(dataRoot) {
       paths.push(canonicalSitePath(`/${locale}/get-started/${stack}`));
       // English Vue get-started canonicalizes to `/`, but the locale URL stays reachable.
       if (locale === "en" && stack === "vue") paths.push("/en/get-started/vue/");
+      paths.push(canonicalSitePath(`/${locale}/builder/${stack}`));
       for (const exampleId of exampleIds) {
         paths.push(canonicalSitePath(`/${locale}/examples/${stack}/${exampleId}`));
       }

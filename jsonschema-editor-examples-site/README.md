@@ -6,6 +6,8 @@ URL stack segment selects the entry:
 
 - `/…/examples/vue/…` → Vue examples app
 - `/…/examples/react/…` → React examples app
+- `/…/builder/vue/` → Vue builder
+- `/…/builder/react/` → React builder
 
 ## Start
 

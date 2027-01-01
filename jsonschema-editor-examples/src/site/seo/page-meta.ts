@@ -22,6 +22,8 @@ export type PageMetaInput = {
   getStartedTitle?: string;
   getStartedLead?: string;
   imprintTitle?: string;
+  builderTitle?: string;
+  builderLead?: string;
   /** App hero subtitle as generic fallback description. */
   fallbackDescription: string;
 };
@@ -106,6 +108,13 @@ export function buildPageMeta(input: PageMetaInput): PageMeta {
     const heading = input.imprintTitle?.trim() || "Legal notice";
     title = `${heading} | ${SITE_NAME}`;
     description = input.fallbackDescription.trim() || `${SITE_NAME} legal notice.`;
+  } else if (input.page === "builder") {
+    const heading = input.builderTitle?.trim() || "JSON Schema Builder";
+    title = `${heading} | ${SITE_NAME} (${stackName})`;
+    description =
+      input.builderLead?.trim() ||
+      input.fallbackDescription.trim() ||
+      `${SITE_NAME} form builder.`;
   } else {
     const label = input.exampleLabel?.trim() || input.exampleId;
     title = `${label} | ${SITE_NAME} (${stackName})`;

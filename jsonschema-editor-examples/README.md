@@ -25,6 +25,7 @@ Opens http://127.0.0.1:5173 as **one site** for both stacks. Switch via the topb
 - `/en/examples/vue/occupational-health-g37/` — Vue stack
 - `/en/examples/react/field-extensions-qa/` — React stack
 - `/en/get-started/vue/` — same landing content, canonical `/` (React: `/en/get-started/react/`)
+- `/en/builder/vue/` — JSON Schema Builder (React: `/en/builder/react/`)
 - `/en/imprint/` — legal notice
 
 Isolated Vue-only Vite (without React entry) remains available via `pnpm --filter jsonschema-editor-examples run dev`.

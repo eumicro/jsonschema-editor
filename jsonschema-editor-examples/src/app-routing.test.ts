@@ -60,5 +60,40 @@ describe("app routing SEO paths", () => {
       }),
       "/en/examples/react/car-configurator/",
     );
+    assert.equal(
+      pathFor({
+        locale: "de",
+        page: "builder",
+        stack: "vue",
+        defaultExampleId: "car-configurator",
+        ownedStack: "vue",
+      }),
+      "/de/builder/vue/",
+    );
+  });
+
+  it("parses builder URLs for both stacks", () => {
+    assert.deepEqual(
+      parseAppLocation("/de/builder/vue/", {
+        defaultExampleId: "car-configurator",
+        ownedStack: "vue",
+      }),
+      {
+        locale: "de",
+        page: "builder",
+        stack: "vue",
+        exampleId: "car-configurator",
+      },
+    );
+    assert.equal(
+      pathFor({
+        locale: "en",
+        page: "builder",
+        stack: "react",
+        defaultExampleId: "field-extensions-qa",
+        ownedStack: "react",
+      }),
+      "/en/builder/react/",
+    );
   });
 });
