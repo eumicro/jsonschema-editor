@@ -2,6 +2,7 @@
 import { computed } from "vue";
 import { hrefForStackExample, type AppLocale, type AppStack } from "../../app-routing";
 import { getStartedFor } from "../i18n/get-started";
+import GetStartedAudienceCarousel from "../components/molecules/GetStartedAudienceCarousel.vue";
 import GetStartedOrbitArt from "../components/atoms/GetStartedOrbitArt.vue";
 
 const props = defineProps<{
@@ -28,12 +29,32 @@ function featuredHref(exampleId: string): string {
 <template>
   <article class="get-started">
     <header class="get-started__header">
-      <div class="get-started__orbit-wrap">
-        <GetStartedOrbitArt />
-      </div>
+      <p class="get-started__kicker">JSON Schema Editor</p>
       <h1 class="get-started__title">{{ content.title }}</h1>
       <p class="get-started__lead">{{ content.lead }}</p>
+      <button type="button" class="get-started__cta-button get-started__hero-cta" @click="emit('openExamples')">
+        {{ content.tryCta }}
+      </button>
     </header>
+
+    <section class="get-started__audience" aria-labelledby="get-started-audiences">
+      <h2 id="get-started-audiences" class="get-started__section-title get-started__section-title--hero">
+        {{ content.audiencesHeading }}
+      </h2>
+      <GetStartedAudienceCarousel
+        :label="content.carouselLabel"
+        :prev-label="content.carouselPrev"
+        :next-label="content.carouselNext"
+        :pause-label="content.carouselPause"
+        :play-label="content.carouselPlay"
+        :audiences="content.audiences"
+        :slides="content.audienceSlides"
+      />
+    </section>
+
+    <div class="get-started__orbit-wrap">
+      <GetStartedOrbitArt />
+    </div>
 
     <section class="get-started__section" aria-labelledby="get-started-concepts">
       <h2 id="get-started-concepts" class="get-started__section-title">

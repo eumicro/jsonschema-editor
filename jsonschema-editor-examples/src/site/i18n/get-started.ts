@@ -1,4 +1,9 @@
 import type { AppLocale, AppStack } from "../../app-routing";
+import {
+  getStartedAudiencesFor,
+  type GetStartedAudience,
+  type GetStartedAudienceSlide,
+} from "./get-started-audiences";
 
 export type GetStartedConcept = {
   title: string;
@@ -37,6 +42,14 @@ export type GetStartedContent = {
   tryHeading: string;
   tryBody: string;
   tryCta: string;
+  audiencesHeading: string;
+  carouselLabel: string;
+  carouselPrev: string;
+  carouselNext: string;
+  carouselPause: string;
+  carouselPlay: string;
+  audiences: GetStartedAudience[];
+  audienceSlides: GetStartedAudienceSlide[];
 };
 
 type StackCopy = {
@@ -1095,6 +1108,7 @@ export function getStartedFor(locale: AppLocale, stack: AppStack = "vue"): GetSt
   const concepts = sharedConcepts[locale];
   const features = sharedFeatures[locale];
   const featured = featuredByLocale[locale];
+  const audiences = getStartedAudiencesFor(locale);
   const stackPart =
     stack === "react"
       ? buildReactStack(locale, reactCopy[locale])
@@ -1108,5 +1122,13 @@ export function getStartedFor(locale: AppLocale, stack: AppStack = "vue"): GetSt
     features: features.features,
     featuredHeading: featured.heading,
     featured: featured.items,
+    audiencesHeading: audiences.audiencesHeading,
+    carouselLabel: audiences.carouselLabel,
+    carouselPrev: audiences.carouselPrev,
+    carouselNext: audiences.carouselNext,
+    carouselPause: audiences.carouselPause,
+    carouselPlay: audiences.carouselPlay,
+    audiences: audiences.audiences,
+    audienceSlides: audiences.slides,
   };
 }

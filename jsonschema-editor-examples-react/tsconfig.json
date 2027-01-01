@@ -20,6 +20,9 @@
     "../jsonschema-editor-examples/src/extensions/color-format-plugin.ts",
     "../jsonschema-editor-examples/src/examples/demo-file-seeds.ts",
     "../jsonschema-editor-examples/src/examples/data/**/*.json",
-    "../jsonschema-editor-examples/src/builder/**/*.ts"
+    "../jsonschema-editor-examples/src/builder/**/*.ts",
+    "../jsonschema-editor-examples/src/site/i18n/get-started.ts",
+    "../jsonschema-editor-examples/src/site/i18n/get-started-audiences.ts",
+    "../jsonschema-editor-examples/src/site/get-started-media.ts"
   ]
 }

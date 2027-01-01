@@ -1,5 +1,6 @@
 import { getStartedFor } from "../../../../jsonschema-editor-examples/src/site/i18n/get-started.js";
 import { hrefForStackExample, type AppLocale, type AppStack } from "../../app-routing.js";
+import { GetStartedAudienceCarousel } from "../components/molecules/GetStartedAudienceCarousel.js";
 import { GetStartedOrbitArt } from "../components/atoms/GetStartedOrbitArt.js";
 
 interface GetStartedPageProps {
@@ -20,12 +21,36 @@ export function GetStartedPage({
   return (
     <article className="get-started">
       <header className="get-started__header">
-        <div className="get-started__orbit-wrap">
-          <GetStartedOrbitArt />
-        </div>
+        <p className="get-started__kicker">JSON Schema Editor</p>
         <h1 className="get-started__title">{content.title}</h1>
         <p className="get-started__lead">{content.lead}</p>
+        <button
+          type="button"
+          className="get-started__cta-button get-started__hero-cta"
+          onClick={onOpenExamples}
+        >
+          {content.tryCta}
+        </button>
       </header>
+
+      <section className="get-started__audience" aria-labelledby="get-started-audiences">
+        <h2 id="get-started-audiences" className="get-started__section-title get-started__section-title--hero">
+          {content.audiencesHeading}
+        </h2>
+        <GetStartedAudienceCarousel
+          label={content.carouselLabel}
+          prevLabel={content.carouselPrev}
+          nextLabel={content.carouselNext}
+          pauseLabel={content.carouselPause}
+          playLabel={content.carouselPlay}
+          audiences={content.audiences}
+          slides={content.audienceSlides}
+        />
+      </section>
+
+      <div className="get-started__orbit-wrap">
+        <GetStartedOrbitArt />
+      </div>
 
       <section className="get-started__section" aria-labelledby="get-started-concepts">
         <h2 id="get-started-concepts" className="get-started__section-title">
