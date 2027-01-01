@@ -79,7 +79,7 @@
     "@codemirror/state": "^6.7.1",
     "@codemirror/view": "^6.43.6",
     "@lezer/highlight": "^1.2.3",
-    "@marcbachmann/cel-js": "^7.6.1",
+    "@marcbachmann/cel-js": "^8.0.1",
     "codemirror": "^6.0.2"
   }
 }

@@ -250,8 +250,8 @@ importers:
         specifier: ^1.2.3
         version: 1.2.3
       '@marcbachmann/cel-js':
-        specifier: ^7.6.1
-        version: 7.6.1
+        specifier: ^8.0.1
+        version: 8.0.1
       codemirror:
         specifier: ^6.0.2
         version: 6.0.2
@@ -1126,8 +1126,8 @@ packages:
   '@manypkg/get-packages@1.1.3':
     resolution: {integrity: sha512-fo+QhuU3qE/2TQMQmbVMqaQ6EWbMhi4ABWP+O4AM1NqPBuy0OrApV5LO6BrrgnhtAHS2NH6RrVk9OL181tTi8A==}
 
-  '@marcbachmann/cel-js@7.6.1':
-    resolution: {integrity: sha512-YyY8yiDU07ByKb2rJUoNgMAkYeeDvkdrONBREV2MP9siAW7yNft0KfbIoonWTIMY0fGtv8og0EhzKx3Xsi1Nmg==}
+  '@marcbachmann/cel-js@8.0.1':
+    resolution: {integrity: sha512-/NKNKHujT17NfCPTSI1tFhuCnwDoGw9SI0Xo6JkDiin4S3EqRXpMkiO9GyALgo9djPfK4b+kYYCl0H4CaF2mug==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -3429,7 +3429,7 @@ snapshots:
       globby: 11.1.0
       read-yaml-file: 1.1.0
 
-  '@marcbachmann/cel-js@7.6.1': {}
+  '@marcbachmann/cel-js@8.0.1': {}
 
   '@marijn/find-cluster-break@1.0.3': {}
 
