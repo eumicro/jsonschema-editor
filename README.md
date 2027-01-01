@@ -296,7 +296,7 @@ See [COMPATIBILITY.md](./COMPATIBILITY.md), [VERSIONING.md](./VERSIONING.md), [d
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, tests, and pull-request guidelines.
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, tests, and pull-request guidelines. Participation is governed by the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
