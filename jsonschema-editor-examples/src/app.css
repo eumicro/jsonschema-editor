@@ -614,20 +614,146 @@ body {
 /* Get started */
 .get-started {
   flex: 1;
-  max-width: 52rem;
+  max-width: 74rem;
   margin: 0 auto;
-  padding: 2rem 1.5rem 3rem;
+  padding: 1.5rem 1.5rem 3.25rem;
 }
 
 .get-started__header {
-  margin-bottom: 2.5rem;
+  margin: 0 auto 1.75rem;
+  max-width: 46rem;
   text-align: center;
+}
+
+.get-started__kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--app-accent-hover);
+}
+
+.get-started__hero-cta {
+  margin-top: 1.25rem;
+}
+
+.get-started__audience {
+  margin: 0 0 2.25rem;
+}
+
+.get-started__carousel {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.get-started__carousel:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 4px;
+}
+
+.get-started__carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.get-started__carousel-nav {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.get-started__carousel-btn {
+  min-width: 2.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.get-started__carousel-btn:hover {
+  border-color: var(--app-accent);
+  color: var(--app-accent-hover);
+}
+
+.get-started__carousel-btn:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.get-started__carousel-viewport {
+  overflow: hidden;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.35rem max(1.5rem, calc(50vw - 37rem)) 0.85rem;
+}
+
+.get-started__carousel-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.get-started__slide {
+  display: flex;
+  flex-direction: column;
+  width: min(26.5rem, 78vw);
+  overflow: hidden;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 1.05rem;
+  box-shadow: var(--app-shadow);
+}
+
+.get-started__slide-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #e2e8f0;
+}
+
+.get-started__slide-body {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem 1.05rem 1.1rem;
+}
+
+.get-started__slide-kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--app-accent-hover);
+  text-decoration: none;
+}
+
+.get-started__slide-kicker:hover {
+  text-decoration: underline;
+}
+
+.get-started__slide-kicker:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.get-started__slide-text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--app-muted);
 }
 
 .get-started__orbit-wrap {
   position: relative;
   width: min(100%, 46rem);
-  margin: 0 auto 1.35rem;
+  margin: 0 auto 1.75rem;
   isolation: isolate;
 }
 
@@ -841,17 +967,17 @@ body {
 
 .get-started__title {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   animation: get-started-rise 0.7s ease-out both;
 }
 
 .get-started__lead {
   margin: 0 auto;
   max-width: 40rem;
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.08rem;
+  line-height: 1.65;
   color: var(--app-muted);
   animation: get-started-rise 0.7s ease-out 0.12s both;
 }
@@ -969,6 +1095,10 @@ body {
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.get-started__section-title--hero {
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
 }
 
 .get-started__cards {
@@ -1163,6 +1293,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  .get-started {
+    padding-inline: 1rem;
+  }
+
   .get-started__cards {
     grid-template-columns: 1fr;
   }
@@ -1170,6 +1304,24 @@ body {
   .get-started__package {
     grid-template-columns: 1fr;
     gap: 0.35rem;
+  }
+
+  .get-started__carousel-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .get-started__carousel-viewport {
+    padding-inline: 1rem;
+  }
+
+  .get-started__slide {
+    width: min(20.5rem, 84vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .get-started__carousel-track {
+    will-change: auto;
   }
 }
 
