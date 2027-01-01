@@ -139,7 +139,8 @@ describe("ui editor coverage", () => {
     expect(isArrayControlScope(document, "#/properties/tags")).toBe(true);
     expect(listElementLabelPropSuggestions(document, "#/properties/tags")).toEqual(["label", "count"]);
     expect(readElementLabelProp({ elementLabelProp: "label" })).toBe("label");
-    expect(resolveItemLabelProp(undefined, document.root)).toBe("name");
+    expect(resolveItemLabelProp(undefined, document.root)).toBeUndefined();
+    expect(resolveItemLabelProp({ elementLabelProp: "label" }, document.root)).toBe("label");
     expect(getArrayItemLabelValue({ label: "A" }, "label")).toBe("A");
     expect(setArrayItemLabelValue({}, "label", "B").label).toBe("B");
 

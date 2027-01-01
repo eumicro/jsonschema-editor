@@ -162,9 +162,9 @@ export const deMessages = {
     "Automatisch aus Schema-Titel (Slug) und Scope bzw. UI-Pfad. Übersetzungen: «prefix».label / «prefix».text.",
   "uiAttributes.translatedLabel": "Übersetzung ({locale})",
   "uiAttributes.translatedLabelNeedsI18n": "Prefix wird automatisch gesetzt",
-  "uiAttributes.elementLabelProp": "elementLabelProp (Item-Bezeichnung)",
+  "uiAttributes.elementLabelProp": "Eintragstitel",
   "uiAttributes.elementLabelPropHint":
-    "JSON-Forms-Option: Property der Array-Items als editierbare Bezeichnung.",
+    "Feld, das als Titel des Array-Eintrags dient (options.elementLabelProp). Leer lassen, damit der Eintrag nummeriert bleibt und alle Felder beschriftet sind.",
   "uiAttributes.elementLabelPropPlaceholder": "z. B. bezeichnung",
   "uiAttributes.text": "Text",
 

@@ -106,8 +106,9 @@ test.describe("Form-Editor", () => {
     await expect(page.locator(".jse-form")).toContainText("city");
     await page.getByRole("button", { name: "Eintrag hinzufügen" }).click();
     await expect(page.locator(".jse-array-item")).toHaveCount(1);
-    await expect(page.locator(".jse-array-item .jse-array-item__title-input")).toBeVisible();
+    await expect(page.locator(".jse-array-item")).toContainText("street");
     await expect(page.locator(".jse-array-item")).toContainText("city");
+    await expect(page.locator(".jse-array-item .jse-array-item__title-input")).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 

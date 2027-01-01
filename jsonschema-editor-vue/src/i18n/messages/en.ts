@@ -162,9 +162,9 @@ export const enMessages = {
     "Derived from schema title (slug) and scope or UI path. Translations: «prefix».label / «prefix».text.",
   "uiAttributes.translatedLabel": "Translation ({locale})",
   "uiAttributes.translatedLabelNeedsI18n": "Prefix is set automatically",
-  "uiAttributes.elementLabelProp": "elementLabelProp (item label)",
+  "uiAttributes.elementLabelProp": "Entry title",
   "uiAttributes.elementLabelPropHint":
-    "JSON Forms option: item property used as the editable entry label.",
+    "Field used as the array entry title (options.elementLabelProp). Leave empty to keep a numbered title and show every field with its label.",
   "uiAttributes.elementLabelPropPlaceholder": "e.g. name",
   "uiAttributes.text": "Text",
 
