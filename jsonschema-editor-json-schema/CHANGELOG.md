@@ -1,5 +1,11 @@
 # @jsonschema-editor/json-schema
 
+## 0.5.0
+
+### Minor Changes
+
+- Let array items use existing definitions, keep a separate layout for each reused definition, and remove the domain-specific relation-reference type from the published packages.
+
 ## 0.4.1
 
 ### Patch Changes
