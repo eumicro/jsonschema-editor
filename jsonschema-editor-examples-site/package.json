@@ -15,12 +15,12 @@
     "@jsonschema-editor/ui-schema": "workspace:*",
     "@jsonschema-editor/vue": "workspace:*",
     "@jsonschema-editor/vue-extensions": "workspace:*",
-    "react": "^19.1.0",
+    "react": "^19.3.1",
     "react-dom": "^19.1.0",
     "vue": "^3.5.42"
   },
   "devDependencies": {
-    "@types/react": "^19.1.8",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.5.2",
     "@vitejs/plugin-vue": "^5.2.4",
