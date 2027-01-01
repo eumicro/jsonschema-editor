@@ -9,6 +9,7 @@ import {
 import { appUiFor, fallbackLocaleFor } from "../../jsonschema-editor-examples/src/site/i18n/app-ui.js";
 import { getStartedFor } from "../../jsonschema-editor-examples/src/site/i18n/get-started.js";
 import { imprintFor } from "../../jsonschema-editor-examples/src/site/i18n/imprint.js";
+import { builderPageCopy } from "../../jsonschema-editor-examples/src/builder/i18n.js";
 import {
   applyDocumentMeta,
   buildPageMeta,
@@ -39,6 +40,7 @@ import { SiteShell } from "./site/components/templates/SiteShell.js";
 import { ExamplesWorkspace } from "./site/components/organisms/ExamplesWorkspace.js";
 import { GetStartedPage } from "./site/pages/GetStartedPage.js";
 import { ImprintPage } from "./site/pages/ImprintPage.js";
+import { BuilderPage } from "./site/pages/BuilderPage.js";
 
 type WorkspaceMode = "form" | "editor" | "json" | "code";
 type JsonPane = "schema" | "ui" | "data";
@@ -128,6 +130,13 @@ export function App() {
     defaultExampleId: defaultReactExampleId,
     ownedStack: OWNED_STACK,
   });
+  const builderHref = pathFor({
+    locale,
+    page: "builder",
+    stack: OWNED_STACK,
+    defaultExampleId: defaultReactExampleId,
+    ownedStack: OWNED_STACK,
+  });
 
   const pushCurrentUrl = useCallback(
     (overrides?: Partial<{ page: AppPage; locale: AppLocale; exampleId: ExampleId }>) => {
@@ -187,6 +196,7 @@ export function App() {
   useEffect(() => {
     const getStarted = getStartedFor(locale, OWNED_STACK);
     const imprint = imprintFor(locale);
+    const builder = builderPageCopy(locale);
     applyDocumentMeta(
       buildPageMeta({
         locale,
@@ -200,6 +210,8 @@ export function App() {
         getStartedTitle: getStarted.title,
         getStartedLead: getStarted.lead,
         imprintTitle: imprint.pageTitle,
+        builderTitle: builder.title,
+        builderLead: builder.lead,
         fallbackDescription: ui.subtitle,
       }),
     );
@@ -257,6 +269,11 @@ export function App() {
     pushCurrentUrl({ page: "examples" });
   }
 
+  function openBuilder() {
+    setActivePage("builder");
+    pushCurrentUrl({ page: "builder" });
+  }
+
   function selectExample(id: ExampleId) {
     setActivePage("examples");
     setActiveExampleId(id);
@@ -293,12 +310,15 @@ export function App() {
         locale={locale}
         examplesHref={examplesHref}
         getStartedHref={getStartedHref}
+        builderHref={builderHref}
         imprintHref={imprintHref}
+        showHero={activePage !== "builder"}
         vueHref={stackHref("vue")}
         reactHref={stackHref("react")}
         onLocaleChange={setLocale}
         onOpenExamples={openExamples}
         onOpenGetStarted={openGetStarted}
+        onOpenBuilder={openBuilder}
         onOpenImprint={openImprint}
         onSelectStack={onSelectStack}
       >
@@ -311,6 +331,9 @@ export function App() {
           />
         ) : null}
         {activePage === "imprint" ? <ImprintPage locale={locale} /> : null}
+        {activePage === "builder" ? (
+          <BuilderPage locale={locale} />
+        ) : null}
         {activePage === "examples" ? (
           <ExamplesWorkspace
             locale={locale}

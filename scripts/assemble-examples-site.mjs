@@ -98,7 +98,7 @@ const bootstrap = `<!doctype html>
         var stack =
           path === "/"
             ? "vue"
-            : (parts[1] === "examples" || parts[1] === "get-started") &&
+            : (parts[1] === "examples" || parts[1] === "get-started" || parts[1] === "builder") &&
                 (parts[2] === "vue" || parts[2] === "react")
               ? parts[2]
               : preferredStack();

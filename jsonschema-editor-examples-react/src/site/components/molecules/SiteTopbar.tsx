@@ -10,6 +10,7 @@ export interface SiteChromeUi {
   topNavAria: string;
   navGetStarted: string;
   navExamples: string;
+  navBuilder: string;
   navImprint: string;
   stackAria: string;
   localeLabel: string;
@@ -22,12 +23,14 @@ interface SiteTopbarProps {
   locale: AppLocale;
   examplesHref: string;
   getStartedHref: string;
+  builderHref: string;
   imprintHref: string;
   vueHref: string;
   reactHref: string;
   onLocaleChange: (locale: AppLocale) => void;
   onOpenExamples: () => void;
   onOpenGetStarted: () => void;
+  onOpenBuilder: () => void;
   onOpenImprint: () => void;
   onSelectStack: (stack: AppStack) => void;
 }
@@ -39,12 +42,14 @@ export function SiteTopbar({
   locale,
   examplesHref,
   getStartedHref,
+  builderHref,
   imprintHref,
   vueHref,
   reactHref,
   onLocaleChange,
   onOpenExamples,
   onOpenGetStarted,
+  onOpenBuilder,
   onOpenImprint,
   onSelectStack,
 }: SiteTopbarProps) {
@@ -69,6 +74,12 @@ export function SiteTopbar({
             active={activePage === "examples"}
             label={ui.navExamples}
             onNavigate={onOpenExamples}
+          />
+          <NavLink
+            href={builderHref}
+            active={activePage === "builder"}
+            label={ui.navBuilder}
+            onNavigate={onOpenBuilder}
           />
           <NavLink
             href={imprintHref}

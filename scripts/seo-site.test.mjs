@@ -52,6 +52,12 @@ describe("sitemap and prerender paths", () => {
     assert.ok(prerender.includes("/en/get-started/vue/"));
     assert.ok(prerender.includes("/en/get-started/react/"));
     assert.ok(prerender.includes("/en/examples/react/car-configurator/"));
+    assert.ok(prerender.includes("/en/builder/vue/"));
+    assert.ok(prerender.includes("/en/builder/react/"));
+    assert.match(
+      sitemap,
+      /<loc>https:\/\/jsonschema-editor\.cloudapplication\.net\/en\/builder\/vue\/<\/loc>/,
+    );
     assert.ok(prerender.every((path) => path === "/" || path.endsWith("/")));
   });
 });

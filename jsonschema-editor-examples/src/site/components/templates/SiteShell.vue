@@ -13,6 +13,7 @@ defineProps<{
     topNavAria: string;
     navGetStarted: string;
     navExamples: string;
+    navBuilder: string;
     navImprint: string;
     stackAria: string;
     localeLabel: string;
@@ -25,7 +26,9 @@ defineProps<{
   ownedStack: AppStack;
   examplesHref: string;
   getStartedHref: string;
+  builderHref: string;
   imprintHref: string;
+  showHero?: boolean;
   vueHref: string;
   reactHref: string;
 }>();
@@ -33,6 +36,7 @@ defineProps<{
 const emit = defineEmits<{
   openExamples: [];
   openGetStarted: [];
+  openBuilder: [];
   openImprint: [];
   selectStack: [stack: AppStack];
 }>();
@@ -47,15 +51,17 @@ const emit = defineEmits<{
       :owned-stack="ownedStack"
       :examples-href="examplesHref"
       :get-started-href="getStartedHref"
+      :builder-href="builderHref"
       :imprint-href="imprintHref"
       :vue-href="vueHref"
       :react-href="reactHref"
       @open-examples="emit('openExamples')"
       @open-get-started="emit('openGetStarted')"
+      @open-builder="emit('openBuilder')"
       @open-imprint="emit('openImprint')"
       @select-stack="emit('selectStack', $event)"
     />
-    <SiteHero :tagline="ui.tagline" :subtitle="ui.subtitle" />
+    <SiteHero v-if="showHero !== false" :tagline="ui.tagline" :subtitle="ui.subtitle" />
     <slot />
     <SiteFooter
       :copyright="ui.footerCopyright"
